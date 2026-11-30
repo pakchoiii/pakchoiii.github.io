@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">四种最坏时刻</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">真正危险的不是「写了一半」，是「写一半还把原来那份弄坏了」</text>
+  <rect x="40" y="112" width="380" height="108" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="56" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">擦除中途</text>
+  <text x="56" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">block 状态未知</text>
+  <text x="56" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">重擦一次；不过就退役</text>
+  <text x="56" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">代价：浪费一个块</text>
+  <rect x="460" y="112" width="380" height="108" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="476" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">页编程中途</text>
+  <text x="476" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">Vth 停在半路</text>
+  <text x="476" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">数据救不了，靠 OOB 元数据判死</text>
+  <text x="476" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">代价：丢一页</text>
+  <rect x="40" y="236" width="380" height="108" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="56" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">TLC 写 upper 页</text>
+  <text x="56" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">lower 页被重编排</text>
+  <text x="56" y="312" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">半粗半细，连 lower 一起坏</text>
+  <text x="56" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以要保 WL 级原子</text>
+  <rect x="460" y="236" width="380" height="108" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="476" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">GC 搬家途中</text>
+  <text x="476" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">先写新、再改映射、最后擦旧</text>
+  <text x="476" y="312" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">映射还指旧块，旧块还在</text>
+  <text x="476" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以安全</text>
+  <text x="40" y="380" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">前三种靠「写前记账 + 页级元数据」兜底，第四种靠一条顺序纪律：</text>
+  <text x="40" y="404" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">任何时刻都至少有一份数据有效，而且映射指着它。</text>
+</svg>

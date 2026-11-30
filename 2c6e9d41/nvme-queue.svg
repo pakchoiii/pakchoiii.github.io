@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一次命令的往返</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">写 SQ → 敲门铃 → 收 CQ</text>
+  <rect x="60" y="120" width="260" height="80" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="190" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">提交队列 SQ</text>
+  <text x="190" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">主机写命令（内存写）</text>
+  <rect x="560" y="120" width="260" height="80" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="690" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">完成队列 CQ</text>
+  <text x="690" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">盘写完成记录</text>
+  <rect x="340" y="120" width="200" height="80" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="440" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">门铃寄存器</text>
+  <text x="440" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">MMIO 写，跨 PCIe</text>
+  <line x1="324" y1="150" x2="336" y2="150" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <line x1="544" y1="150" x2="556" y2="150" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <line x1="690" y1="204" x2="690" y2="236" stroke="#0d9488" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <text x="700" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#0d9488">中断 / 轮询</text>
+  <text x="60" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">命令本身是内存写（几十纳秒），门铃是 MMIO（几百纳秒到 1 µs）——贵一个量级。</text>
+  <text x="60" y="282" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以高 IOPS 场景要合并门铃、用轮询代替中断。</text>
+  <rect x="60" y="306" width="760" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="78" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">盘执行几十 µs，占这一段的大头。所以这一段能优化的不是「更快」，是「别空等」。</text>
+  <text x="78" y="350" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">队列深度就是「同时有多少个在飞」。</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">并发 = 吞吐 × 延迟</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">三者锁死，改一个另外两个必须跟着动</text>
+  <rect x="60" y="120" width="200" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="160" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">队列深度</text>
+  <text x="160" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">同时在飞几个</text>
+  <text x="300" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#334155">=</text>
+  <rect x="340" y="120" width="200" height="76" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="440" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">吞吐</text>
+  <text x="440" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">每秒完成几个</text>
+  <text x="580" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#334155">×</text>
+  <rect x="620" y="120" width="200" height="76" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="720" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">延迟</text>
+  <text x="720" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">一个花多久</text>
+  <rect x="40" y="226" width="800" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">验证：100 µs × 1 万 IOPS = 1 个并发；100 µs × 32 万 IOPS = 32 个并发。</text>
+  <text x="58" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所谓「QD32 下每 IO 3 µs」，是把 32 个的总时间摊到 32 个头上，不是单个变快了。</text>
+  <text x="58" y="294" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">延迟是常数，吞吐只能靠并发换。</text>
+  <text x="40" y="338" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">推论：吞吐有上限（并发到顶）、延迟有下限（介质决定），两者只能各自逼近极限。</text>
+</svg>

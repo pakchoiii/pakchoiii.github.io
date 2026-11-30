@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 448" width="880" height="448">
+  <rect width="880" height="448" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同一个目标，两种代价</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">ZNS 换契约，FDP 加提示</text>
+  <rect x="40" y="106" width="170" height="44" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">维度</text>
+  <rect x="220" y="106" width="310" height="44" rx="6" fill="#eff6ff" stroke="#dbeafe" stroke-width="1"/>
+  <text x="234" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#2563eb">ZNS</text>
+  <rect x="540" y="106" width="300" height="44" rx="6" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1"/>
+  <text x="554" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#7c3aed">FDP</text>
+  <rect x="40" y="150" width="800" height="50" rx="0" fill="#fafbfc"/>
+  <text x="54" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">契约</text>
+  <text x="234" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">只能顺序写，整 zone 复用</text>
+  <text x="554" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">保留随机写，加 PID 标签</text>
+  <text x="54" y="232" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">主机要做</text>
+  <text x="234" y="232" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">分配 zone、搬迁、对齐</text>
+  <text x="554" y="232" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">只给写命令打标签</text>
+  <rect x="40" y="250" width="800" height="50" rx="0" fill="#fafbfc"/>
+  <text x="54" y="282" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">换来的</text>
+  <text x="234" y="282" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">无 GC、无 L2P 表、无 OP</text>
+  <text x="554" y="282" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">WA 下降，比默认好</text>
+  <text x="54" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">代价</text>
+  <text x="234" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">软件栈重写一遍</text>
+  <text x="554" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">收益看冷热分离度</text>
+  <rect x="40" y="350" width="800" height="50" rx="0" fill="#fafbfc"/>
+  <text x="54" y="382" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">适合谁</text>
+  <text x="234" y="382" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">自研栈、对象存储</text>
+  <text x="554" y="382" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">通用企业盘、数据库</text>
+  <line x1="40" y1="402" x2="840" y2="402" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="40" y="432" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">两条路方向相反，目标一致：让「知道的人」来做决定。</text>
+</svg>

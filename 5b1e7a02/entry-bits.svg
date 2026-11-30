@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320">
+  <rect width="880" height="320" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一个 4 字节表项里，装的不只是地址</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">30 位地址 + 2 位标志，刚好卡在「够用」上</text>
+  <rect x="60" y="130" width="700" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="400" y="163" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">物理页号 PBA　（30 位，按 4 KB 一页可寻址 4 TB）</text>
+  <rect x="760" y="130" width="80" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="800" y="163" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">标志</text>
+  <line x1="60" y1="208" x2="760" y2="208" stroke="#cbd5e1" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="60" y1="200" x2="60" y2="216" stroke="#cbd5e1" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="60" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#94a3b8">第 0 位</text>
+  <line x1="760" y1="200" x2="760" y2="216" stroke="#cbd5e1" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="760" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">第 29 位</text>
+  <rect x="60" y="252" width="250" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="72" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">有效位</text>
+  <text x="72" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">Trim 后置 0，不搬不读</text>
+  <rect x="322" y="252" width="250" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="334" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">状态位</text>
+  <text x="334" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">已写 / 在写 / 失败</text>
+  <rect x="584" y="252" width="250" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="596" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">版本号</text>
+  <text x="596" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">单调递增，比出新旧</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">每一层防护都有代价</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">可靠性不是指标，是成本函数</text>
+  <text x="54" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">失效层级</text>
+  <text x="244" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">防护手段</text>
+  <text x="484" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">代价</text>
+  <line x1="40" y1="122" x2="840" y2="122" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="40" y="130" width="800" height="48" rx="6" fill="#f8fafc"/>
+  <text x="54" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">cell / 页</text>
+  <text x="244" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">ECC、软判决</text>
+  <text x="484" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">算力、读次数</text>
+  <text x="54" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">块</text>
+  <text x="244" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">预留块池</text>
+  <text x="484" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">2%–10% 容量</text>
+  <rect x="40" y="234" width="800" height="48" rx="6" fill="#f8fafc"/>
+  <text x="54" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">die</text>
+  <text x="244" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">条带 + 校验</text>
+  <text x="484" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">12.5% 容量 + 写惩罚</text>
+  <text x="54" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">盘</text>
+  <text x="244" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">主机 RAID / 副本</text>
+  <text x="484" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">更多盘、更多电</text>
+  <text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">一层失效往上走，防护成本翻几倍。所以「够用」比「最强」重要。</text>
+</svg>

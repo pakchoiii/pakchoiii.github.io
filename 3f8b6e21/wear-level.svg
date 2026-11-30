@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">磨损均衡：让所有 block 一起老</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">动态管新写入，静态管老数据</text>
+  <text x="40" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">只有动态均衡</text>
+  <text x="40" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">冷数据霸占低磨损块</text>
+  <rect x="330" y="104" width="46" height="22" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="120" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">1</text>
+  <rect x="330" y="130" width="46" height="22" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#dc2626">480</text>
+  <rect x="330" y="156" width="46" height="22" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#dc2626">500</text>
+  <rect x="330" y="182" width="46" height="22" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="198" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#dc2626">510</text>
+  <text x="40" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">加上静态均衡</text>
+  <text x="40" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">冷数据定期挪窝</text>
+  <rect x="330" y="242" width="46" height="22" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">250</text>
+  <rect x="330" y="268" width="46" height="22" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="284" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">255</text>
+  <rect x="330" y="294" width="46" height="22" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">260</text>
+  <rect x="330" y="320" width="46" height="22" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.18"/>
+  <text x="353" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">248</text>
+  <text x="430" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#dc2626">← 这个块擦了 1 次，那个擦了 510 次</text>
+  <text x="430" y="268" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#0d9488">← 摊平之后，差距控制在几百次以内</text>
+  <rect x="40" y="336" width="800" height="60" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">静态均衡要主动搬「完全有效」的 block，代价是多写、多耗寿命。</text>
+  <text x="58" y="382" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">这是纯粹的交换：用一点额外写入，换整盘寿命不被最差的那个 block 拖累。</text>
+</svg>

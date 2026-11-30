@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">四类典型负载，五个维度</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同一块盘在四行上的表现可以完全不同</text>
+  <rect x="40" y="106" width="800" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">负载</text>
+  <text x="190" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">块大小</text>
+  <text x="326" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">读写比</text>
+  <text x="462" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">随机度</text>
+  <text x="598" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">QD</text>
+  <text x="734" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">最吃什么</text>
+  <rect x="40" y="148" width="800" height="50" rx="0" fill="#fafbfc"/>
+  <text x="54" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#2563eb">OLTP 型</text>
+  <text x="190" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">8 KB</text>
+  <text x="326" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">70 : 30</text>
+  <text x="462" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">随机</text>
+  <text x="598" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">32</text>
+  <text x="734" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">写放大、GC</text>
+  <text x="54" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">分析型</text>
+  <text x="190" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">128 KB</text>
+  <text x="326" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">100 : 0</text>
+  <text x="462" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">顺序</text>
+  <text x="598" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">8</text>
+  <text x="734" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">带宽</text>
+  <rect x="40" y="248" width="800" height="50" rx="0" fill="#fafbfc"/>
+  <text x="54" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#ea580c">日志型</text>
+  <text x="190" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">4 KB</text>
+  <text x="326" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">0 : 100</text>
+  <text x="462" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">顺序</text>
+  <text x="598" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">4</text>
+  <text x="734" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">延迟、fsync</text>
+  <text x="54" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#7c3aed">备份型</text>
+  <text x="190" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">1 MB</text>
+  <text x="326" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">0 : 100</text>
+  <text x="462" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">顺序</text>
+  <text x="598" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">16</text>
+  <text x="734" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">持续带宽</text>
+  <line x1="40" y1="348" x2="840" y2="348" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="40" y="378" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">四类之间没有换算关系：OLTP 强的盘，备份可能很弱。所以「快不快」必须先说是哪一类。</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">Tanner 图：两类节点来回传</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">上排是 bit，下排是校验方程</text>
+  <line x1="150" y1="162" x2="230" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="310" y1="162" x2="230" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="310" y1="162" x2="430" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="470" y1="162" x2="430" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="470" y1="162" x2="630" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="630" y1="162" x2="630" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="780" y1="162" x2="630" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="150" y1="162" x2="630" y2="264" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="150" cy="140" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="150" y="145" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">V1</text>
+  <circle cx="310" cy="140" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="310" y="145" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">V2</text>
+  <circle cx="470" cy="140" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="470" y="145" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">V3</text>
+  <circle cx="630" cy="140" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="630" y="145" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">V4</text>
+  <circle cx="780" cy="140" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="780" y="145" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">V5</text>
+  <circle cx="230" cy="286" r="22" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="230" y="291" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#0d9488">C1</text>
+  <circle cx="430" cy="286" r="22" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="430" y="291" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#0d9488">C2</text>
+  <circle cx="630" cy="286" r="22" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="630" y="291" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#0d9488">C3</text>
+  <text x="40" y="118" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">变量节点（带 LLR）</text>
+  <text x="40" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">校验节点（异或必须为 0）</text>
+  <rect x="40" y="352" width="800" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="376" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">环越短越糟：消息在小圈子里来回传，会把「自己刚说的」当成「多方共识」。</text>
+</svg>

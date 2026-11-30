@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">四样东西一起省掉</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">代价写在下一张，先看收益</text>
+  <rect x="40" y="110" width="380" height="92" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="60" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">GC 搬运</text>
+  <text x="60" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">WA 从 3–5 降到接近 1</text>
+  <rect x="460" y="110" width="380" height="92" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="480" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">L2P 映射表</text>
+  <text x="480" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">从 8 GB 降到几十 MB</text>
+  <rect x="40" y="222" width="380" height="92" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="60" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#7c3aed">预留空间 OP</text>
+  <text x="60" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">7%–28% 可以做到 0</text>
+  <rect x="460" y="222" width="380" height="92" rx="10" fill="#f8fafc" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="480" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">尾延迟 p99</text>
+  <text x="480" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">从 p50 的十倍降到接近 p50</text>
+  <rect x="40" y="330" width="800" height="62" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+  <text x="54" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#ea580c">但 WA 不会自动变成 1：zone 内还有有效数据时，主机自己得搬——控制权换了主人。</text>
+  <text x="54" y="380" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">搬得好，WA 就低；搬得烂，一样高。</text>
+</svg>

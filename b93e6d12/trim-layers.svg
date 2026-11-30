@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">Trim 要穿过的六层</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">任何一层断了，上面看到的都是「命令成功」</text>
+  <rect x="40" y="108" width="700" height="38" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="58" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">应用 / 文件系统</text>
+  <text x="300" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">unlink 之后知道哪些块空了</text>
+  <text x="740" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">发</text>
+  <rect x="40" y="154" width="700" height="38" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="58" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">块层</text>
+  <text x="300" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">discard 请求、合并、限速</text>
+  <text x="740" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">转</text>
+  <rect x="40" y="200" width="700" height="38" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="58" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">驱动 / 传输</text>
+  <text x="300" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">AHCI、SCSI、NVMe 各自翻译</text>
+  <text x="740" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">译</text>
+  <rect x="40" y="246" width="700" height="38" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="58" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">硬件 RAID 卡</text>
+  <text x="300" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">很多老卡不往下传</text>
+  <text x="740" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">断</text>
+  <rect x="40" y="292" width="700" height="38" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="58" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">虚拟化 / 加密层</text>
+  <text x="300" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">allow_discards 默认是关的</text>
+  <text x="740" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">看配置</text>
+  <rect x="40" y="338" width="700" height="38" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="58" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">盘固件</text>
+  <text x="300" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">可以只做一部分，不报错</text>
+  <text x="740" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">打折</text>
+  <text x="40" y="400" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">排查顺序从上往下：先在文件系统确认有在发，再逐层确认有没有被吃掉。</text>
+</svg>

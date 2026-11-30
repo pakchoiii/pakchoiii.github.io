@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">盘越满，写放大涨得越陡</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">WA = 1 / (1 − u)，u 是已经装了多少</text>
+  <line x1="96" y1="320" x2="796" y2="320" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="96" y1="320" x2="96" y2="110" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 117.0,302.0 L 124.0,301.8 L 131.0,301.6 L 138.0,301.4 L 145.0,301.2 L 152.0,301.0 L 159.0,300.8 L 166.0,300.6 L 173.0,300.3 L 180.0,300.1 L 187.0,299.9 L 194.0,299.7 L 201.0,299.4 L 208.0,299.2 L 215.0,298.9 L 222.0,298.7 L 229.0,298.4 L 236.0,298.1 L 243.0,297.8 L 250.0,297.6 L 257.0,297.3 L 264.0,297.0 L 271.0,296.7 L 278.0,296.4 L 285.0,296.0 L 292.0,295.7 L 299.0,295.4 L 306.0,295.0 L 313.0,294.6 L 320.0,294.3 L 327.0,293.9 L 334.0,293.5 L 341.0,293.1 L 348.0,292.7 L 355.0,292.2 L 362.0,291.8 L 369.0,291.3 L 376.0,290.8 L 383.0,290.3 L 390.0,289.8 L 397.0,289.3 L 404.0,288.8 L 411.0,288.2 L 418.0,287.6 L 425.0,287.0 L 432.0,286.3 L 439.0,285.7 L 446.0,285.0 L 453.0,284.3 L 460.0,283.5 L 467.0,282.8 L 474.0,282.0 L 481.0,281.1 L 488.0,280.2 L 495.0,279.3 L 502.0,278.3 L 509.0,277.3 L 516.0,276.2 L 523.0,275.1 L 530.0,273.9 L 537.0,272.7 L 544.0,271.4 L 551.0,270.0 L 558.0,268.5 L 565.0,267.0 L 572.0,265.3 L 579.0,263.5 L 586.0,261.7 L 593.0,259.7 L 600.0,257.5 L 607.0,255.2 L 614.0,252.7 L 621.0,250.0 L 628.0,247.1 L 635.0,243.9 L 642.0,240.5 L 649.0,236.7 L 656.0,232.5 L 663.0,227.9 L 670.0,222.8 L 677.0,217.1 L 684.0,210.6 L 691.0,203.3 L 698.0,195.0 L 705.0,185.4 L 712.0,174.2 L 719.0,160.9 L 726.0,145.0 L 733.0,125.6 L 740.0,110.0 L 747.0,110.0 L 754.0,110.0 L 761.0,110.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="446.0" y1="320" x2="446.0" y2="312" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="446.0" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">50%</text>
+  <line x1="586.0" y1="320" x2="586.0" y2="312" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="586.0" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">70%</text>
+  <line x1="656.0" y1="320" x2="656.0" y2="312" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="656.0" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">80%</text>
+  <line x1="726.0" y1="320" x2="726.0" y2="312" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="726.0" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">90%</text>
+  <line x1="761.0" y1="320" x2="761.0" y2="312" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="761.0" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">95%</text>
+  <line x1="88" y1="302.5" x2="96" y2="302.5" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="82" y="306.5" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">×1</text>
+  <line x1="88" y1="285.0" x2="96" y2="285.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="82" y="289.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">×2</text>
+  <line x1="88" y1="250.0" x2="96" y2="250.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="82" y="254.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">×4</text>
+  <line x1="88" y1="180.0" x2="96" y2="180.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="82" y="184.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">×8</text>
+  <line x1="88" y1="110.0" x2="96" y2="110.0" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="82" y="114.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">×12</text>
+  <text x="796" y="364" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">装满度 →</text>
+  <rect x="40" y="364" width="800" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="391" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">最后那 5% 的空间，代价是前面所有空间的几十倍。这是「别把盘写满」的数学依据。</text>
+</svg>

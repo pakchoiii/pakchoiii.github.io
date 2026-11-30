@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一次写进来，三个人接力</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">越靠左越怕延迟，越靠右越受物理限制</text>
+  <rect x="40" y="132" width="128" height="74" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="104" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#334155">主机</text>
+  <text x="104" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">命令入队</text>
+  <text x="104" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">等回执</text>
+  <rect x="208" y="132" width="128" height="74" rx="8" fill="None" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="272" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">FE</text>
+  <text x="272" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">取命令 / 分 tag</text>
+  <text x="272" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">写回执 / 发中断</text>
+  <rect x="376" y="132" width="128" height="74" rx="8" fill="None" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="440" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">FTL</text>
+  <text x="440" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">翻译地址</text>
+  <text x="440" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">分配页 / 改映射</text>
+  <rect x="544" y="132" width="128" height="74" rx="8" fill="None" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="608" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">BE</text>
+  <text x="608" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">拆成 NAND 操作</text>
+  <text x="608" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">排 die / 管 ECC</text>
+  <rect x="712" y="132" width="128" height="74" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="776" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#334155">NAND</text>
+  <text x="776" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">等 tProg</text>
+  <text x="776" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">返回状态</text>
+  <line x1="168" y1="169" x2="208" y2="169" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <line x1="336" y1="169" x2="376" y2="169" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <line x1="504" y1="169" x2="544" y2="169" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <line x1="672" y1="169" x2="712" y2="169" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr3)"/>
+  <rect x="40" y="300" width="800" height="64" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">FE 和 FTL 通常一共几十微秒；BE 排完队之后，那一次 tProg 是几百微秒。</text>
+  <text x="58" y="344" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以固件能改的不是「等多久」，是「多少个请求同时在等」。</text>
+</svg>

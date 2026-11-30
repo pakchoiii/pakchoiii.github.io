@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">块层做三件事</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">合并收益最大，排序对 SSD 意义不大</text>
+  <rect x="40" y="116" width="250" height="136" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="165" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#0d9488">合并</text>
+  <text x="60" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">· 4K + 4K → 8K</text>
+  <text x="60" y="204" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">· 减少命令数</text>
+  <text x="60" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">· 收益最大</text>
+  <rect x="306" y="116" width="250" height="136" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="431" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#64748b">排序</text>
+  <text x="326" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">· 按扇区号排</text>
+  <text x="326" y="204" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">· 机械盘有用</text>
+  <text x="326" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">· SSD 无感</text>
+  <rect x="572" y="116" width="250" height="136" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="697" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#7c3aed">排队</text>
+  <text x="592" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">· 多队列、每核一套</text>
+  <text x="592" y="204" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">· 无锁竞争</text>
+  <text x="592" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">· 合并机会变少</text>
+  <rect x="40" y="274" width="800" height="84" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="298" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">plug：请求先攒几十微秒再下发，给合并留机会。吞吐好、延迟差。</text>
+  <text x="58" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">多队列：每核一套队列，消除锁竞争，但跨核的请求没法合并。</text>
+  <text x="58" y="348" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">两者都是「并行度」和「合并机会」之间的取舍。</text>
+</svg>

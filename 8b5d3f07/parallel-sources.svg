@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">并行度 = 通道 × die × plane</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">但命令得摊得开，否则单元再多也用不上</text>
+  <rect x="340" y="104" width="200" height="44" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="440" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">主控</text>
+  <line x1="440" y1="148" x2="110" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="68" y="190" width="84" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="110" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">通道</text>
+  <line x1="440" y1="148" x2="330" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="288" y="190" width="84" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="330" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">通道</text>
+  <line x1="440" y1="148" x2="550" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="508" y="190" width="84" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="550" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">通道</text>
+  <line x1="440" y1="148" x2="770" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="728" y="190" width="84" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="770" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">通道</text>
+  <line x1="110" y1="226" x2="84" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="62" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="84" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="110" y1="226" x2="136" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="114" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="136" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="330" y1="226" x2="304" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="282" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="304" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="330" y1="226" x2="356" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="334" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="356" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="550" y1="226" x2="524" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="502" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="524" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="550" y1="226" x2="576" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="554" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="576" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="770" y1="226" x2="744" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="722" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="744" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <line x1="770" y1="226" x2="796" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="774" y="254" width="44" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="796" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">die</text>
+  <text x="40" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">一颗 die 里还有 2–4 个 plane，也能并行。16 通道 × 4 die × 2 plane ≈ 128 个并行单元。</text>
+  <text x="40" y="344" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">这就是为什么 QD 要到 128 左右才饱和——盘的物理并行度就在这个量级。</text>
+  <rect x="40" y="358" width="800" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="381" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">顺序读反而更难摊开：连续地址可能落在同一批 die 上。随机读天然分散，IOPS 往往更高。</text>
+</svg>

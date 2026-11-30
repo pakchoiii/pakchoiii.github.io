@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">稳态判定看「曲线平不平」</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">前几轮的高点是 SLC 缓存给的，不属于这块盘</text>
+  <line x1="96" y1="300" x2="796" y2="300" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="96" y1="300" x2="96" y2="132" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="792" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">测试轮次 →</text>
+  <text x="82" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">IOPS</text>
+  <path d="M 116.0,145.4 L 176.0,167.1 L 236.0,207.3 L 296.0,238.2 L 356.0,249.0 L 416.0,253.6 L 476.0,252.1 L 536.0,255.2 L 596.0,253.6 L 656.0,255.2 L 716.0,253.6 L 776.0,255.2" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="506.0" y="244.35840000000002" width="280.0" height="21.638400000000004" rx="3" fill="#0d9488" fill-opacity="0.16"/>
+  <line x1="506.0" y1="300" x2="506.0" y2="145.44" stroke="#0d9488" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <text x="216" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">缓存期，不算数</text>
+  <text x="636.0" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">稳态</text>
+  <text x="520.0" y="161.44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">进入稳态</text>
+  <text x="786" y="239.632" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#0d9488">±20% 以内，连续五轮</text>
+  <text x="40" y="350" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">同一块盘：空盘 8 万 IOPS，稳态 8 千。两个数字都是真的，</text>
+  <text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">但只有后面那个能写进采购文档。</text>
+</svg>

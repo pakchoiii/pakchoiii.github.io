@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">调度器的三层</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">前台优先、后台保底、后台内部再排序</text>
+  <rect x="40" y="116" width="800" height="66" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="62" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">第一层  前台优先</text>
+  <text x="62" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">有主机请求就先做主机请求，这是铁律</text>
+  <rect x="40" y="196" width="800" height="66" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="62" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">第二层  后台保底</text>
+  <text x="62" y="248" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">前台再忙也留一份资源，否则空闲块只出不进</text>
+  <rect x="40" y="276" width="800" height="66" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="62" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">第三层  后台排序</text>
+  <text x="62" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">GC &gt; 巡检 &gt; 刷新 &gt; 统计</text>
+  <text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">关键约束：NAND 命令一旦发出去就不能中断。一个 tProg 几百微秒，这颗 die 就是被占住的。</text>
+  <text x="40" y="396" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以「让路」只能发生在命令之间——高优先级请求偶尔也要等一个 tProg。</text>
+</svg>

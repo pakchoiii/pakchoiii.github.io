@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">失效是分层的，防护也是</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">越往上，一个故障带走的数据越多</text>
+  <rect x="40" y="108" width="300" height="40" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="56" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">cell</text>
+  <text x="352" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">一个 cell 存不住电荷</text>
+  <text x="840" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="end" fill="#0d9488">ECC 顺手纠掉</text>
+  <rect x="40" y="156" width="380" height="40" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="56" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">页</text>
+  <text x="432" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">一页错太多，超出 ECC</text>
+  <text x="840" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="end" fill="#0d9488">标记坏页，跳过</text>
+  <rect x="40" y="204" width="460" height="40" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="56" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">块</text>
+  <text x="512" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">擦不干净、写不进</text>
+  <text x="840" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="end" fill="#ea580c">预留块替换</text>
+  <rect x="40" y="252" width="560" height="40" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="56" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">die</text>
+  <text x="612" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">一整颗不响应</text>
+  <text x="840" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="end" fill="#dc2626">只能靠条带与校验</text>
+  <rect x="40" y="300" width="600" height="40" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="56" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">盘 / 通道</text>
+  <text x="652" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">主控挂了</text>
+  <text x="840" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="end" fill="#dc2626">只能靠主机侧冗余</text>
+  <text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">前两层归 ECC，第三层归预留块池，第四层开始必须靠冗余结构。</text>
+</svg>

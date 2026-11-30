@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">两类活抢同一批 die</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">调度的单位是 die，不是请求</text>
+  <rect x="40" y="110" width="190" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="135" y="136" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#2563eb">前台 IO</text>
+  <text x="135" y="158" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">有延迟要求，不能停</text>
+  <rect x="40" y="196" width="190" height="60" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="135" y="222" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#334155">后台任务</text>
+  <text x="135" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">GC / 巡检 / 刷新</text>
+  <rect x="276" y="132" width="150" height="100" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="351" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#7c3aed">调度器</text>
+  <text x="351" y="192" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">按 die 分配</text>
+  <text x="351" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">带优先级与配额</text>
+  <line x1="232" y1="140" x2="274" y2="165" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <line x1="232" y1="226" x2="274" y2="200" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="490" y="132" width="78" height="100" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="529" y="156" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#334155">die 0</text>
+  <rect x="502" y="170" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="502" y="188" width="54" height="12" rx="3" fill="#64748b" fill-opacity="0.22"/>
+  <rect x="502" y="206" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="588" y="132" width="78" height="100" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="627" y="156" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#334155">die 1</text>
+  <rect x="600" y="170" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="600" y="188" width="54" height="12" rx="3" fill="#64748b" fill-opacity="0.22"/>
+  <rect x="600" y="206" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="686" y="132" width="78" height="100" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="725" y="156" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#334155">die 2</text>
+  <rect x="698" y="170" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="698" y="188" width="54" height="12" rx="3" fill="#64748b" fill-opacity="0.22"/>
+  <rect x="698" y="206" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="784" y="132" width="78" height="100" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="823" y="156" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#334155">die 3</text>
+  <rect x="796" y="170" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <rect x="796" y="188" width="54" height="12" rx="3" fill="#64748b" fill-opacity="0.22"/>
+  <rect x="796" y="206" width="54" height="12" rx="3" fill="#2563eb" fill-opacity="0.28"/>
+  <line x1="426" y1="182" x2="486" y2="182" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <text x="58" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">混在一个模块里会怎样：GC 搬一个 block 要几毫秒，占着锁，前台的映射查询全堵。</text>
+  <text x="58" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">分层不是为了好看，是为了让「可打断的」在架构上就碰不到「不许停的」。</text>
+</svg>

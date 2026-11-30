@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">睡得越深，醒得越慢</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">PS4 的唤醒比一次 IO 本身慢三个数量级</text>
+  <rect x="40" y="112" width="146" height="62" rx="8" fill="#f8fafc" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="54" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">PS0</text>
+  <text x="54" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">全速，随时能干活</text>
+  <rect x="54" y="186" width="118" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="54" y="186" width="118.0" height="16" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.34"/>
+  <text x="54" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">—</text>
+  <rect x="202" y="112" width="146" height="62" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="216" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">PS1</text>
+  <text x="216" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">关部分单元，降频</text>
+  <rect x="216" y="186" width="118" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="216" y="186" width="73.16" height="16" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.34"/>
+  <text x="216" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">几十 µs</text>
+  <rect x="364" y="112" width="146" height="62" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="378" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#7c3aed">PS2</text>
+  <text x="378" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">链路降到 x1</text>
+  <rect x="378" y="186" width="118" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="378" y="186" width="47.2" height="16" rx="3" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" fill-opacity="0.34"/>
+  <text x="378" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">几百 µs</text>
+  <rect x="526" y="112" width="146" height="62" rx="8" fill="#f8fafc" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="540" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">PS3</text>
+  <text x="540" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">停 DRAM 刷新</text>
+  <rect x="540" y="186" width="118" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="540" y="186" width="25.96" height="16" rx="3" fill="#ea580c" stroke="#ea580c" stroke-width="1" fill-opacity="0.34"/>
+  <text x="540" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">几 ms</text>
+  <rect x="688" y="112" width="146" height="62" rx="8" fill="#f8fafc" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="702" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#dc2626">PS4</text>
+  <text x="702" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">主控基本停机</text>
+  <rect x="702" y="186" width="118" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="702" y="186" width="9.44" height="16" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.34"/>
+  <text x="702" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">几十 ms</text>
+  <text x="40" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">功耗（条越长越费电）　→　唤醒延迟标注在下方</text>
+  <rect x="40" y="282" width="800" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">APST 让盘按空闲时间自己进省电状态；主机可以配表限制它别睡太深。</text>
+  <text x="54" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">PS2 已经把链路降到 x1，带宽掉到四分之一——「省电」和「低延迟」本质矛盾。</text>
+  <text x="54" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">服务器 BIOS 里那个「NVMe 电源管理」选项，选错了就会出现偶发的 50 ms 尖峰。</text>
+</svg>

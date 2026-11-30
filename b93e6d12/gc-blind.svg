@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">GC 看不到「删除」这件事</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">20 页里 16 页是垃圾，它照样全搬</text>
+  <text x="40" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">待回收的块</text>
+  <rect x="40" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="40" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="82" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="82" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="124" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="124" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="166" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="166" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="208" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="208" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="250" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="250" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="292" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="292" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="334" y="124" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="334" y="168" width="36" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="376" y="124" width="36" height="36" rx="4" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="376" y="168" width="36" height="36" rx="4" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="418" y="124" width="36" height="36" rx="4" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="418" y="168" width="36" height="36" rx="4" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="40" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">灰 = 已被删除但盘认为有效   绿 = 真的还有效</text>
+  <line x1="480" y1="190" x2="540" y2="190" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <text x="510" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">全搬</text>
+  <text x="556" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">搬到的目标块</text>
+  <rect x="556" y="124" width="24" height="36" rx="3" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="556" y="168" width="24" height="36" rx="3" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="584" y="124" width="24" height="36" rx="3" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="584" y="168" width="24" height="36" rx="3" fill="#dcfce7" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="612" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="612" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="640" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="640" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="668" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="668" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="696" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="696" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="724" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="724" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="752" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="752" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="780" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="780" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="808" y="124" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="808" y="168" width="24" height="36" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">搬 20 页，只有 4 页有用。写放大、磨损、空闲页全都白费——</text>
+  <text x="40" y="298" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">这就是「删了 100 GB，写速度没回来」的全部原因。</text>
+  <rect x="40" y="320" width="800" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="344" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">Trim 之后：灰页变成「无效」，GC 只搬 4 页，一个块腾出 16 页而不是 4 页。</text>
+  <text x="58" y="366" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">回收效率从 20% 变成 80%。</text>
+</svg>

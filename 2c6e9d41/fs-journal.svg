@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同步写要三次往返</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">日志、数据、元数据，每次都要等落盘</text>
+  <rect x="110" y="116" width="84" height="62" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="152" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#ea580c">写日志</text>
+  <text x="152" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#64748b">先记一笔</text>
+  <rect x="202" y="116" width="84" height="62" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="244" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#64748b">等落盘</text>
+  <text x="244" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#64748b">日志生效</text>
+  <rect x="294" y="116" width="84" height="62" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="336" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#2563eb">写数据</text>
+  <text x="336" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#64748b">真正内容</text>
+  <rect x="386" y="116" width="84" height="62" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="428" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#64748b">等落盘</text>
+  <text x="428" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#64748b">数据到位</text>
+  <rect x="478" y="116" width="84" height="62" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="520" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#7c3aed">写元数据</text>
+  <text x="520" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#64748b">inode</text>
+  <rect x="570" y="116" width="84" height="62" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="612" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#64748b">等落盘</text>
+  <text x="612" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#64748b">事务提交</text>
+  <line x1="40" y1="214" x2="840" y2="214" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="152" cy="214" r="5" fill="#dc2626"/>
+  <circle cx="336" cy="214" r="5" fill="#dc2626"/>
+  <circle cx="520" cy="214" r="5" fill="#dc2626"/>
+  <text x="152" y="240" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#dc2626">往返 1</text>
+  <text x="336" y="240" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#dc2626">往返 2</text>
+  <text x="520" y="240" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#dc2626">往返 3</text>
+  <text x="770" y="240" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">每次几十 µs</text>
+  <rect x="40" y="268" width="800" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">异步写把三者攒起来：日志、数据、元数据合成一次提交，往返从三次变一次。</text>
+  <text x="58" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">但攒的窗口是几毫秒——这几毫秒里掉电，数据就没了。</text>
+  <text x="58" y="344" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以「同步 vs 异步」不是性能选项，是可靠性选项。</text>
+</svg>

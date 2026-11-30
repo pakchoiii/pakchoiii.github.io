@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">TBW 的换算链</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">四个参数，四个可以调的地方</text>
+  <rect x="40" y="120" width="152" height="82" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="116" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">P/E 次数</text>
+  <text x="116" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">颗粒能擦多少次</text>
+  <rect x="212" y="120" width="152" height="82" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="288" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">颗粒容量</text>
+  <text x="288" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">含 OP 与系统区</text>
+  <rect x="384" y="120" width="152" height="82" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="460" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">÷ 写放大</text>
+  <text x="460" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">取决于负载</text>
+  <rect x="556" y="120" width="152" height="82" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="632" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">× 安全系数</text>
+  <text x="632" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">0.5 – 0.7</text>
+  <rect x="728" y="120" width="152" height="82" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="804" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">= TBW</text>
+  <text x="804" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">标在规格书上</text>
+  <text x="40" y="240" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">举例：1.1 TB 颗粒 × 3000 次 ÷ WA 3 × 0.55 ≈ 600 TB</text>
+  <rect x="40" y="262" width="800" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="286" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">链条上每一个参数都是区间，不是点：P/E 是「最差批次的下限」，容量是「实际装了多少」，</text>
+  <text x="58" y="308" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">WA 是「按假设负载算的」，安全系数是「为长尾留的」。</text>
+  <text x="58" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以同一颗颗粒，两家能标出 400 和 800——两家都没说谎，只是假设不同。</text>
+  <text x="40" y="384" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">这也是为什么「实测 TBW 常好于标称」：你落在了区间的乐观那一端。</text>
+</svg>

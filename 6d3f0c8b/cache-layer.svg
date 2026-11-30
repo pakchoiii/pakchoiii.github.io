@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">数据要落三次地</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">每往下一层，掉电丢的风险就少一层</text>
+  <rect x="40" y="116" width="240" height="96" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="160" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">主机 page cache</text>
+  <text x="160" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">write() 就返回了</text>
+  <text x="160" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">内存</text>
+  <rect x="300" y="116" width="240" height="96" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="420" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">盘内写缓存</text>
+  <text x="420" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">攒页、排序、合并</text>
+  <text x="420" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">SRAM / DRAM</text>
+  <rect x="560" y="116" width="240" height="96" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="680" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">颗粒里的电荷</text>
+  <text x="680" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">编程完成才算数</text>
+  <text x="680" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">这才是「落盘」</text>
+  <line x1="288" y1="164" x2="296" y2="164" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <line x1="548" y1="164" x2="556" y2="164" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <text x="40" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">fsync() 的作用，是逼着这条链一次走完：文件系统发 flush，盘把写缓存全刷进颗粒，</text>
+  <text x="40" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">才回「完成」。在这条 flush 返回之前，数据一直在电里，不在电荷里。</text>
+  <rect x="40" y="302" width="800" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以「明明保存了怎么还丢了」：保存只走到第一层。真正落地，得有人喊 fsync。</text>
+</svg>

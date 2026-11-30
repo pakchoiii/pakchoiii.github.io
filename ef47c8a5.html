@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计 | 咕噜元</title><meta name="author" content="咕噜元"><meta name="copyright" content="咕噜元"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Vth 是 Cell 里的电荷量，没有任何端口能把它读出来。工程上靠扫一串读电平、数每一段里有多少颗 Cell，把这条曲线&quot;统&quot;出来——而它最不清楚的地方，恰恰是 ECC 最关心的地方。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计">
+<meta property="og:url" content="https://www.edison007.top/ef47c8a5.html">
+<meta property="og:site_name" content="咕噜元">
+<meta property="og:description" content="Vth 是 Cell 里的电荷量，没有任何端口能把它读出来。工程上靠扫一串读电平、数每一段里有多少颗 Cell，把这条曲线&quot;统&quot;出来——而它最不清楚的地方，恰恰是 ECC 最关心的地方。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/NandDeep/108%20VthDist.webp">
+<meta property="article:published_time" content="2026-11-28T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-26T15:38:15.230Z">
+<meta property="article:author" content="咕噜元">
+<meta property="article:tag" content="NAND">
+<meta property="article:tag" content="存储入门">
+<meta property="article:tag" content="Vth">
+<meta property="article:tag" content="测试">
+<meta property="article:tag" content="统计">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/NandDeep/108%20VthDist.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计",
+  "url": "https://www.edison007.top/ef47c8a5.html",
+  "image": "https://www.edison007.top/img/page/NandDeep/108%20VthDist.webp",
+  "datePublished": "2026-11-28T02:00:00.000Z",
+  "dateModified": "2026-11-26T15:38:15.230Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "咕噜元",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/ef47c8a5.html"><link rel="preload" as="image" href="/img/page/NandDeep/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/NandDeep/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">咕噜元</span></a><a class="nav-page-title" href="/"><span class="site-name">Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-28T02:00:00.000Z" title="发表于 2026-11-28 10:00:00">2026-11-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-26T15:38:15.230Z" title="更新于 2026-11-26 23:38:15">2026-11-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BB%8E-Cell-%E5%88%B0-SSD/">从 Cell 到 SSD</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3079</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 ONFI、JEDEC 等公开标准中的读命令与参数设置定义，以及闪存阈值电压分布测量方面的公开研究整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：这条曲线是谁画出来的"><a href="#前言：这条曲线是谁画出来的" class="headerlink" title="前言：这条曲线是谁画出来的"></a>前言：这条曲线是谁画出来的</h1><p>前面几篇一直在画峰。102 用中心极限定理推出「它一定是钟形」，103 讲 16 个峰挤在一起，104 讲读的时候怎么问。可有个问题一直悬着：</p>
+<p><strong>那条曲线，是谁画出来的？</strong></p>
+<p>Vth 不是温度、不是电压，没有哪个引脚能读出它。它是浮栅上那几百个电子垒出来的电位，藏在氧化层下面，你也摸不到。</p>
+<p>按常理，这种物理量应该有个仪器能测——像示波器那样，探头一搭，读数就出来。</p>
+<p>没有。这颗颗粒只给你一个比较器。</p>
+<h1 id="一、你手上只有一个比较器"><a href="#一、你手上只有一个比较器" class="headerlink" title="一、你手上只有一个比较器"></a>一、你手上只有一个比较器</h1><p>104 讲过这件事，这里再钉一次：读只回答一个是非题。加一个 Vref，看这颗 Cell 导不导通。</p>
+<ul>
+<li>导通，说明它的 Vth 在 Vref 左边；</li>
+<li>截止，说明在右边。</li>
+</ul>
+<p>就这两种结果。你不会得到「Vth &#x3D; 5.23 V」，只会得到「它在某条线的哪一侧」。</p>
+<figure><img src="/ef47c8a5/no-meter.svg" class="" loading='lazy'><figcaption>芯片里没有模数转换器去量那个电位，只有一个比较器——这就是为什么单颗 Cell 的 Vth 从来不是「一个读数」</figcaption></figure>
+
+<p>所以第一件事要说死：<strong>单颗 Cell 的 Vth，测不出来。</strong></p>
+<p>不是「测不准」，而是「没有这个读数」。哪怕你把一颗 Cell 单独拿出来，接到探针台上，能测的也只是它的导通特性——那还是同一条是非题，只不过精度高一点。</p>
+<p>那分布图哪来的？</p>
+<p>答案藏在「分布」这两个字里。你要的从来不是某一颗的 Vth，而是<strong>每一段电压区间里各有多少颗</strong>。这个问题，比较器答得了。</p>
+<h1 id="二、把「有没有」变成「有多少」"><a href="#二、把「有没有」变成「有多少」" class="headerlink" title="二、把「有没有」变成「有多少」"></a>二、把「有没有」变成「有多少」</h1><p>关键的一步在这里：<strong>一次读，读的是一整页，不是一颗。</strong></p>
+<p>一页 16 KB，TLC 每个 Cell 存 3 个 bit，这一页就对应大约 4.4 万颗 Cell。你加一个 Vref，这一页的四万多个 bit 同时被判定——每一颗都在回答同一个问题：我在你左边，还是右边。</p>
+<p>于是你拿到的不是一个 0 或 1，而是一个<strong>比例</strong>。</p>
+<ul>
+<li>加 V1，读一遍：假设 12% 的 Cell 在 V1 左边；</li>
+<li>把 Vref 往上挪一格，读第二遍：28%；</li>
+<li>再挪：50%、72%、88%……</li>
+</ul>
+<p>把这几个点连起来，就是一条<strong>累积分布</strong>：横轴是电压，纵轴是「Vth 低于这个电压的 Cell 占多少」。</p>
+<figure><img src="/ef47c8a5/sweep-cdf.svg" class="" loading='lazy'><figcaption>每一次读只给 1 bit，但一页有四万多颗 Cell——四万多个 1 bit 加起来就成了一个统计量</figcaption></figure>
+
+<p>注意这里发生了什么：<strong>精度不是靠单次测量得来的，是靠样本量堆出来的</strong>。一次读的判定可能出错，但四万颗里错几百颗，比例仍然稳。</p>
+<p>然后是最后一步：<strong>相邻两点相减。</strong></p>
+<p>累积分布告诉我，V1 处是 12%、V2 处是 28%——那落在 V1 到 V2 之间的，就是 16%。每一段都这么减一遍，得到的就是直方图；段分得够细，连起来就是那条钟形曲线。</p>
+<figure><img src="/ef47c8a5/cdf-pdf.svg" class="" loading='lazy'><figcaption>分布不是被「看见」的，是被「减」出来的：两次相邻读的差，就是夹在中间那一段的颗数</figcaption></figure>
+
+<p>这个方法有个名字，叫「扫阈值」或者「读电平扫描」。听上去很土，但它就是全部——没有更高级的手段能直接读出 Vth 的连续值。</p>
+<h2 id="页读和分布读，不是一回事"><a href="#页读和分布读，不是一回事" class="headerlink" title="页读和分布读，不是一回事"></a>页读和分布读，不是一回事</h2><p>这里有个细节，做测试的人几乎都踩过一次。</p>
+<p>TLC 的一条 word line 有 8 个峰，可它分三个逻辑页：LP、UP、XP。你读 LP，只碰得到 2 个判断边界，另外 6 个边界的信息根本不在这一页里。</p>
+<p>所以<strong>读一页 ≠ 画一条曲线</strong>。要画出完整分布，你得把同一条 word line 的几个页都读一遍、把每个 Cell 的 3 个 bit 拼回它的状态；有的产品在测试模式下提供一次性读出全状态的通道，那就省事得多。</p>
+<p>这也解释了 104 里那句话为什么重要：<strong>电平是全集，每次读只用其中几个</strong>。做分布测量的人，脑子里装的是全集。</p>
+<h1 id="三、画一张图，要扫多少次"><a href="#三、画一张图，要扫多少次" class="headerlink" title="三、画一张图，要扫多少次"></a>三、画一张图，要扫多少次</h1><p>方法说清了，接下来是账。</p>
+<p><strong>第一笔账是步长</strong>。步长要细到峰宽的 1&#x2F;5 以下，否则两个相邻的峰会糊成一坨。QLC 的峰间距只有 TLC 的一半，步长自然要更小——峰越密，这活儿越贵。</p>
+<p><strong>第二笔账是点数</strong>。假设窗口 5 V 左右、步长 20 mV，那就是 250 个点。每个点都要真读一次：加上电平、等稳定、判定、把 16 KB 数据传出来。</p>
+<p>单次 tR 是几十微秒，传输也要时间。250 个点乘下来，<strong>画一张完整的图是几十毫秒的量级</strong>——这还是理想情况，不含任何重试。</p>
+<p><strong>第三笔账是样本</strong>。一页的 Cell 数看着不少，摊到每一个峰上就不多了：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th align="center">每 Cell 位数</th>
+<th align="center">一页 16 KB 对应 Cell 数</th>
+<th align="center">画满所有峰时每峰样本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SLC</td>
+<td align="center">1</td>
+<td align="center">约 13 万</td>
+<td align="center">约 6.5 万</td>
+</tr>
+<tr>
+<td>MLC</td>
+<td align="center">2</td>
+<td align="center">约 6.5 万</td>
+<td align="center">约 1.6 万</td>
+</tr>
+<tr>
+<td>TLC</td>
+<td align="center">3</td>
+<td align="center">约 4.4 万</td>
+<td align="center">约 5.5 千</td>
+</tr>
+<tr>
+<td>QLC</td>
+<td align="center">4</td>
+<td align="center">约 3.3 万</td>
+<td align="center">约 2 千</td>
+</tr>
+</tbody></table>
+<p>（都是量级，随页大小与代次变化。）</p>
+<p>每峰两千颗是什么概念？画出来的直方图是这样的：</p>
+<figure><img src="/ef47c8a5/sample-noise.svg" class="" loading='lazy'><figcaption>上面那排毛刺不是测量坏了，是统计噪声本身——样本少的时候，直方图天然是尖的</figcaption></figure>
+
+<p>想让它平滑，就得合并多条 word line，把样本堆到百万级。可这么做又引入新问题：不同 word line 的位置不一样，program disturb 的累积不一样，峰本来就有细微差别——你把它们混在一起，曲线是好看了，但那是「平均而言」的曲线，不是某一条 word line 的真实状态。</p>
+<p><strong>测试里所有的取舍，最后都落在这一句上：要么样本够，要么代表性强，很难两全。</strong></p>
+<h1 id="四、尾巴永远画不准"><a href="#四、尾巴永远画不准" class="headerlink" title="四、尾巴永远画不准"></a>四、尾巴永远画不准</h1><p>现在讲这篇文章最要紧的一件事。</p>
+<p>前面那些比例，都有统计误差。误差有多大？比例 p 的标准差，约等于 <strong>√( p × (1−p) ÷ N )</strong>。</p>
+<p>N 是一页的样本数，TLC 大约四万四。</p>
+<p>代两个数进去：</p>
+<ul>
+<li>峰顶附近，p ≈ 0.5，误差约 0.24%——<strong>准得不像话</strong>；</li>
+<li>尾巴上，p &#x3D; 1e-4，期望计数只有 4.4 颗，相对误差接近 50%——<strong>完全不可信</strong>。</li>
+</ul>
+<p>同样是四万四千个样本，峰顶能算出小数点后三位，尾巴连数量级都悬。</p>
+<figure><img src="/ef47c8a5/tail-error.svg" class="" loading='lazy'><figcaption>纵轴是对数。红带是统计波动范围——它在峰顶细成一条线，到尾巴上张开一个数量级</figcaption></figure>
+
+<p>麻烦在于：<strong>UECC 恰恰由尾巴决定。</strong></p>
+<p>一页数据能不能救回来，不看峰顶那一万颗「典型」的 Cell，看的是最靠外的那几千颗——它们的 Vth 跑得最远，最容易跨过判断线。而这一段，正是图上误差最大的地方。</p>
+<p><strong>看得最清的地方最不要紧，最要紧的地方看不清楚</strong>。这句话基本概括了分布测量的全部困境。</p>
+<p>所以工程上不会真的去画完整直方图。</p>
+<p><strong>量产测试用的是另一个数：FBC（fail bit count，错误位数）。</strong></p>
+<p>做法很朴素：往一页里写一份已知的数据，读回来逐位比对，差了几位就是几。不需要分布，不需要扫 250 个点——你手里有原始数据，直接数错就行了。</p>
+<p>这看起来绕开了分布，其实是<strong>给尾巴装了个放大镜</strong>：错误全部来自尾巴，数错等于只盯着尾巴看，而且精确到「这一页错了 37 位」这种程度，比「尾巴的比例约 3e-4」有用得多。</p>
+<p>代价是它只告诉你「错了多少」，不告诉你「为什么错」。是峰整体挪了？还是峰变宽了？FBC 答不了——那是下一层的事。</p>
+<h1 id="五、图上还有两个错觉"><a href="#五、图上还有两个错觉" class="headerlink" title="五、图上还有两个错觉"></a>五、图上还有两个错觉</h1><p>最后补两个看图的常识，都是第一次画分布时容易想歪的。</p>
+<p><strong>第一个：两端的峰只有一半。</strong></p>
+<p>最左边那个擦除态，右边被「擦除验证」削成了陡壁——擦到低于 Ev 就停手，再往上的部分不存在。最右边那个最高态反过来，左边被编程验证削平。</p>
+<p>所以真实的曲线不是一排完整对称的钟，而是：中间几个峰两侧都有自然的尾巴，两端各被切掉半边。</p>
+<figure><img src="/ef47c8a5/peak-edges.svg" class="" loading='lazy'><figcaption>陡壁不是画图时截的，是验证机制留下的：编程到验证电平就停，超出那一段根本不会被写出来</figcaption></figure>
+
+<p><strong>第二个：峰之间的「谷」不是零。</strong></p>
+<p>两个峰相邻，各自的尾巴会伸进中间那块地方。谷底的高度，是两个尾巴叠加的结果——不是「几乎没有 Cell」，而是「还有一点点」。</p>
+<p>这一点非常要紧。判断线要放在谷里，谷有多深，决定了你有多少余量：</p>
+<ul>
+<li>谷深，判断线放偏一点也还能读对；</li>
+<li>谷浅，判断线几乎踩在刀尖上。</li>
+</ul>
+<p>QLC 的 16 个峰把窗口切得更碎，谷自然更浅——这就是 103 里那句「判错余量少了一半」在分布图上的样子。</p>
+<h1 id="六、同一件事，三种时间尺度"><a href="#六、同一件事，三种时间尺度" class="headerlink" title="六、同一件事，三种时间尺度"></a>六、同一件事，三种时间尺度</h1><p>到现在为止，我们讲的都是「停机画图」。可这件事在工程里有三个版本，精度和代价各不相同。</p>
+<p><strong>离线：画全图</strong>。几十毫秒一次，换来一条完整曲线。104 里那 7 个、15 个读电平的位置，就是这么做出来的——出厂标定时扫一遍，找谷底，写进参数表。</p>
+<p><strong>量产：点测</strong>。不画图，只在你关心的几个电压上数错误。几毫秒，够用来判一颗 block 是好是坏、谷偏没偏。</p>
+<p><strong>运行中：窗口化</strong>。盘在机房里跑着，不可能停下来扫 250 个点。固件只能做近似：在预期谷位附近试几个偏移，比一比哪个错误少。有些颗粒把这个动作做进了 die 里，代价是十几个 tRD 的延迟。</p>
+<p>三种做法，本质是同一件事的三种精度。<strong>分布从来没被真正”测”到过，我们一直只是在它上面采样。</strong></p>
+<h1 id="总结：四句话"><a href="#总结：四句话" class="headerlink" title="总结：四句话"></a>总结：四句话</h1><ul>
+<li><strong>Vth 没有读数</strong>：读是比较器，不是电压表；单颗 Cell 的 Vth 永远测不出来。</li>
+<li><strong>分布是统计出来的</strong>：扫一串电平，每次读一整页得一个比例，相邻相减得到每一段的颗数。</li>
+<li><strong>精度靠样本量</strong>：一页只有几万颗，摊到每个峰就几千——想平滑就得合并，合并就损失代表性。</li>
+<li><strong>尾巴决定生死，却最不准</strong>：峰顶的误差千分之几，尾巴可以差半个数量级；所以量产不画图，直接数错误。</li>
+</ul>
+<p>到这里，我们有了看峰的图、有了读峰的办法，也知道这张图哪里靠得住、哪里靠不住。</p>
+<p>可这张图是停机扫出来的。一块盘在机房里跑三年，没人给它停机的时间——<strong>它的固件手里只有一张表和几次偏移读。</strong></p>
+<p>那些电压从哪来、什么时候该换一组、颗粒自己又能不能动手找谷？</p>
+<p>下一篇，讲重读表、跟踪，和 die 里的那套扫谷电路。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.onfi.org/">ONFI 官网（Open NAND Flash Interface Workgroup）</a>——读命令、状态查询与参数设置（Set Feature &#x2F; Get Feature）的接口定义，具体地址与取值以厂商规格为准</li>
+<li><a target="_blank" rel="noopener" href="https://www.jedec.org/standards-documents/docs/jesd230c">JEDEC JESD230《NAND Flash Interface Interoperability》</a>——Toggle 侧接口与两套接口的互操作定义</li>
+</ul>
+<p>我们下一篇见。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">咕噜元</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/ef47c8a5.html">https://www.edison007.top/ef47c8a5.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">咕噜元</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/NAND/">NAND</a><a class="post-meta__tags" href="/tags/%E5%AD%98%E5%82%A8%E5%85%A5%E9%97%A8/">存储入门</a><a class="post-meta__tags" href="/tags/Vth/">Vth</a><a class="post-meta__tags" href="/tags/%E6%B5%8B%E8%AF%95/">测试</a><a class="post-meta__tags" href="/tags/%E7%BB%9F%E8%AE%A1/">统计</a></div><div class="post-share"><div class="social-share" data-image="/img/page/NandDeep/108%20VthDist.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/38cffe7f.html" title="NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD"><img class="cover" src="/img/page/NandDeep/109%20ReadRetry.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD</div></div><div class="info-2"><div class="info-item-1">retention 让峰左移、disturb 让它右移、磨损让它变宽——所以固定电压从一开始就不成立。这篇讲重读表怎么用、Vth Tracking 怎么在运行中估计峰的位置，以及颗粒自己怎么在 die 里找谷。</div></div></div></a><a class="pagination-related" href="/2631b8f0.html" title="NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工"><img class="cover" src="/img/page/NandDeep/107%20OnDieECC.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工</div></div><div class="info-2"><div class="info-item-1">颗粒里面还有一道纠错闸门，纠完才把数据送上总线。这解释了为什么「标称 BER」和你测的数字对不上，也解释了为什么量产测试必须能读到 raw 数据。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/8ce91d4f.html" title="NAND 一个格子存 3 个 bit：TLC 的 8 个峰是怎么来的"><img class="cover" src="/img/page/NandDeep/102%20%E5%85%AB%E5%B3%B0%E4%B8%8E%E6%A0%BC%E9%9B%B7%E7%A0%81.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-13</div><div class="info-item-2">NAND 一个格子存 3 个 bit：TLC 的 8 个峰是怎么来的</div></div><div class="info-2"><div class="info-item-1">编程是一个脉冲一个脉冲垫上去的，几百万个 Cell 的 Vth 怎么可能整齐划一？答案是不可能——它们散成 8 个峰，而峰的排序方式比峰本身更讲究。</div></div></div></a><a class="pagination-related" href="/fce3bca2.html" title="NAND 浮栅里的一个 bit，为什么只要几百个电子"><img class="cover" src="/img/page/NandDeep/101%20%E6%B5%AE%E6%A0%85%E4%B8%8EVth.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-11</div><div class="info-item-2">NAND 浮栅里的一个 bit，为什么只要几百个电子</div></div><div class="info-2"><div class="info-item-1">给浮栅加 20 伏，真正被关进去的电子只有几百个——手机里几万张照片，每个 bit 背后就站着这么点「犯人」。这篇把这个数字从头算一遍。</div></div></div></a><a class="pagination-related" href="/2631b8f0.html" title="NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工"><img class="cover" src="/img/page/NandDeep/107%20OnDieECC.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工</div></div><div class="info-2"><div class="info-item-1">颗粒里面还有一道纠错闸门，纠完才把数据送上总线。这解释了为什么「标称 BER」和你测的数字对不上，也解释了为什么量产测试必须能读到 raw 数据。</div></div></div></a><a class="pagination-related" href="/eeffe57a.html" title="SRAM、DRAM、NAND：三种砖块，三种命运"><img class="cover" src="/img/page/HBF/002%20%E5%AD%98%E5%82%A8%E7%9A%84%E6%9C%80%E5%B0%8F%E5%8D%95%E5%85%83.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-30</div><div class="info-item-2">SRAM、DRAM、NAND：三种砖块，三种命运</div></div><div class="info-2"><div class="info-item-1">前言：兑现预告——差别就在“怎么存 1 个 bit”上一篇结尾我们说：接下来把“存储的最小单元”讲透——SRAM、DRAM 和 NAND，分别是怎么存 1 个 bit 的？ 你可能会想：这跟我有什么关系？关系很大。三种存储器的所有性格差异，几乎都写在它们的最小单元里：  为什么 CPU 缓存那么快，却只做得起几十 MB？ 为什么内存条隔几十毫秒就要“刷新”一次？ 为什么 SSD 断了电，数据还在？  这三个问题的答案，都要从“存 1 个 bit”说起。 打个比方：存储器是大楼，存储单元就是砖块。砖块的形状和材质，决定了楼能盖多高、造价多贵、住得舒不舒服。今天我们就把三种砖块逐一拆开看。 一、SRAM：六个晶体管互相“锁死”SRAM（Static Random Access Memory，静态随机存取存储器），就是 CPU 里 L1&#x2F;L2&#x2F;L3 缓存的原材料。 它存 1 个 bit 的方式，是三种里面最“豪华”的——用 6 个晶体管（行话叫 6T 单元）。 两个反相器，首尾相接反相器（Inverter） 是个“说反话”的装置：输入 1 它输出 0，输入 0 它输...</div></div></div></a><a class="pagination-related" href="/50b8a8e0.html" title="CPU 拿数据只要 1 秒，翻一次硬盘为什么要等 4 个月？"><img class="cover" src="/img/page/HBF/003%20%E5%86%85%E5%AD%98%E9%87%91%E5%AD%97%E5%A1%94.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-01</div><div class="info-item-2">CPU 拿数据只要 1 秒，翻一次硬盘为什么要等 4 个月？</div></div><div class="info-2"><div class="info-item-1">前言：从砖块到大楼上一篇我们把三种存储单元拆开看了：SRAM 的锁存器、DRAM 的电容、NAND 的浮栅——那是“砖块”的故事。 但一台真实的计算机，从不会只用一种存储器。它把好几种存储器组装成一栋大楼：快的在上、慢的在下，贵的少放、便宜的多放，中间靠搬运工衔接。 这就是今天的主角：存储层级（Memory Hierarchy），江湖人称“内存金字塔”。 为什么要分层？因为世界上不存在又快、又大、又便宜的存储器。SRAM 快但贵，NAND 便宜但慢，谁也通吃不了——于是工程师让它们组队分工。 一、完整的金字塔：从寄存器到硬盘      完整的内存金字塔：寄存器、三级缓存、主内存、HBF、SSD 与硬盘——HBF 是新插入的层级   从上往下逐层看一遍。先说明：下面的数字都是典型量级，不同产品、不同年份差别很大，看数量级就好。  寄存器（Register）：CPU 内部直接装载数据的格子，延迟不到 1 纳秒，容量按 KB 甚至“个”来数——快到没朋友，也贵到没法按 GB 报价。 L1 &#x2F; L2 &#x2F; L3 缓存：全由 SRAM 组成。L1 延迟约 1ns、几十 K...</div></div></div></a><a class="pagination-related" href="/6bb3e7fd.html" title="NAND 入门：浮栅、SLC&#x2F;MLC&#x2F;TLC&#x2F;QLC、3D 堆叠与 FTL"><img class="cover" src="/img/page/HBF/008%20NAND%E5%85%A5%E9%97%A8.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-11</div><div class="info-item-2">NAND 入门：浮栅、SLC&#x2F;MLC&#x2F;TLC&#x2F;QLC、3D 堆叠与 FTL</div></div><div class="info-2"><div class="info-item-1">前言：该进“仓库”看看了前面几篇，我们把 DRAM 和 HBM 摸了个透：它们是计算芯片身边的“工作台”，快是快，但贵、容量小、一断电就忘事。 而 HBF 的主角——NAND Flash——就是第一篇里那个“仓库”：容量大、便宜、断电不丢数据。想真正理解 HBF 为什么这么设计，得先弄明白这座仓库本身：货（数据）怎么存、怎么摆、为什么便宜、又慢在哪。 这篇是 NAND 入门：只讲主干，把读者领进门。涉及物理细节和深入话题（浮栅结构、Vth 分布、Read Level、接口 Training 等），这篇点到为止，后续再开专题细聊。 一、一个 bit 怎么存：浮栅里的电子NAND 存 1 个 bit 的最小单元叫 Cell（存储单元），本体是一颗浮栅晶体管（Floating-gate MOSFET，FGMOS）：在普通晶体管的栅极里，多加一层“悬浮”的浮栅（Floating Gate）。往里注入电子，电子就被困在里面——不供电也跑不掉，这就是“非易失”的来源。 电子的多少会改变晶体管的阈值电压（Vth）：浮栅里电子越多，Vth 越高，晶体管越难导通。读取时施加一个判断电压，看导通与否...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">咕噜元</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临咕噜元，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E8%BF%99%E6%9D%A1%E6%9B%B2%E7%BA%BF%E6%98%AF%E8%B0%81%E7%94%BB%E5%87%BA%E6%9D%A5%E7%9A%84"><span class="toc-number">1.</span> <span class="toc-text">前言：这条曲线是谁画出来的</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BD%A0%E6%89%8B%E4%B8%8A%E5%8F%AA%E6%9C%89%E4%B8%80%E4%B8%AA%E6%AF%94%E8%BE%83%E5%99%A8"><span class="toc-number">2.</span> <span class="toc-text">一、你手上只有一个比较器</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%8A%8A%E3%80%8C%E6%9C%89%E6%B2%A1%E6%9C%89%E3%80%8D%E5%8F%98%E6%88%90%E3%80%8C%E6%9C%89%E5%A4%9A%E5%B0%91%E3%80%8D"><span class="toc-number">3.</span> <span class="toc-text">二、把「有没有」变成「有多少」</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B5%E8%AF%BB%E5%92%8C%E5%88%86%E5%B8%83%E8%AF%BB%EF%BC%8C%E4%B8%8D%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B"><span class="toc-number">3.1.</span> <span class="toc-text">页读和分布读，不是一回事</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%94%BB%E4%B8%80%E5%BC%A0%E5%9B%BE%EF%BC%8C%E8%A6%81%E6%89%AB%E5%A4%9A%E5%B0%91%E6%AC%A1"><span class="toc-number">4.</span> <span class="toc-text">三、画一张图，要扫多少次</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%B0%BE%E5%B7%B4%E6%B0%B8%E8%BF%9C%E7%94%BB%E4%B8%8D%E5%87%86"><span class="toc-number">5.</span> <span class="toc-text">四、尾巴永远画不准</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%9B%BE%E4%B8%8A%E8%BF%98%E6%9C%89%E4%B8%A4%E4%B8%AA%E9%94%99%E8%A7%89"><span class="toc-number">6.</span> <span class="toc-text">五、图上还有两个错觉</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%8C%E4%B8%89%E7%A7%8D%E6%97%B6%E9%97%B4%E5%B0%BA%E5%BA%A6"><span class="toc-number">7.</span> <span class="toc-text">六、同一件事，三种时间尺度</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%BB%E7%BB%93%EF%BC%9A%E5%9B%9B%E5%8F%A5%E8%AF%9D"><span class="toc-number">8.</span> <span class="toc-text">总结：四句话</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/21c563a8.html" title="NAND 一颗 die 的剖面：plane、block、page 与并行度"><img src="/img/page/NandDeep/110%20DieAnatomy.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NAND 一颗 die 的剖面：plane、block、page 与并行度"/ loading='lazy'></a><div class="content"><a class="title" href="/21c563a8.html" title="NAND 一颗 die 的剖面：plane、block、page 与并行度">NAND 一颗 die 的剖面：plane、block、page 与并行度</a><time datetime="2026-11-30T02:00:00.000Z" title="发表于 2026-11-30 10:00:00">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/38cffe7f.html" title="NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD"><img src="/img/page/NandDeep/109%20ReadRetry.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD"/ loading='lazy'></a><div class="content"><a class="title" href="/38cffe7f.html" title="NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD">NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD</a><time datetime="2026-11-29T02:00:00.000Z" title="发表于 2026-11-29 10:00:00">2026-11-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/ef47c8a5.html" title="Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计"><img src="/img/page/NandDeep/108%20VthDist.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计"/ loading='lazy'></a><div class="content"><a class="title" href="/ef47c8a5.html" title="Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计">Vth 分布是怎么画出来的：测不到单颗 Cell，只能统计</a><time datetime="2026-11-28T02:00:00.000Z" title="发表于 2026-11-28 10:00:00">2026-11-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2631b8f0.html" title="NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工"><img src="/img/page/NandDeep/107%20OnDieECC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工"/ loading='lazy'></a><div class="content"><a class="title" href="/2631b8f0.html" title="NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工">NAND 的第一道防线：on-die ECC 与主控 ECC 怎么分工</a><time datetime="2026-11-27T13:00:00.000Z" title="发表于 2026-11-27 21:00:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/8ed16033.html" title="NAND 写进去的电子会自己跑：错误是常态，不是意外"><img src="/img/page/NandDeep/106%20Errors.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NAND 写进去的电子会自己跑：错误是常态，不是意外"/ loading='lazy'></a><div class="content"><a class="title" href="/8ed16033.html" title="NAND 写进去的电子会自己跑：错误是常态，不是意外">NAND 写进去的电子会自己跑：错误是常态，不是意外</a><time datetime="2026-11-25T13:00:00.000Z" title="发表于 2026-11-25 21:00:00">2026-11-25</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 咕噜元</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

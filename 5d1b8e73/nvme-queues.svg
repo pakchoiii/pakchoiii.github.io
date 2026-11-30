@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">64K 条队列，每核一套</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">多占一点内存，换来无锁并发</text>
+  <text x="56" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#334155">CPU 核</text>
+  <text x="196" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">提交队列 SQ</text>
+  <text x="376" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">完成队列 CQ</text>
+  <text x="586" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">门铃</text>
+  <rect x="40" y="122" width="100" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="90.0" y="149.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">核 0</text>
+  <rect x="170" y="122" width="150" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="245.0" y="149.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">SQ · 64 B × N</text>
+  <line x1="322" y1="144" x2="358" y2="144" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr0)"/>
+  <rect x="360" y="122" width="150" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="435.0" y="149.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">CQ · 16 B × N</text>
+  <rect x="536" y="130" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <rect x="570" y="130" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <line x1="604" y1="144" x2="648" y2="144" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr1)"/>
+  <rect x="40" y="182" width="100" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="90.0" y="209.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">核 1</text>
+  <rect x="170" y="182" width="150" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="245.0" y="209.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">SQ · 64 B × N</text>
+  <line x1="322" y1="204" x2="358" y2="204" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr2)"/>
+  <rect x="360" y="182" width="150" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="435.0" y="209.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">CQ · 16 B × N</text>
+  <rect x="536" y="190" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <rect x="570" y="190" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <line x1="604" y1="204" x2="648" y2="204" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr3)"/>
+  <rect x="40" y="242" width="100" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="90.0" y="269.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">核 2</text>
+  <rect x="170" y="242" width="150" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="245.0" y="269.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">SQ · 64 B × N</text>
+  <line x1="322" y1="264" x2="358" y2="264" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr4)"/>
+  <rect x="360" y="242" width="150" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="435.0" y="269.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">CQ · 16 B × N</text>
+  <rect x="536" y="250" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <rect x="570" y="250" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <line x1="604" y1="264" x2="648" y2="264" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr5)"/>
+  <rect x="40" y="302" width="100" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="90.0" y="329.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">核 3</text>
+  <rect x="170" y="302" width="150" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="245.0" y="329.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">SQ · 64 B × N</text>
+  <line x1="322" y1="324" x2="358" y2="324" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr6)"/>
+  <rect x="360" y="302" width="150" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="435.0" y="329.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">CQ · 16 B × N</text>
+  <rect x="536" y="310" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <rect x="570" y="310" width="28" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <line x1="604" y1="324" x2="648" y2="324" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr7)"/>
+  <rect x="650" y="118" width="190" height="232" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="664" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#7c3aed">主控</text>
+  <text x="664" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">65535 条队列</text>
+  <text x="664" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">每条最多 65536 深</text>
+  <text x="664" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">每条队列一对</text>
+  <text x="664" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">SQ / CQ + 中断</text>
+  <rect x="40" y="356" width="800" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="384" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">队列数按核数开：开多了没人用，开少了多个核抢一条，又回到锁竞争。</text>
+</svg>

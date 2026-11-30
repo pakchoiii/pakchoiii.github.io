@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">功耗上限 = min（插座供电，散热能力）</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">不是盘厂想省电，是形态给不了那么多</text>
+  <text x="40" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#2563eb">M.2 2280</text>
+  <rect x="260" y="104" width="480" height="36" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="260" y="104" width="153.6" height="36" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.32"/>
+  <text x="425.6" y="127" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#2563eb">8 W</text>
+  <text x="40" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">主板 3.3 V 供电，无风道</text>
+  <text x="40" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">E1.S 5.9 mm</text>
+  <rect x="260" y="170" width="480" height="36" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="260" y="170" width="230.4" height="36" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.2" fill-opacity="0.32"/>
+  <text x="502.4" y="193" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">12 W</text>
+  <text x="40" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">有风道，散热面小</text>
+  <text x="40" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">E1.S 15 mm</text>
+  <rect x="260" y="236" width="480" height="36" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="260" y="236" width="384.0" height="36" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.2" fill-opacity="0.32"/>
+  <text x="656.0" y="259" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">20 W</text>
+  <text x="40" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">加厚散热片</text>
+  <text x="40" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#7c3aed">U.2 / E3.S</text>
+  <rect x="260" y="302" width="480" height="36" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="260" y="302" width="480.0" height="36" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2" fill-opacity="0.32"/>
+  <text x="752.0" y="325" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#7c3aed">25 W</text>
+  <text x="40" y="346" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">12 V 独立供电 + 鳍片</text>
+  <rect x="40" y="356" width="800" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="379" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">同一代颗粒，M.2 盘的持续写入往往只有企业盘的一半——不是颗粒差，是散不出去。</text>
+</svg>

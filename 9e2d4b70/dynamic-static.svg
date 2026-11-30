@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">动态缓存越空越大，静态缓存始终如一</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">前者跑分好看，后者行为可预测</text>
+  <line x1="90" y1="300" x2="810" y2="300" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="90" y1="300" x2="90" y2="110" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="450" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">盘的装载率 →</text>
+  <text x="70" y="110" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">缓存</text>
+  <path d="M 90.0,130.0 L 97.0,132.4 L 104.0,134.7 L 111.0,137.1 L 118.0,139.4 L 125.0,141.8 L 132.0,144.1 L 139.0,146.4 L 146.0,148.7 L 153.0,151.0 L 160.0,153.3 L 167.0,155.6 L 174.0,157.9 L 181.0,160.1 L 188.0,162.4 L 195.0,164.6 L 202.0,166.8 L 209.0,169.0 L 216.0,171.2 L 223.0,173.4 L 230.0,175.6 L 237.0,177.8 L 244.0,179.9 L 251.0,182.1 L 258.0,184.2 L 265.0,186.4 L 272.0,188.5 L 279.0,190.6 L 286.0,192.7 L 293.0,194.8 L 300.0,196.8 L 307.0,198.9 L 314.0,200.9 L 321.0,203.0 L 328.0,205.0 L 335.0,207.0 L 342.0,209.0 L 349.0,211.0 L 356.0,212.9 L 363.0,214.9 L 370.0,216.9 L 377.0,218.8 L 384.0,220.7 L 391.0,222.6 L 398.0,224.5 L 405.0,226.4 L 412.0,228.3 L 419.0,230.1 L 426.0,231.9 L 433.0,233.8 L 440.0,235.6 L 447.0,237.4 L 454.0,239.2 L 461.0,240.9 L 468.0,242.7 L 475.0,244.4 L 482.0,246.1 L 489.0,247.8 L 496.0,249.5 L 503.0,251.2 L 510.0,252.9 L 517.0,254.5 L 524.0,256.1 L 531.0,257.7 L 538.0,259.3 L 545.0,260.9 L 552.0,262.5 L 559.0,264.0 L 566.0,265.5 L 573.0,267.0 L 580.0,268.5 L 587.0,270.0 L 594.0,271.4 L 601.0,272.8 L 608.0,274.2 L 615.0,275.6 L 622.0,276.9 L 629.0,278.3 L 636.0,279.6 L 643.0,280.9 L 650.0,282.1 L 657.0,283.4 L 664.0,284.6 L 671.0,285.8 L 678.0,286.9 L 685.0,288.1 L 692.0,289.2 L 699.0,290.2 L 706.0,291.3 L 713.0,292.3 L 720.0,293.2 L 727.0,294.2 L 734.0,295.0 L 741.0,295.9 L 748.0,296.7 L 755.0,297.4" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 90.0,240.0 L 800.0,240.0" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#ea580c">动态（随空闲空间）</text>
+  <text x="600" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#0d9488">静态（固定划走一块）</text>
+  <text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">动态不损失标称容量，但装满后缓存归零；静态损失容量，但满盘仍有兜底。</text>
+</svg>

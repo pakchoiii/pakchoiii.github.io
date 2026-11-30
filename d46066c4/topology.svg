@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470">
+  <rect width="880" height="470" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">BE 排程的对象，是四级结构里的一个位置</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同一时刻，一个 die 只能做一件事</text>
+  <text x="40" y="136" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">8 个通道</text>
+  <rect x="200" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="238" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH0</text>
+  <rect x="284" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="322" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH1</text>
+  <rect x="368" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="406" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH2</text>
+  <rect x="452" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="490" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH3</text>
+  <rect x="536" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="574" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH4</text>
+  <rect x="620" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="658" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH5</text>
+  <rect x="704" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="742" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH6</text>
+  <rect x="788" y="120" width="76" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="826" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">CH7</text>
+  <text x="40" y="206" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">CH0 挂 4 个 CE</text>
+  <rect x="200" y="190" width="150" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="275" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">CE0</text>
+  <rect x="362" y="190" width="150" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="437" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">CE1</text>
+  <rect x="524" y="190" width="150" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="599" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">CE2</text>
+  <rect x="686" y="190" width="150" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="761" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">CE3</text>
+  <text x="40" y="276" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">CE0 挂 2 个 die</text>
+  <rect x="200" y="260" width="200" height="34" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="300" y="282" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#7c3aed">die 0</text>
+  <rect x="412" y="260" width="200" height="34" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="512" y="282" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#7c3aed">die 1</text>
+  <text x="40" y="346" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">die0 的 4 个 plane</text>
+  <rect x="200" y="330" width="156" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="278" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">plane 0</text>
+  <rect x="368" y="330" width="156" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="446" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">plane 1</text>
+  <rect x="536" y="330" width="156" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="614" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">plane 2</text>
+  <rect x="704" y="330" width="156" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="782" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">plane 3</text>
+  <line x1="180" y1="158" x2="180" y2="364" stroke="#cbd5e1" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <rect x="40" y="382" width="800" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="404" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">一个 die 在任一时刻只能做一件事：编程、读、擦，三选一。多 plane 同步编程要求地址对齐，</text>
+  <text x="58" y="426" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">凑不齐就退回单 plane。顺序大块写之所以快，一半是因为它更容易凑齐这个条件。</text>
+  <text x="58" y="446" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">总并行单元 = 通道 × CE × die × plane，是这块盘带宽的天花板。</text>
+</svg>

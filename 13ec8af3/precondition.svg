@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">预处理：把盘推到该在的状态</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">这一步最花时间，也最不能省</text>
+  <rect x="40" y="120" width="178" height="78" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="56" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#2563eb">① 顺序写满</text>
+  <text x="56" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">吃掉 SLC 缓存</text>
+  <line x1="222" y1="159" x2="242" y2="159" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="246" y="120" width="178" height="78" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="262" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#2563eb">② 再写一遍</text>
+  <text x="262" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">此时才没有空块</text>
+  <line x1="428" y1="159" x2="448" y2="159" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="452" y="120" width="178" height="78" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="468" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#7c3aed">③ 目标负载</text>
+  <text x="468" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">跑到曲线平掉</text>
+  <line x1="634" y1="159" x2="654" y2="159" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <rect x="658" y="120" width="178" height="78" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="674" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0d9488">④ 五轮判据</text>
+  <text x="674" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">离散度进 ±20%</text>
+  <text x="40" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">时间成本参考：4 TB 盘，写两遍 8 TB，按 1 GB/s 算两小时多；加上 GC 收敛，实际 3–4 小时。</text>
+  <text x="40" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以一块盘跑一次可信的稳态测试，是一整天的事。「十分钟评测」只能测到 FOB。</text>
+  <rect x="40" y="286" width="800" height="62" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+  <text x="54" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#ea580c">为什么写两遍：写第一遍时盘里全是空块，GC 几乎不干活，还是准 FOB 状态。</text>
+  <text x="54" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">写第二遍时没有空块了，每一笔都要先回收——这才是真实的稳态负载。</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="360" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">改一行映射，不重写整张表</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">只追加一条日志，攒够了再拍快照</text>
+  <text x="40" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">内存里的映射表</text>
+  <rect x="40" y="126" width="92" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="86" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">L2P …</text>
+  <rect x="140" y="126" width="92" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="186" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">L2P …</text>
+  <rect x="240" y="126" width="92" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="286" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">L2P …</text>
+  <rect x="340" y="126" width="92" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="386" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">L2P …</text>
+  <text x="40" y="206" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">日志区（顺序追加）</text>
+  <rect x="40" y="216" width="80" height="30" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+  <text x="80" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">seq 1</text>
+  <rect x="128" y="216" width="80" height="30" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+  <text x="168" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">seq 2</text>
+  <rect x="216" y="216" width="80" height="30" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+  <text x="256" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">seq 3</text>
+  <rect x="304" y="216" width="80" height="30" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+  <text x="344" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">seq 4</text>
+  <rect x="392" y="216" width="80" height="30" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+  <text x="432" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">seq 5</text>
+  <line x1="486" y1="231" x2="530" y2="231" stroke="#0d9488" stroke-width="1.3" marker-end="url(#arr0)"/>
+  <text x="538" y="227" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#0d9488">写满</text>
+  <text x="538" y="245" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#0d9488">就快照</text>
+  <rect x="646" y="206" width="194" height="52" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="743" y="228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">checkpoint</text>
+  <text x="743" y="246" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">整表快照</text>
+  <rect x="40" y="288" width="800" height="54" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="312" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">跟数据库的 WAL 一个思路：先记「要做什么」，再慢慢做；做完打标记，标记之前的可以扔。</text>
+  <text x="58" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">区别是盘的日志没有事务，只有单调递增的序列号。</text>
+</svg>

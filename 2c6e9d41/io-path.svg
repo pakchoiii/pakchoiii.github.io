@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一条写要过五道手</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">每道都有开销，量级差得很远</text>
+  <rect x="40" y="108" width="520" height="46" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="58" y="127" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">应用 write()</text>
+  <text x="58" y="145" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">系统调用 + 拷贝</text>
+  <text x="580" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">0.5–2 µs</text>
+  <line x1="300" y1="154" x2="300" y2="164" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="40" y="166" width="520" height="46" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="58" y="185" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">文件系统</text>
+  <text x="58" y="203" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">找块、改元数据、写日志</text>
+  <text x="580" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">20–60 µs</text>
+  <line x1="300" y1="212" x2="300" y2="222" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="40" y="224" width="520" height="46" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="58" y="243" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#7c3aed">块层</text>
+  <text x="58" y="261" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">合并、排序、排队</text>
+  <text x="580" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#7c3aed">1–3 µs</text>
+  <line x1="300" y1="270" x2="300" y2="280" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <rect x="40" y="282" width="520" height="46" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="58" y="301" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">驱动 / NVMe 队列</text>
+  <text x="58" y="319" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">写 SQ、敲门铃、收 CQ</text>
+  <text x="580" y="312" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">0.5–2 µs</text>
+  <line x1="300" y1="328" x2="300" y2="338" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr3)"/>
+  <rect x="40" y="340" width="520" height="46" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="58" y="359" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">盘内部</text>
+  <text x="58" y="377" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">FTL、排队、编程、校验</text>
+  <text x="580" y="370" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">20–40 µs</text>
+  <text x="40" y="404" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">同步写加起来 45–110 µs。盘只占三分之一到一半——剩下都是路径成本。</text>
+</svg>

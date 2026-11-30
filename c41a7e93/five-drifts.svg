@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">五种机制，两种形态，五类动作</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">这张表后面每一篇都会回来查一次</text>
+  <text x="54" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">机制</text>
+  <text x="224" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">方向</text>
+  <text x="314" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">形态</text>
+  <text x="434" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">随什么加速</text>
+  <text x="634" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">补偿动作</text>
+  <line x1="40" y1="122" x2="840" y2="122" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+  <rect x="40" y="130" width="800" height="46" rx="6" fill="#f8fafc"/>
+  <text x="54" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">retention</text>
+  <text x="224" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">左移</text>
+  <text x="314" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">平移</text>
+  <text x="434" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">时间 / 温度 / 磨损</text>
+  <text x="634" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">挪 Vref、定时 refresh</text>
+  <text x="54" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">read disturb</text>
+  <text x="224" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">右移</text>
+  <text x="314" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">平移</text>
+  <text x="434" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">读次数</text>
+  <text x="634" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">读计数、搬移</text>
+  <rect x="40" y="230" width="800" height="46" rx="6" fill="#f8fafc"/>
+  <text x="54" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">program disturb</text>
+  <text x="224" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">右移</text>
+  <text x="314" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">平移</text>
+  <text x="434" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">写次数、反复写同块</text>
+  <text x="634" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">顺序写、换块</text>
+  <text x="54" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">C2C 耦合</text>
+  <text x="224" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">双向</text>
+  <text x="314" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">变宽 / 劈裂</text>
+  <text x="434" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">邻居档位、写入顺序</text>
+  <text x="634" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">写两遍、精写</text>
+  <rect x="40" y="330" width="800" height="46" rx="6" fill="#f8fafc"/>
+  <text x="54" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">P/E 磨损</text>
+  <text x="224" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">左移</text>
+  <text x="314" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">变宽、尾长</text>
+  <text x="434" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">擦写次数</text>
+  <text x="634" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">更强 ECC、软判决</text>
+  <text x="40" y="402" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">读表看最后一列：固件在同一时刻只能做有限几件事，先挑最便宜的那个试。</text>
+</svg>

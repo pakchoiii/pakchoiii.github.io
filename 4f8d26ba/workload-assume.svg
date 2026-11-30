@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同一个 TBW，不同负载差好几倍</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">规格书只保证「在它假设的那个负载下」</text>
+  <text x="220" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="end" fill="#0d9488">顺序大块写</text>
+  <rect x="240" y="120" width="460" height="28" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="240" y="120" width="437.0" height="28" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.2" fill-opacity="0.3"/>
+  <text x="712" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#0d9488">WA ≈ 1.2</text>
+  <text x="840" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#64748b">20 年</text>
+  <text x="220" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="end" fill="#ea580c">混合读写（标准）</text>
+  <rect x="240" y="168" width="460" height="28" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="240" y="168" width="193.2" height="28" rx="4" fill="#ea580c" stroke="#ea580c" stroke-width="1.2" fill-opacity="0.3"/>
+  <text x="712" y="187" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#ea580c">WA ≈ 3</text>
+  <text x="840" y="187" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#64748b">8 年</text>
+  <text x="220" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="end" fill="#dc2626">4K 随机写满盘</text>
+  <rect x="240" y="216" width="460" height="28" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="240" y="216" width="92.0" height="28" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.3"/>
+  <text x="712" y="235" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#dc2626">WA ≈ 6</text>
+  <text x="840" y="235" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#64748b">3 年</text>
+  <text x="40" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">同一块标 600 TBW 的盘，换个负载，寿命差六倍。</text>
+  <text x="40" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以把消费盘塞进 7×24 满负荷的服务器，那个 TBW 就不成立了——不是数字造假，是条件变了。</text>
+</svg>

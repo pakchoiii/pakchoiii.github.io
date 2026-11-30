@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">PRP 简单，SGL 灵活</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">命令只有 64 字节，装不下数据，只能装「数据在哪」</text>
+  <text x="40" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">PRP：物理页指针</text>
+  <text x="460" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#7c3aed">SGL：描述符链</text>
+  <text x="40" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">一页之内</text>
+  <rect x="148" y="124" width="236" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="162" y="151" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">PRP1 → 页</text>
+  <text x="40" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">跨两页</text>
+  <rect x="148" y="190" width="236" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="162" y="217" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">PRP1 + PRP2</text>
+  <text x="40" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">跨多页</text>
+  <rect x="148" y="256" width="236" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="162" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#2563eb">PRP1 → PRP 列表 → 页</text>
+  <text x="40" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#ea580c">约束：每段必须从页边界开始、到页边界结束。</text>
+  <text x="40" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">对块设备不算问题——IO 本来就按块对齐。</text>
+  <rect x="460" y="124" width="380" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="474" y="151" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">数据块 · 长度 · 地址</text>
+  <line x1="650" y1="168" x2="650" y2="194" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr0)"/>
+  <rect x="460" y="196" width="380" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="474" y="223" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#7c3aed">数据块 · 长度 · 地址</text>
+  <line x1="650" y1="240" x2="650" y2="266" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arr1)"/>
+  <rect x="460" y="268" width="380" height="42" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="474" y="295" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#ea580c">最后一段 · 结束标记</text>
+  <text x="460" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">能描述不连续、长度任意的内存。</text>
+  <text x="460" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">代价：驱动要构造链，盘要解析链。</text>
+  <rect x="40" y="374" width="800" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="396" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">SGL 只在需要时用：NVMe over Fabrics、SR-IOV。多数本地盘走 PRP 就够。</text>
+</svg>

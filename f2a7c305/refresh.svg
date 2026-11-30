@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">刷新：把快漏光的数据重新灌一遍</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">内容不变，但要读一次、写一次，计入 WA</text>
+  <rect x="40" y="116" width="200" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="140" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">浮栅里的电子</text>
+  <text x="140" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">靠电荷存 0/1</text>
+  <text x="140" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">会漏、会被热激发</text>
+  <line x1="248" y1="162" x2="292" y2="162" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="300" y="116" width="210" height="92" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="405" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">阈值偏移</text>
+  <text x="405" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">ECC 纠错位数上涨</text>
+  <text x="405" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">涨到上限就没了</text>
+  <line x1="518" y1="162" x2="562" y2="162" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="570" y="116" width="270" height="92" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="705" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">读到新 block 再写一遍</text>
+  <text x="705" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">纠错位数清零</text>
+  <text x="705" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">旧块擦掉，重新排队</text>
+  <line x1="40" y1="236" x2="840" y2="236" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+  <text x="40" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">触发条件有三类：太久没写、巡检发现错误率上升、温度长期偏高。</text>
+  <text x="40" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">刷太勤，寿命白烧；刷太懒，数据丢。这个平衡点随温度浮动——热的时候刷得勤。</text>
+  <rect x="40" y="312" width="800" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以「SSD 适合长期存档吗」的答案是：通电可以，断电不行。</text>
+  <text x="58" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">机械盘的磁记录能扛十年，NAND 的电荷扛不住——这是原理决定的，不是工艺问题。</text>
+</svg>

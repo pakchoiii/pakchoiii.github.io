@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">两种设计哲学</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">消费盘换峰值，企业盘换确定性</text>
+  <rect x="40" y="110" width="380" height="180" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="230" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#2563eb">消费盘</text>
+  <text x="70" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 大容量 SLC 缓存</text>
+  <text x="70" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 峰值 2–3 GB/s</text>
+  <text x="70" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 写满掉到 400 MB/s</text>
+  <text x="70" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 延迟有尖刺</text>
+  <rect x="460" y="110" width="380" height="180" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="650" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#0d9488">企业盘</text>
+  <text x="490" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 小缓冲 + 硬限流</text>
+  <text x="490" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 稳态 1 GB/s</text>
+  <text x="490" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 写满还是 1 GB/s</text>
+  <text x="490" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· p99 可控</text>
+  <text x="40" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">注意：企业盘的 1 GB/s 是「一直写下去都能保持」的数，消费盘的 2 GB/s 是「前 60 GB」的数。</text>
+  <text x="40" y="348" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">两个数字不能直接比，比较基准不一样。</text>
+</svg>

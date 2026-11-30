@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">四代接口摆一起</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">AHCI 卡在队列，SAS 卡在栈重，NVMe 把两样都放开</text>
+  <rect x="40" y="108" width="800" height="40" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">接口</text>
+  <text x="204" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">队列</text>
+  <text x="334" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">典型带宽</text>
+  <text x="484" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">栈开销</text>
+  <text x="614" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#334155">今天的位置</text>
+  <rect x="40" y="148" width="800" height="48" rx="0" fill="#fafbfc"/>
+  <line x1="40" y1="148" x2="840" y2="148" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="54" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#64748b">SATA / AHCI</text>
+  <text x="204" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">1 条 · 深 32</text>
+  <text x="334" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">600 MB/s</text>
+  <text x="484" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">低</text>
+  <text x="614" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">存量，正在退场</text>
+  <line x1="40" y1="196" x2="840" y2="196" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="54" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#ea580c">SAS 12G</text>
+  <text x="204" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">1 条 · 深 256</text>
+  <text x="334" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">1.2 GB/s</text>
+  <text x="484" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">高</text>
+  <text x="614" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">企业存量阵列</text>
+  <rect x="40" y="244" width="800" height="48" rx="0" fill="#fafbfc"/>
+  <line x1="40" y1="244" x2="840" y2="244" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="54" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">NVMe / PCIe 4.0</text>
+  <text x="204" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">64K 条 · 深 64K</text>
+  <text x="334" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">8 GB/s</text>
+  <text x="484" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">低</text>
+  <text x="614" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">新系统默认</text>
+  <line x1="40" y1="292" x2="840" y2="292" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="54" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">NVMe / PCIe 5.0</text>
+  <text x="204" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">同上</text>
+  <text x="334" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">16 GB/s</text>
+  <text x="484" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">低</text>
+  <text x="614" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#64748b">高端与 AI 训练</text>
+  <line x1="40" y1="340" x2="840" y2="340" stroke="#eef2f6" stroke-width="1" stroke-linecap="round"/>
+  <text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">队列深度差两千倍，栈开销差几倍——两样叠起来才是十万与百万 IOPS 的差距。</text>
+  <text x="40" y="398" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">SAS 的双端口优势，NVMe 用双控制器加多路径补上了。</text>
+</svg>

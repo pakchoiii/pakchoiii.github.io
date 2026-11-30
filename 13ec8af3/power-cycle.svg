@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="410" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">掉电循环：一轮几分钟，要跑几百轮</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">关键是「随机时刻」，不能每次都在同一个点切</text>
+  <rect x="40" y="112" width="244" height="74" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="56" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#2563eb">① 起持续写</text>
+  <text x="56" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">4 KB 随机，不停</text>
+  <rect x="312" y="112" width="244" height="74" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="328" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#2563eb">② 随机等待</text>
+  <text x="328" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">0–N 秒不定</text>
+  <rect x="584" y="112" width="244" height="74" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="600" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#dc2626">③ 直接切电</text>
+  <text x="600" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">不是优雅关机</text>
+  <rect x="40" y="222" width="244" height="74" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="56" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#7c3aed">④ 上电等 ready</text>
+  <text x="56" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">记下用了多久</text>
+  <rect x="312" y="222" width="244" height="74" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="328" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0d9488">⑤ 校验数据</text>
+  <text x="328" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">已 fsync 的必须全对</text>
+  <rect x="584" y="222" width="244" height="74" rx="10" fill="#f8fafc" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="600" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#ea580c">⑥ 查 SMART</text>
+  <text x="600" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#334155">Unsafe Shutdowns +1</text>
+  <path d="M 828 149 L 852 149 L 852 204 L 162 204" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="162" y1="204" x2="162" y2="220" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <text x="520" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#64748b">循环</text>
+  <text x="40" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">判定：盘要能重新识别、文件系统能挂载、已确认写入的数据不丢、介质错误不增长。</text>
+  <text x="40" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">恢复时间也要记：正常重启 3 秒、掉电重启 25 秒的盘，在整柜断电恢复时会拖后腿。</text>
+  <rect x="40" y="370" width="800" height="32" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+  <text x="54" y="391" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#ea580c">最大的坑：测试脚本没做 fsync，丢的是操作系统缓存，不是盘的缓存——假阳性。</text>
+</svg>

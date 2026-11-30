@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">两种「变宽」，两种痕迹</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">劈裂看耦合，长尾看磨损</text>
+  <text x="40" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#7c3aed">C2C 耦合：一个峰劈成两瓣</text>
+  <line x1="40" y1="236" x2="400" y2="236" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 156.0,236.0 C 184.8,236.0 207.2,148.0 220.0,148.0 C 232.8,148.0 255.2,236.0 284.0,236.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M 136.0,236.0 C 154.0,236.0 168.0,160.0 176.0,160.0 C 184.0,160.0 198.0,236.0 216.0,236.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 218.0,236.0 C 236.0,236.0 250.0,166.0 258.0,166.0 C 266.0,166.0 280.0,236.0 298.0,236.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">邻居低档</text>
+  <text x="320" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">邻居高档</text>
+  <text x="480" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">P/E 磨损：尾巴越来越长</text>
+  <line x1="480" y1="236" x2="840" y2="236" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 630.0,236.0 C 652.5,236.0 670.0,150.0 680.0,150.0 C 690.0,150.0 707.5,236.0 730.0,236.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M 620,236 C 620,150 650,146 670,148 C 700,152 730,200 820,232" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="800" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#dc2626">左尾</text>
+  <rect x="40" y="288" width="800" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">劈裂意味着「同一档的 cell 被抬得不一样」，靠挪线救不回来；</text>
+  <text x="58" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">长尾意味着「少数 cell 漏得特别快」，而 ECC 纠的正是这批少数。</text>
+  <text x="58" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">两者的共同点：动的都是形状，不是中心。</text>
+</svg>

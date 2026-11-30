@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">zone 的四个状态</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同一时刻只能有一个写在飞，这是写指针的代价</text>
+  <rect x="60" y="120" width="160" height="58" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="140.0" y="143.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">Empty</text>
+  <text x="140.0" y="166.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#115e59">空，指针在起点</text>
+  <rect x="380" y="120" width="160" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="460.0" y="143.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">Opened</text>
+  <text x="460.0" y="166.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#1e40af">写过或显式打开</text>
+  <rect x="700" y="120" width="140" height="58" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="770.0" y="143.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">Full</text>
+  <text x="770.0" y="166.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#5b21b6">写满，只能读</text>
+  <rect x="380" y="250" width="160" height="58" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="460.0" y="273.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">Closed</text>
+  <text x="460.0" y="296.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">指针保留，先不写</text>
+  <line x1="220" y1="149" x2="376" y2="149" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <text x="298" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">写</text>
+  <line x1="540" y1="149" x2="696" y2="149" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <text x="618" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#64748b">写满</text>
+  <line x1="440" y1="178" x2="440" y2="250" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="452" y="216" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">Close</text>
+  <line x1="480" y1="250" x2="480" y2="178" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="492" y="234" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">Open</text>
+  <path d="M 770 178 L 770 350 L 140 350 L 140 178" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="455" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">Reset Zone：一次搬空的回收</text>
+  <text x="40" y="390" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">另有两个出口：Read Only 与 Offline——盘内部判定不可用，主机只能放弃这块区域。</text>
+</svg>

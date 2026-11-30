@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">从上电到能读写，五道关</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">前两道在固件之前，后三道在固件里</text>
+  <rect x="40" y="120" width="144" height="92" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="112" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">bootrom</text>
+  <text x="112" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">片内 ROM</text>
+  <text x="112" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#94a3b8">时钟、DDR、固件</text>
+  <line x1="188" y1="166" x2="196" y2="166" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="200" y="120" width="144" height="92" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="272" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">校验固件</text>
+  <text x="272" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">签名 + CRC</text>
+  <text x="272" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#94a3b8">A 坏了换 B</text>
+  <line x1="348" y1="166" x2="356" y2="166" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="360" y="120" width="144" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="432" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">链路与控制器</text>
+  <text x="432" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">PCIe 训练</text>
+  <text x="432" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#94a3b8">寄存器 / 队列</text>
+  <line x1="508" y1="166" x2="516" y2="166" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <rect x="520" y="120" width="144" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="592" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">控制器就绪</text>
+  <text x="592" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">RDY 置起</text>
+  <text x="592" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#94a3b8">主机能看见盘了</text>
+  <line x1="668" y1="166" x2="676" y2="166" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr3)"/>
+  <rect x="680" y="120" width="144" height="92" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="752" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">介质就绪</text>
+  <text x="752" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">扫盘重建</text>
+  <text x="752" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#94a3b8">这才真的能读写</text>
+  <line x1="40" y1="240" x2="330" y2="240" stroke="#7c3aed" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="40" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#7c3aed">固件还没跑起来</text>
+  <line x1="340" y1="240" x2="840" y2="240" stroke="#2563eb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="340" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#2563eb">固件跑起来了</text>
+  <text x="40" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">「认到了但不能读写」，就是过了第四关、卡在第五关。</text>
+  <text x="40" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">而 BIOS 里看不到盘，问题一定在前三关。</text>
+  <rect x="40" y="348" width="800" height="40" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="373" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">按关卡定位故障，比盲目换盘有效得多。</text>
+</svg>

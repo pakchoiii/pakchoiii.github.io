@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">多写的那两倍，来自三个地方</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">占比随负载变化，这里是随机写为主的典型值</text>
+  <text x="60" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">主机写入 1 GB</text>
+  <rect x="60" y="124" width="160" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="140" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#2563eb">1.0</text>
+  <line x1="228" y1="146" x2="268" y2="146" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="276" y="124" width="252.0" height="44" rx="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.3" fill-opacity="0.16"/>
+  <text x="402.0" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#ea580c">1.80</text>
+  <rect x="528.0" y="124" width="105.0" height="44" rx="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.3" fill-opacity="0.16"/>
+  <text x="580.5" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#dc2626">0.75</text>
+  <rect x="633.0" y="124" width="63.0" height="44" rx="5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.3" fill-opacity="0.16"/>
+  <text x="664.5" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#7c3aed">0.45</text>
+  <text x="276" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">颗粒实际写入 3.0 GB</text>
+  <rect x="40" y="189" width="10" height="10" rx="2" fill="#ea580c"/>
+  <text x="58" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">GC 搬迁</text>
+  <text x="150" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">把有效页搬去新 block</text>
+  <rect x="40" y="215" width="10" height="10" rx="2" fill="#dc2626"/>
+  <text x="58" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">部分页</text>
+  <text x="150" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">4 KB 写进 16 KB 页，剩下作废</text>
+  <rect x="40" y="241" width="10" height="10" rx="2" fill="#7c3aed"/>
+  <text x="58" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">元数据</text>
+  <text x="150" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">映射日志、checkpoint</text>
+  <text x="40" y="296" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">WA = 3.0 ÷ 1.0 = 3。这不是 bug，是异地写和块擦除的必然成本。</text>
+  <text x="40" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">顺序写的盘，第一段会小得多（块里数据一起变旧，GC 几乎不用搬）；</text>
+  <text x="40" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">4 KB 随机写的盘，第二段会大得多。同一块盘，两个数可以差三倍。</text>
+</svg>

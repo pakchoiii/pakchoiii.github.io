@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="370" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">第一次读的是「数据在哪」</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">miss 的代价，就是多这一趟</text>
+  <rect x="40" y="120" width="150" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="115" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">主机 4K 读</text>
+  <text x="115" y="170" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">LBA 进来</text>
+  <line x1="198" y1="155" x2="238" y2="155" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="246" y="120" width="170" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="331" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">查 CMT</text>
+  <text x="331" y="170" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#dc2626">表页不在</text>
+  <line x1="424" y1="155" x2="464" y2="155" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="472" y="120" width="170" height="70" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="557" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">读表页</text>
+  <text x="557" y="170" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">一次完整 tR</text>
+  <line x1="650" y1="155" x2="690" y2="155" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <rect x="698" y="120" width="150" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="773" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">读数据</text>
+  <text x="773" y="170" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">再一次 tR</text>
+  <rect x="40" y="226" width="800" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">80 µs → 140–160 µs，接近翻倍。顺序读几乎碰不到，随机读每次都碰。</text>
+  <text x="58" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以「4K 随机读比 128K 顺序读慢」有两层原因：读得小，还要多查一次表。</text>
+  <text x="40" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">预读和读合并，就是在这个位置省事：把「可能要用到的表页」提前搬进来。</text>
+  <text x="40" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">猜对了全命中，猜错了白读——跟 CPU 的分支预测一个道理。</text>
+</svg>

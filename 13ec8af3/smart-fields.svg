@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">SMART 里真正有用的五组</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">错误日志条数会骗人，介质错误不会</text>
+  <rect x="40" y="108" width="248" height="104" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="56" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#2563eb">写入量</text>
+  <text x="56" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">Data Units Written</text>
+  <text x="56" y="192" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">除以容量 = 写了几个全盘</text>
+  <rect x="312" y="108" width="248" height="104" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="328" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0d9488">健康度</text>
+  <text x="328" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">Percentage Used 只是估算</text>
+  <text x="328" y="192" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">Available Spare 看余量</text>
+  <rect x="584" y="108" width="248" height="104" rx="10" fill="#f8fafc" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="600" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#ea580c">温度</text>
+  <text x="600" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">Warning/Critical 累计时间</text>
+  <text x="600" y="192" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">Thermal Transition Count</text>
+  <rect x="40" y="232" width="248" height="104" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="56" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#dc2626">错误</text>
+  <text x="56" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">Media Errors 涨才是真事</text>
+  <text x="56" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">Error Log Entries 常被误读</text>
+  <rect x="312" y="232" width="248" height="104" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="328" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#7c3aed">使用情况</text>
+  <text x="328" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">Power On Hours / Cycles</text>
+  <text x="328" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">Unsafe Shutdowns</text>
+  <rect x="40" y="356" width="800" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="384" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">100% 不等于马上坏，80% 也可能出问题。这个数只能当粗略参考，趋势比当前值有用。</text>
+</svg>

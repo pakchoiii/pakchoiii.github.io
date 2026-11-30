@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="450" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">Identify：盘先自我介绍</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">一页 4 KB 说清它是谁、能干什么</text>
+  <rect x="40" y="116" width="180" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="130.0" y="153.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">Identify 命令</text>
+  <text x="130.0" y="176.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#1e40af">主机问：你是谁</text>
+  <line x1="224" y1="159" x2="268" y2="159" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="272" y="116" width="168" height="86" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="356.0" y="153.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">4 KB 结构体</text>
+  <text x="356.0" y="176.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#5b21b6">盘的回答</text>
+  <line x1="444" y1="159" x2="488" y2="159" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="492" y="104" width="348" height="200" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="506" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">· 厂商 · 型号 · 序列号 · 固件版本</text>
+  <text x="506" y="161" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">· 支持的队列数与最大深度</text>
+  <text x="506" y="190" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">· 命名空间数量</text>
+  <text x="506" y="219" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">· 命令集（哪些可选命令实现了）</text>
+  <text x="506" y="248" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">· 容量、已用、预留</text>
+  <text x="506" y="277" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">· 各类超时与看门狗</text>
+  <rect x="40" y="322" width="380" height="60" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="230.0" y="347.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b">Identify Controller</text>
+  <text x="230.0" y="369.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#115e59">这块盘有什么能力</text>
+  <rect x="460" y="322" width="380" height="60" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="650.0" y="347.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b">Identify Namespace</text>
+  <text x="650.0" y="369.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#115e59">这个空间多大、块多大</text>
+  <text x="40" y="408" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">命名空间是固件层的划分，不是分区：容量和 OP 都能独立配，主机看到的是 nvme0n1、nvme0n2。</text>
+  <text x="40" y="434" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">排查口诀：识别不到先看 Identify 能不能返回——能返回是盘的事，不能返回是链路或驱动的事。</text>
+</svg>

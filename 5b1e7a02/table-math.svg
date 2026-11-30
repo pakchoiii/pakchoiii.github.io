@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">4 TB 的盘，表要 4 GB</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">容量线性涨，DRAM 成本也线性涨</text>
+  <text x="40" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">1 TB</text>
+  <rect x="140" y="112" width="57.5" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="207.5" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">1 GB</text>
+  <text x="40" y="186" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">2 TB</text>
+  <rect x="140" y="164" width="115.0" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="265.0" y="184" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">2 GB</text>
+  <text x="40" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">4 TB</text>
+  <rect x="140" y="216" width="230.0" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="380.0" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">4 GB</text>
+  <text x="40" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">8 TB</text>
+  <rect x="140" y="268" width="460.0" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="610.0" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">8 GB</text>
+  <line x1="140" y1="96" x2="140" y2="330" stroke="#cbd5e1" stroke-width="1.1" stroke-linecap="round"/>
+  <rect x="40" y="330" width="800" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">算式：容量 ÷ 4 KB × 4 B。反向表、位图还没算进去，实际要 8 GB 以上。</text>
+  <text x="58" y="376" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">消费盘 DRAM 只有 256 MB – 1 GB，所以这张表从来不是「全放内存」的。</text>
+</svg>

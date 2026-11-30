@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">热要过三道关</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">三段热阻串联，相加才是总热阻</text>
+  <rect x="50" y="112" width="150" height="68" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="64" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">主控结温</text>
+  <text x="64" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">Tj 到 125°C</text>
+  <rect x="240" y="112" width="150" height="68" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="254" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#7c3aed">封装外壳</text>
+  <text x="254" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">Tc 压到 70°C</text>
+  <rect x="430" y="112" width="150" height="68" rx="8" fill="#f8fafc" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="444" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">散热器</text>
+  <text x="444" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">鳍片 + 风</text>
+  <rect x="620" y="112" width="150" height="68" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="634" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#64748b">空气</text>
+  <text x="634" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#334155">进风 35–40°C</text>
+  <line x1="200" y1="146" x2="238" y2="146" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr0)"/>
+  <line x1="390" y1="146" x2="428" y2="146" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="580" y1="146" x2="618" y2="146" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <text x="219" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#dc2626">Rjc</text>
+  <text x="219" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" text-anchor="middle" fill="#dc2626">1–3 °C/W</text>
+  <text x="409" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#dc2626">Rcs</text>
+  <text x="409" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" text-anchor="middle" fill="#dc2626">0.5–5 °C/W</text>
+  <text x="599" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" fill="#dc2626">Rsa</text>
+  <text x="599" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" text-anchor="middle" fill="#dc2626">0.5–2 °C/W</text>
+  <rect x="40" y="248" width="800" height="62" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="54" y="272" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#dc2626">总热阻 = Rjc + Rcs + Rsa。空气 40°C、20 W、结温上限 125°C，只允许 4.25 °C/W。</text>
+  <text x="54" y="296" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">Rjc 占掉 2、Rcs 占掉 1，散热器就只剩 1.25——逼着方案必须高效。</text>
+  <text x="40" y="344" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">最容易被忽视的是 Rcs：导热垫歪了、厚度选错了，热阻能从 0.5 涨到 5，盘就会莫名降频。</text>
+  <text x="40" y="368" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">消费级 M.2 常常连散热片都没有，Rsa 极高，所以只能把功耗压到 8 W。</text>
+</svg>

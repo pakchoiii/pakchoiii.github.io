@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">上电时间不是常数</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">干净关机、异常掉电、容量大小，能差一个数量级</text>
+  <line x1="90" y1="292" x2="810" y2="292" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="90" y1="292" x2="90" y2="142" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="76" y="136" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">秒</text>
+  <rect x="150" y="283.0" width="110" height="9.0" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.2" fill-opacity="0.22"/>
+  <text x="205.0" y="273.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">几秒</text>
+  <text x="205.0" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">空盘干净关机</text>
+  <rect x="315" y="268.0" width="110" height="24.0" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.2" fill-opacity="0.22"/>
+  <text x="370.0" y="258.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">十几秒</text>
+  <text x="370.0" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">写满后干净关机</text>
+  <rect x="480" y="241.0" width="110" height="51.00000000000001" rx="4" fill="#ea580c" stroke="#ea580c" stroke-width="1.2" fill-opacity="0.22"/>
+  <text x="535.0" y="231.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">几十秒</text>
+  <text x="535.0" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">空盘异常掉电</text>
+  <rect x="645" y="154.0" width="110" height="138.0" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.22"/>
+  <text x="700.0" y="144.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">一分多</text>
+  <text x="700.0" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">写满后异常掉电</text>
+  <rect x="40" y="330" width="800" height="40" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="355" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以「这块盘上电慢」这句话，得先问：上次是怎么关的？盘里有多少数据？</text>
+</svg>

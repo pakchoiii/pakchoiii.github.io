@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一次 miss，把「读一次」变成「读两次」</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">第一次读的是「数据在哪」，第二次才是数据</text>
+  <rect x="40" y="120" width="130" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="105" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#64748b">主机 4K 读</text>
+  <text x="105" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">LBA 进来</text>
+  <rect x="190" y="120" width="130" height="76" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="255" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">查 LUT</text>
+  <text x="255" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">命中 → 表页号</text>
+  <rect x="340" y="120" width="130" height="76" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="405" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">表页不在</text>
+  <text x="405" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">读表页</text>
+  <rect x="490" y="120" width="130" height="76" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="555" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">读数据页</text>
+  <text x="555" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">再读数据</text>
+  <rect x="640" y="120" width="130" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="705" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#64748b">返回</text>
+  <text x="705" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">耗时 ×2</text>
+  <line x1="172" y1="158" x2="186" y2="158" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr0)"/>
+  <line x1="322" y1="158" x2="336" y2="158" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr1)"/>
+  <line x1="472" y1="158" x2="486" y2="158" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr2)"/>
+  <line x1="622" y1="158" x2="636" y2="158" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr3)"/>
+  <line x1="40" y1="226" x2="840" y2="226" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+  <text x="40" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">命中时：查 LUT → 取表项 → 读数据页　　</text>
+  <text x="40" y="276" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#dc2626">未命中：查 LUT → 读表页（几十微秒）→ 取表项 → 读数据页（几十微秒）</text>
+  <text x="40" y="304" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">差别就在中间那一步。它不是「多一次计算」，是「多一次 NAND 访问」。</text>
+  <rect x="40" y="320" width="800" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+  <text x="58" y="347" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#ea580c">这也是为什么映射 miss 的代价，比 CPU 的 cache miss 大三个数量级。</text>
+</svg>

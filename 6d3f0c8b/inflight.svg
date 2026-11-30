@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">掉电那一刻，四个位置都有东西没落地</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">前两个决定「丢不丢数据」，后两个决定「认不认得自己」</text>
+  <rect x="40" y="116" width="800" height="52" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="58" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">写缓存里的数据</text>
+  <text x="58" y="158" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">攒够一页才编程，没攒够就只在电里</text>
+  <text x="822" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#dc2626">丢了就丢几条写</text>
+  <rect x="40" y="176" width="800" height="52" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="58" y="198" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">DRAM 里的映射改动</text>
+  <text x="58" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">惰性落盘，最近一批只在内存</text>
+  <text x="822" y="206" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#dc2626">没有第二份</text>
+  <rect x="40" y="236" width="800" height="52" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="58" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">正在编程的那一页</text>
+  <text x="58" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">ISPP 抬到第 5 步，Vth 停在半路</text>
+  <text x="822" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#ea580c">ECC 也救不了</text>
+  <rect x="40" y="296" width="800" height="52" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="58" y="318" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">刚改一半的统计</text>
+  <text x="58" y="338" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">写到哪个 block、坏块表、open 指针</text>
+  <text x="822" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#0d9488">靠日志找回来</text>
+  <text x="40" y="380" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">企业盘用一颗电容把前三个刷下去，用日志把第四个补回来。</text>
+  <text x="40" y="404" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">消费盘什么都没有，只能指望主机在拔电之前先发一条 flush。</text>
+</svg>

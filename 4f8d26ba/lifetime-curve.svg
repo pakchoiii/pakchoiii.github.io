@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">寿命不是直线到零</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">先平后陡，TBW 标在陡坡之前</text>
+  <line x1="100" y1="290" x2="720" y2="290" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="100" y1="290" x2="100" y2="140" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="720" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">累计写入量 →</text>
+  <text x="104" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">错误率</text>
+  <path d="M 120.0,281.7 L 134.5,281.7 L 149.0,281.6 L 163.5,281.5 L 178.0,281.4 L 192.5,281.4 L 207.0,281.3 L 221.5,281.2 L 236.0,281.2 L 250.5,281.1 L 265.0,281.0 L 279.5,281.0 L 294.0,280.9 L 308.5,280.8 L 323.0,280.7 L 337.5,280.6 L 352.0,280.5 L 366.5,280.4 L 381.0,280.3 L 395.5,280.1 L 410.0,279.9 L 424.5,279.6 L 439.0,279.2 L 453.5,278.6 L 468.0,278.0 L 482.5,277.1 L 497.0,276.0 L 511.5,274.5 L 526.0,272.6 L 540.5,270.2 L 555.0,267.2 L 569.5,263.4 L 584.0,258.7 L 598.5,252.8 L 613.0,245.5 L 627.5,236.6 L 642.0,225.8 L 656.5,212.6 L 671.0,196.7 L 685.5,177.6 L 700.0,154.8" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="537.5999999999999" y1="290" x2="537.5999999999999" y2="152.0" stroke="#ea580c" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="545.5999999999999" y="168.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">这里标 TBW</text>
+  <text x="545.5999999999999" y="190.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">留了安全余量</text>
+  <rect x="40" y="312" width="800" height="54" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">写满 TBW 不等于马上坏——盘还能用，只是不再有可靠性承诺。</text>
+  <text x="58" y="358" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">运维惯例是剩余 10% 就换，因为「坏」往往是突然的，没有缓冲区。</text>
+</svg>

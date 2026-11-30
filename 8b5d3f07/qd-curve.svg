@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">吞吐先升后平，延迟先平后翘</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">交点就是最佳工作点</text>
+  <line x1="100" y1="300" x2="740" y2="300" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="100" y1="300" x2="100" y2="140" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="740" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">队列深度 →</text>
+  <path d="M 120.0,300.0 L 135.0,292.0 L 150.0,284.3 L 165.0,276.8 L 180.0,269.5 L 195.0,262.5 L 210.0,255.8 L 225.0,249.2 L 240.0,242.9 L 255.0,236.8 L 270.0,231.0 L 285.0,225.4 L 300.0,220.0 L 315.0,214.8 L 330.0,209.9 L 345.0,205.1 L 360.0,200.6 L 375.0,196.4 L 390.0,192.3 L 405.0,188.5 L 420.0,184.8 L 435.0,181.4 L 450.0,178.2 L 465.0,175.2 L 480.0,172.4 L 495.0,169.8 L 510.0,167.4 L 525.0,165.2 L 540.0,163.2 L 555.0,161.4 L 570.0,159.8 L 585.0,158.3 L 600.0,157.1 L 615.0,156.0 L 630.0,155.1 L 645.0,154.3 L 660.0,153.7 L 675.0,153.3 L 690.0,153.0 L 705.0,152.8 L 720.0,152.8" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120.0,285.3 L 135.0,285.3 L 150.0,285.3 L 165.0,285.3 L 180.0,285.3 L 195.0,285.3 L 210.0,285.3 L 225.0,285.3 L 240.0,285.3 L 255.0,285.3 L 270.0,285.3 L 285.0,285.3 L 300.0,285.3 L 315.0,285.3 L 330.0,285.3 L 345.0,285.3 L 360.0,285.3 L 375.0,285.3 L 390.0,285.3 L 405.0,284.2 L 420.0,282.0 L 435.0,279.0 L 450.0,275.3 L 465.0,271.0 L 480.0,266.2 L 495.0,260.8 L 510.0,255.0 L 525.0,248.7 L 540.0,242.0 L 555.0,234.9 L 570.0,227.4 L 585.0,219.5 L 600.0,211.2 L 615.0,202.5 L 630.0,193.5 L 645.0,184.2 L 660.0,174.5 L 675.0,164.5 L 690.0,154.2 L 705.0,152.8 L 720.0,152.8" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="162.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">吞吐</text>
+  <text x="600" y="216.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ea580c">延迟</text>
+  <line x1="432.0" y1="300" x2="432.0" y2="152.79999999999998" stroke="#dc2626" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="440.0" y="166.79999999999998" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">饱和点附近</text>
+  <rect x="40" y="336" width="800" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">超过饱和点之后，加队列只加延迟、不加吞吐。</text>
+  <text x="58" y="382" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">而且排队的延迟是长尾分布——这就是 p99 恶化的直接原因。</text>
+</svg>

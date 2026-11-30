@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">冷热混在一起，每个 block 都是半垃圾</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">分开之后，热 block 几乎零成本回收</text>
+  <text x="40" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">混存</text>
+  <text x="40" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">回收哪一个都要搬一半</text>
+  <rect x="300" y="100" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="118" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="136" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="154" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="300" y="172" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="300" y="190" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="432" y="100" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="118" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="136" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="154" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="432" y="172" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="432" y="190" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="100" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="564" y="118" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="564" y="136" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="564" y="154" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="172" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="190" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="100" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="696" y="118" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="696" y="136" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="696" y="154" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="172" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="190" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <text x="40" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">分离</text>
+  <text x="40" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">热 block 全是垃圾，搬 0 页</text>
+  <rect x="300" y="230" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="248" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="266" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="284" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="302" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="300" y="320" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="230" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="248" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="266" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="284" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="302" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="432" y="320" width="120" height="15" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="564" y="230" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="248" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="266" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="284" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="302" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="564" y="320" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="230" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="248" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="266" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="284" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="302" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <rect x="696" y="320" width="120" height="15" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.8"/>
+  <text x="300" y="368" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">橙 = 热数据（会变旧）　蓝 = 冷数据（长期不动）</text>
+  <text x="40" y="392" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">实测：混存 WA 约 3.2，分离后降到 1.4。代价是要维护访问计数和「变冷」判断。</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">三段折线，中间一个陡降</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">拐点位置 = 缓存容量；后段高度 = TLC 直写速度</text>
+  <line x1="130" y1="320" x2="820" y2="320" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="130" y1="320" x2="130" y2="110" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 130,131 L 380,131 L 400,248 L 820,248" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="380" y1="110" x2="380" y2="320" stroke="#cbd5e1" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="380" y="98" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">拐点</text>
+  <text x="118" y="135.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#0d9488">2 GB/s</text>
+  <text x="118" y="252.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#ea580c">400 MB/s</text>
+  <text x="250" y="115.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">SLC 速度</text>
+  <text x="600" y="232.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">TLC 直写</text>
+  <text x="475.0" y="346" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">累计写入量 →</text>
+  <text x="40" y="366" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">1 TB 盘的拐点常在 30–60 GB，2 TB 在 60–120 GB。缓存越大，坎越靠后，但一定会有。</text>
+</svg>

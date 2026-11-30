@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同样「峰动了」，两种完全不同的变化</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">左边可追，右边追不了</text>
+  <text x="40" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">平移：形状不变，中心挪位</text>
+  <line x1="40" y1="240" x2="400" y2="240" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 130.0,240.0 C 161.5,240.0 186.0,140.0 200.0,140.0 C 214.0,140.0 238.5,240.0 270.0,240.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M 80.0,240.0 C 111.5,240.0 136.0,140.0 150.0,140.0 C 164.0,140.0 188.5,240.0 220.0,240.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="200" y1="240" x2="200" y2="132" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <line x1="150" y1="240" x2="150" y2="132" stroke="#2563eb" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <text x="175" y="262" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#2563eb">中心左移</text>
+  <text x="40" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">宽度不变 → 挪 Vref 就能追回来</text>
+  <text x="480" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">变宽：中心不动，两侧摊开</text>
+  <line x1="480" y1="240" x2="840" y2="240" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 600.0,240.0 C 627.0,240.0 648.0,140.0 660.0,140.0 C 672.0,140.0 693.0,240.0 720.0,240.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M 550.0,240.0 C 599.5,240.0 638.0,176.0 660.0,176.0 C 682.0,176.0 720.5,240.0 770.0,240.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="660" y="262" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="middle" fill="#dc2626">中心没动</text>
+  <text x="480" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">宽度变大 → 挪也没用，只能加冗余</text>
+  <rect x="40" y="314" width="800" height="66" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="338" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">判断依据：一阶矩变了是平移，二阶矩变了是变宽。</text>
+  <text x="58" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">固件看到错误率上升，第一件事就是扫分布，先分清是哪种。</text>
+</svg>

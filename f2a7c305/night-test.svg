@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同一块盘，两个状态</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">刚拷完 100 GB  vs  静置一夜</text>
+  <text x="226" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#dc2626">刚写完</text>
+  <rect x="76" y="138" width="300" height="24" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="76" y="138" width="285.0" height="24" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.25"/>
+  <text x="76" y="184" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">读延迟 95%</text>
+  <text x="76" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 空闲块见底</text>
+  <text x="76" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· GC 在搬</text>
+  <text x="76" y="262" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 回写在跑</text>
+  <text x="76" y="286" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 映射表不稳</text>
+  <text x="650" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#0d9488">静置一夜</text>
+  <rect x="500" y="138" width="300" height="24" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="500" y="138" width="126.0" height="24" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1" fill-opacity="0.25"/>
+  <text x="500" y="184" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">读延迟 42%</text>
+  <text x="500" y="214" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 空闲块补回</text>
+  <text x="500" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· GC 做完</text>
+  <text x="500" y="262" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 回写清零</text>
+  <text x="500" y="286" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">· 映射表稳定</text>
+  <text x="440" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#94a3b8">→</text>
+  <text x="440" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">三个因素叠加</text>
+  <text x="440" y="276" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">翻两三倍</text>
+  <rect x="40" y="322" width="800" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="348" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">「放一晚再测」不是玄学，是让盘回到稳态。SNIA 要求先写满两倍容量，</text>
+  <text x="58" y="372" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">逻辑一样：把缓存和后台任务的影响挤掉，剩下的才是这块盘的真实水平。</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
+  <rect width="880" height="460" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同一笔 16 KB 写，时间花在哪</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">前五步按同一刻度放大，最后一段单独换挡</text>
+  <rect x="56" y="132" width="74" height="60" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="93" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">入队</text>
+  <text x="93" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">SQ</text>
+  <rect x="136" y="132" width="74" height="60" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="173" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">取命令</text>
+  <text x="173" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">DMA</text>
+  <rect x="216" y="132" width="74" height="60" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="253" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">搬数据</text>
+  <text x="253" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">16 KB</text>
+  <rect x="296" y="132" width="74" height="60" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="333" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#7c3aed">分配</text>
+  <text x="333" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">改表</text>
+  <rect x="376" y="132" width="74" height="60" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="413" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">排程</text>
+  <text x="413" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">排 die</text>
+  <line x1="462" y1="100" x2="462" y2="300" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="470" y="96" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#94a3b8">时间轴在这里换挡</text>
+  <rect x="474" y="132" width="360" height="60" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="654" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">等 tProg（TLC 编程一页）</text>
+  <text x="654" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">几百微秒</text>
+  <text x="56" y="268" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">固件侧</text>
+  <rect x="130" y="252" width="120" height="20" rx="8" fill="#2563eb" fill-opacity="0.18"/>
+  <text x="258" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#2563eb">几十微秒</text>
+  <text x="56" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">介质侧</text>
+  <rect x="130" y="290" width="620" height="20" rx="8" fill="#ea580c" fill-opacity="0.18"/>
+  <text x="758" y="304" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#ea580c">几百微秒</text>
+  <rect x="40" y="342" width="800" height="86" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="366" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">一次写的延迟，八成以上不在固件里。固件的价值不是把 tProg 变短——它做不到，</text>
+  <text x="58" y="388" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">而是让别的 die 在等的时候也干活。延迟降不下来，带宽可以叠上去。</text>
+  <text x="58" y="410" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">这就是为什么队列越深带宽越高，而单次读写的延迟几乎不动。</text>
+</svg>

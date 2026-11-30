@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">表项管多大：4 KB 还是 16 KB</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">表的大小差四倍，读写行为也不一样</text>
+  <text x="40" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">4 KB 粒度</text>
+  <text x="40" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">一个物理页 = 4 个表项</text>
+  <rect x="240" y="104" width="56" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="268" y="125" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">4K</text>
+  <rect x="302" y="104" width="56" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="330" y="125" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">4K</text>
+  <rect x="364" y="104" width="56" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="392" y="125" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">4K</text>
+  <rect x="426" y="104" width="56" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="454" y="125" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">4K</text>
+  <text x="500" y="125" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">表项数 ×4</text>
+  <text x="40" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">16 KB 粒度</text>
+  <text x="40" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">一个物理页 = 1 个表项</text>
+  <rect x="240" y="184" width="242" height="32" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="361" y="205" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">16K（整页）</text>
+  <text x="500" y="205" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">表项数 ÷4</text>
+  <rect x="40" y="256" width="800" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">注意：粒度小不等于不浪费。浪费发生在物理页那一层——4 KB 写照样占一个 16 KB 页，</text>
+  <text x="58" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">剩下的 12 KB 要么等凑满，要么作废。表项粒度只影响「表有多大」和「读的时候搬多少」。</text>
+  <text x="58" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以主流选 4 KB：跟文件系统块对齐，读路径能只取 4 KB。</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">LLR：符号说是谁，绝对值说多确定</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">0 就是「完全不知道」</text>
+  <line x1="60" y1="190" x2="820" y2="190" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="440" y="216" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">LLR</text>
+  <circle cx="110" cy="190" r="5" fill="#dc2626"/>
+  <text x="110" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">−6</text>
+  <circle cx="275" cy="190" r="5" fill="#dc2626"/>
+  <text x="275" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">−3</text>
+  <circle cx="385" cy="190" r="5" fill="#ea580c"/>
+  <text x="385" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">−1</text>
+  <circle cx="440" cy="190" r="5" fill="#64748b"/>
+  <text x="440" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+  <circle cx="495" cy="190" r="5" fill="#ea580c"/>
+  <text x="495" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">+1</text>
+  <circle cx="605" cy="190" r="5" fill="#2563eb"/>
+  <text x="605" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">+3</text>
+  <circle cx="770" cy="190" r="5" fill="#2563eb"/>
+  <text x="770" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">+6</text>
+  <text x="200" y="246" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#dc2626">几乎肯定 1</text>
+  <text x="440" y="246" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#64748b">不知道</text>
+  <text x="680" y="246" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">几乎肯定 0</text>
+  <rect x="40" y="280" width="800" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="304" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">为什么用对数：概率相乘会越乘越小，取对数之后变成相加，定点数就能算。</text>
+  <text x="58" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">为什么可加：两个独立的信息源合并，LLR 直接相加——迭代里每一步都是加法。</text>
+  <text x="58" y="348" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">所以 LLR 不只是数学记号，是「能在硅片上算」这个约束塑造出来的表示法。</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">每多一个 9，成本上一个台阶</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">而且「超标」的定义比 9 的个数更重要</text>
+  <text x="40" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">99.9%</text>
+  <text x="224" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#64748b">每千次超 1 次</text>
+  <rect x="240" y="112" width="480" height="26" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="240" y="112" width="134.4" height="26" rx="4" fill="#ea580c" stroke="#ea580c" stroke-width="1.2" fill-opacity="0.3"/>
+  <text x="384.4" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#ea580c">每秒 10 次</text>
+  <text x="40" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">99.99%</text>
+  <text x="224" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#64748b">每万次超 1 次</text>
+  <rect x="240" y="158" width="480" height="26" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="240" y="158" width="278.4" height="26" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.2" fill-opacity="0.3"/>
+  <text x="528.4" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#0d9488">每秒 1 次</text>
+  <text x="40" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#7c3aed">99.999%</text>
+  <text x="224" y="224" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" text-anchor="end" fill="#64748b">十万次超 1 次</text>
+  <rect x="240" y="204" width="480" height="26" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="240" y="204" width="480.0" height="26" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2" fill-opacity="0.3"/>
+  <text x="730.0" y="222" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#7c3aed">每十秒 1 次</text>
+  <rect x="40" y="268" width="800" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">从三个 9 到四个 9，靠「隔离 + 更好的固件」；从四个 9 到五个 9，往往要改架构。</text>
+  <text x="58" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">而且规格书里那个 99.99%，通常附着一个负载条件：QD 多少、块多大、跑多久。</text>
+  <text x="58" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">脱离条件，这个数没有意义——采购时最该问的就是「在什么负载下测的」。</text>
+</svg>

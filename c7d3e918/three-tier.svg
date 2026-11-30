@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">表被摊在三层存储里</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">越靠上越快越小，越靠下越慢越大</text>
+  <rect x="40" y="108" width="240" height="74" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.4" fill-opacity="0.12"/>
+  <text x="56" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">SRAM</text>
+  <text x="56" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">几百 KB – 几 MB</text>
+  <text x="320" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">最热的表项、LUT</text>
+  <text x="320" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">命中 ≈ 亚微秒</text>
+  <rect x="40" y="196" width="240" height="74" rx="8" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.4" fill-opacity="0.12"/>
+  <text x="56" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#7c3aed">DRAM</text>
+  <text x="56" y="248" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">128 MB – 4 GB</text>
+  <text x="320" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">CMT：热表页 + LUT</text>
+  <text x="320" y="248" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">命中 ≈ 百纳秒</text>
+  <rect x="40" y="284" width="240" height="74" rx="8" fill="#ea580c" stroke="#ea580c" stroke-width="1.4" fill-opacity="0.12"/>
+  <text x="56" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">NAND</text>
+  <text x="56" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">整张表都在</text>
+  <text x="320" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">冷表页、快照</text>
+  <text x="320" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">命中 ≈ 几十微秒</text>
+  <line x1="770" y1="108" x2="770" y2="300" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <text x="782" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#94a3b8">容量变大</text>
+  <text x="782" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#94a3b8">延迟变大</text>
+  <text x="40" y="380" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">一次查表的代价，取决于它在第几层命中。</text>
+</svg>

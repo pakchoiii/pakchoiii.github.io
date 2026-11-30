@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一块盘的三个阶段</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">按「装了多少、碎成什么样」划分，不按时间</text>
+  <rect x="40" y="110" width="250" height="150" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="165" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">青年期</text>
+  <text x="165" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#0d9488">WA 1.1–1.3</text>
+  <text x="165" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">几乎全空，GC 无事可做</text>
+  <rect x="306" y="110" width="250" height="150" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="431" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">中年期</text>
+  <text x="431" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#ea580c">WA 2–3</text>
+  <text x="431" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">半满，GC 频繁，写速有波动</text>
+  <rect x="572" y="110" width="250" height="150" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="697" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">老年期</text>
+  <text x="697" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#dc2626">WA 4+</text>
+  <text x="697" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">九成满或高度碎片，慢且卡</text>
+  <text x="40" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">延缓办法：留 20% 空间（最有效）、开 TRIM、别把 4 KB 随机写当常态。</text>
+  <text x="40" y="324" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">前两件事不需要花钱，第三件取决于用法。三件都做到，老年期能推得很远。</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+  <rect width="880" height="410" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">空闲时在做的四件事</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">共同点：不做会慢慢坏，做了要占资源</text>
+  <rect x="40" y="116" width="182" height="116" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="131" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#dc2626">回收 GC</text>
+  <text x="131" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">空闲块见底就写不动</text>
+  <text x="131" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">最急</text>
+  <rect x="246" y="116" width="182" height="116" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="337" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#ea580c">巡检 Scan</text>
+  <text x="337" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">错误位数偷偷上涨</text>
+  <text x="337" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">次急</text>
+  <rect x="452" y="116" width="182" height="116" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="543" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#0d9488">刷新 Refresh</text>
+  <text x="543" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">电荷慢慢漏掉</text>
+  <text x="543" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">再次</text>
+  <rect x="658" y="116" width="182" height="116" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="749" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#2563eb">统计 Stats</text>
+  <text x="749" y="178" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">磨损、温度、坏块表</text>
+  <text x="749" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#94a3b8">不急</text>
+  <line x1="40" y1="258" x2="840" y2="258" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+  <text x="40" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">四件事都在抢同一批 die、同一条内部总线、同一份主控算力。</text>
+  <text x="40" y="312" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以「空闲」不是「停工」，是「换了个老板」——前台没事了，后台接着上。</text>
+  <rect x="40" y="334" width="800" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="358" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">判断盘的状态，比记住跑分重要：刚写完、静置一夜、持续写、撞温度墙，</text>
+  <text x="58" y="378" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">是四种状态、四个数字。说「这盘多快」之前，先说是哪一种。</text>
+</svg>

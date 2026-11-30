@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">条带宽度：两条曲线反向走</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">没有最优点，只有取舍</text>
+  <line x1="100" y1="290" x2="720" y2="290" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="100" y1="290" x2="100" y2="140" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="720" y="314" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">条带宽度 →</text>
+  <path d="M 120.0,222.5 L 149.0,193.6 L 178.0,182.0 L 207.0,175.8 L 236.0,171.9 L 265.0,169.2 L 294.0,167.3 L 323.0,165.8 L 352.0,164.6 L 381.0,163.7 L 410.0,162.9 L 439.0,162.3 L 468.0,161.8 L 497.0,161.3 L 526.0,160.9 L 555.0,160.5 L 584.0,160.2 L 613.0,159.9 L 642.0,159.7 L 671.0,159.4 L 700.0,159.2" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120.0,273.8 L 149.0,268.4 L 178.0,263.0 L 207.0,257.6 L 236.0,252.2 L 265.0,246.8 L 294.0,241.4 L 323.0,236.0 L 352.0,230.6 L 381.0,225.2 L 410.0,219.8 L 439.0,214.4 L 468.0,209.0 L 497.0,203.6 L 526.0,198.2 L 555.0,192.8 L 584.0,187.4 L 613.0,182.0 L 642.0,176.6 L 671.0,171.2 L 700.0,165.8" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="160" y="161.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">容量效率</text>
+  <text x="570" y="212.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">重建时间</text>
+  <text x="40" y="338" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">实际产品多在 8–16 之间：一组同时坏两颗的概率随宽度平方上升，重建时间随宽度线性上升。</text>
+  <text x="40" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">两者相乘，就是「重建期间丢数据」的概率——要压到 1e-15 以下才敢写进规格书。</text>
+</svg>

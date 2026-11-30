@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">read / program disturb：累积型右移</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">跟次数成正比，跟时间无关</text>
+  <line x1="90" y1="300" x2="750" y2="300" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="90" y1="300" x2="90" y2="140" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="750" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">读次数 / 写次数 →</text>
+  <text x="78" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">Vth 中心</text>
+  <path d="M 110.0,232.8 L 141.0,232.1 L 172.0,230.8 L 203.0,229.0 L 234.0,226.7 L 265.0,224.1 L 296.0,221.1 L 327.0,217.9 L 358.0,214.3 L 389.0,210.5 L 420.0,206.4 L 451.0,202.1 L 482.0,197.5 L 513.0,192.6 L 544.0,187.6 L 575.0,182.3 L 606.0,176.8 L 637.0,171.1 L 668.0,165.2 L 699.0,159.1 L 730.0,152.8" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="175.2" x2="750" y2="175.2" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <text x="750" y="165.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#dc2626">该搬家了</text>
+  <text x="120" y="229.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#64748b">刚开始几乎看不出来</text>
+  <rect x="40" y="336" width="800" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">一次读扰动极小，十万次就不可忽略。所以固件要按块记账，超阈值就搬。</text>
+  <text x="58" y="380" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">「只读」的盘负载看着轻，其实磨损全在这儿。</text>
+</svg>

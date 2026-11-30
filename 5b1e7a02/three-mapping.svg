@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <rect width="880" height="430" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">三种翻译方式，三种代价</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">表的体积与写放大，此消彼长</text>
+  <rect x="40" y="112" width="250" height="210" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="165" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">块映射</text>
+  <text x="165" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">表小到 2 MB</text>
+  <text x="165" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">写 4 KB</text>
+  <text x="165" y="242" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">要搬整块 8 MB</text>
+  <text x="165" y="272" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">放大 2000×</text>
+  <rect x="306" y="112" width="250" height="210" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="431" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">页映射</text>
+  <text x="431" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">表大到 4 GB</text>
+  <text x="431" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">写 4 KB</text>
+  <text x="431" y="242" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">只写一个页</text>
+  <text x="431" y="272" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">放大约 1×</text>
+  <rect x="572" y="112" width="250" height="210" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="697" y="148" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">混合映射</text>
+  <text x="697" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#0d9488">表在两者之间</text>
+  <text x="697" y="212" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">写进日志块</text>
+  <text x="697" y="242" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">攒满再合并</text>
+  <text x="697" y="272" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">放大 2–5×</text>
+  <text x="40" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">块映射牺牲写放大换内存；页映射牺牲内存换写放大；混合映射两头都让一点。</text>
+  <text x="40" y="382" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">SSD 的负载是随机写，所以最后都站到了中间那一列——代价是那张 4 GB 的表。</text>
+</svg>
