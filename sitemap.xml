@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://www.edison007.top/21c563a8.html</loc>
+    <loc>https://www.edison007.top/ef47c8a5.html</loc>
     
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://www.edison007.top/ef47c8a5.html</loc>
+    <loc>https://www.edison007.top/21c563a8.html</loc>
     
     <lastmod>2026-11-26</lastmod>
     
@@ -182,6 +182,15 @@
   </url>
   
   <url>
+    <loc>https://www.edison007.top/d5af2ad5.html</loc>
+    
+    <lastmod>2026-11-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://www.edison007.top/1cbe4f46.html</loc>
     
     <lastmod>2026-11-19</lastmod>
@@ -200,15 +209,6 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/d5af2ad5.html</loc>
-    
-    <lastmod>2026-11-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.edison007.top/6bb3e7fd.html</loc>
     
     <lastmod>2026-11-19</lastmod>
@@ -218,7 +218,7 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/f36b9d94.html</loc>
+    <loc>https://www.edison007.top/34a57b98.html</loc>
     
     <lastmod>2026-11-19</lastmod>
     
@@ -227,7 +227,7 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/34a57b98.html</loc>
+    <loc>https://www.edison007.top/f36b9d94.html</loc>
     
     <lastmod>2026-11-19</lastmod>
     
@@ -263,7 +263,7 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/590535e0.html</loc>
+    <loc>https://www.edison007.top/a265bab6.html</loc>
     
     <lastmod>2026-11-19</lastmod>
     
@@ -272,7 +272,7 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/a265bab6.html</loc>
+    <loc>https://www.edison007.top/590535e0.html</loc>
     
     <lastmod>2026-11-19</lastmod>
     
@@ -306,27 +306,6 @@
     <priority>1.0</priority>
   </url>
 
-  
-  <url>
-    <loc>https://www.edison007.top/tags/NAND/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.edison007.top/tags/%E5%B8%A6%E5%AE%BD/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.edison007.top/tags/%E5%AD%98%E5%82%A8%E6%8E%A5%E5%8F%A3/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
   
   <url>
     <loc>https://www.edison007.top/tags/%E5%AD%98%E5%82%A8%E5%85%A5%E9%97%A8/</loc>
@@ -371,7 +350,28 @@
   </url>
   
   <url>
+    <loc>https://www.edison007.top/tags/NAND/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.edison007.top/tags/%E5%B8%A6%E5%AE%BD/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://www.edison007.top/tags/AI-%E6%8E%A8%E7%90%86/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.edison007.top/tags/%E5%AD%98%E5%82%A8%E6%8E%A5%E5%8F%A3/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -413,14 +413,7 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/tags/QLC/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.edison007.top/tags/TLC/</loc>
+    <loc>https://www.edison007.top/tags/%E6%B5%AE%E6%A0%85/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -441,7 +434,14 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/tags/%E6%B5%AE%E6%A0%85/</loc>
+    <loc>https://www.edison007.top/tags/QLC/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.edison007.top/tags/TLC/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -469,14 +469,14 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/tags/%E6%B5%8B%E8%AF%95/</loc>
+    <loc>https://www.edison007.top/tags/LDPC/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://www.edison007.top/tags/%E7%BB%9F%E8%AE%A1/</loc>
+    <loc>https://www.edison007.top/tags/%E6%B5%8B%E8%AF%95/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -504,7 +504,7 @@
   </url>
   
   <url>
-    <loc>https://www.edison007.top/tags/LDPC/</loc>
+    <loc>https://www.edison007.top/tags/%E7%BB%9F%E8%AE%A1/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -520,14 +520,14 @@
 
   
   <url>
-    <loc>https://www.edison007.top/categories/Nand-Flash/</loc>
+    <loc>https://www.edison007.top/categories/HBF/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://www.edison007.top/categories/HBF/</loc>
+    <loc>https://www.edison007.top/categories/Nand-Flash/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
