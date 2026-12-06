@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 446" width="880" height="446">
+  <rect width="880" height="446" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">面积被光刻机卡住</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">一次曝光约 26 × 33 毫米，die 长不到更大</text>
+  <rect x="60" y="104" width="240" height="300" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="74" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">单次曝光场</text>
+  <text x="180" y="430" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">约 26 × 33 mm</text>
+  <rect x="96" y="150" width="168" height="208" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180" y="240" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e40af">一颗 die</text>
+  <text x="180" y="266" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" text-anchor="middle" fill="#1e40af">512 Gb</text>
+  <text x="180" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" text-anchor="middle" fill="#334155">约 100 mm²</text>
+  <text x="336" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">三条扩容的路</text>
+  <rect x="336" y="166" width="504" height="72" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <rect x="336" y="166" width="6" height="72" rx="3" fill="#2563eb"/>
+  <text x="356" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">堆层数</text>
+  <text x="356" y="220" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">32 → 64 → 176 → 200+</text>
+  <text x="824" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#64748b">代价：tProg 变长</text>
+  <rect x="336" y="250" width="504" height="72" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <rect x="336" y="250" width="6" height="72" rx="3" fill="#0d9488"/>
+  <text x="356" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">堆 die</text>
+  <text x="356" y="304" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">一颗封装 8 / 16 层</text>
+  <text x="824" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#64748b">代价：出口没多</text>
+  <rect x="336" y="334" width="504" height="72" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <rect x="336" y="334" width="6" height="72" rx="3" fill="#ea580c"/>
+  <text x="356" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">堆位数</text>
+  <text x="356" y="388" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#334155">SLC → MLC → TLC → QLC</text>
+  <text x="824" y="364" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#64748b">代价：分布变窄</text>
+</svg>

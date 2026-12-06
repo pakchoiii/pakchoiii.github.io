@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="500" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一根 word line 挂三页</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">TLC 一个 block：384 层 × 每层 3 页 = 1152 页</text>
+  <text x="40" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">block 的侧剖面</text>
+  <line x1="60" y1="300" x2="330" y2="300" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="305" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL0</text>
+  <line x1="60" y1="276" x2="330" y2="276" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="281" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL48</text>
+  <line x1="60" y1="252" x2="330" y2="252" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="257" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL96</text>
+  <line x1="60" y1="228" x2="330" y2="228" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="340" y="233" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#2563eb">WL144</text>
+  <line x1="60" y1="204" x2="330" y2="204" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="209" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL192</text>
+  <line x1="60" y1="180" x2="330" y2="180" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="185" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL240</text>
+  <line x1="60" y1="156" x2="330" y2="156" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="161" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL288</text>
+  <line x1="60" y1="132" x2="330" y2="132" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="340" y="137" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">WL336</text>
+  <rect x="46" y="122" width="274" height="208" rx="8" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="64" y1="302" x2="64" y2="218" stroke="#ea580c" stroke-width="1.3" marker-end="url(#arr0)"/>
+  <text x="76" y="268" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ea580c">写</text>
+  <text x="40" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">384 层，自下而上依次浇</text>
+  <rect x="430" y="130" width="260" height="110" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="444" y="154" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#2563eb">一个 Cell（浮栅晶体管）</text>
+  <rect x="444" y="166" width="72" height="56" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="480" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#2563eb">bit 0</text>
+  <text x="480" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#2563eb">LP</text>
+  <rect x="526" y="166" width="72" height="56" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="562" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#0d9488">bit 1</text>
+  <text x="562" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0d9488">UP</text>
+  <rect x="608" y="166" width="72" height="56" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="644" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#ea580c">bit 2</text>
+  <text x="644" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#ea580c">XP</text>
+  <text x="430" y="286" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#334155">于是同一层被切成三页</text>
+  <rect x="430" y="302" width="130" height="76" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="444" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#2563eb">LP 页</text>
+  <text x="444" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#334155">Cell 的 bit 0</text>
+  <text x="444" y="370" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#64748b">→ 一页 16 KB</text>
+  <rect x="572" y="302" width="130" height="76" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="586" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0d9488">UP 页</text>
+  <text x="586" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#334155">Cell 的 bit 1</text>
+  <text x="586" y="370" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#64748b">→ 一页 16 KB</text>
+  <rect x="714" y="302" width="130" height="76" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="728" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#ea580c">XP 页</text>
+  <text x="728" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#334155">Cell 的 bit 2</text>
+  <text x="728" y="370" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#64748b">→ 一页 16 KB</text>
+  <rect x="430" y="396" width="402" height="56" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="444" y="420" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#dc2626">三个 bit 住在同一个晶体管里：动一位就扰动另两位。</text>
+  <text x="444" y="442" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">所以同一层的三页必须按顺序写，不能跳。</text>
+</svg>
