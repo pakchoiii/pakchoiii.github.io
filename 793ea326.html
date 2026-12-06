@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚 | 咕噜元</title><meta name="author" content="咕噜元"><meta name="copyright" content="咕噜元"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="规格书首页那个 GB&#x2F;s 是怎么算出来的？从通道数乘速率开始，一路被占空比、OOB、写放大、主机接口各切一刀，最后落到盘上还剩多少。这篇把四笔折扣算清楚。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SSD 带宽 6.4 GB&#x2F;s，实际只剩 3.5：四笔折扣算清楚">
+<meta property="og:url" content="https://www.edison007.top/793ea326.html">
+<meta property="og:site_name" content="咕噜元">
+<meta property="og:description" content="规格书首页那个 GB&#x2F;s 是怎么算出来的？从通道数乘速率开始，一路被占空比、OOB、写放大、主机接口各切一刀，最后落到盘上还剩多少。这篇把四笔折扣算清楚。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/NandDeep/205%20Bandwidth.webp">
+<meta property="article:published_time" content="2026-12-05T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-26T15:38:15.234Z">
+<meta property="article:author" content="咕噜元">
+<meta property="article:tag" content="NAND">
+<meta property="article:tag" content="带宽">
+<meta property="article:tag" content="接口">
+<meta property="article:tag" content="性能">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/NandDeep/205%20Bandwidth.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚",
+  "url": "https://www.edison007.top/793ea326.html",
+  "image": "https://www.edison007.top/img/page/NandDeep/205%20Bandwidth.webp",
+  "datePublished": "2026-12-05T02:00:00.000Z",
+  "dateModified": "2026-11-26T15:38:15.234Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "咕噜元",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/793ea326.html"><link rel="preload" as="image" href="/img/page/NandDeep/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">41</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/NandDeep/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">咕噜元</span></a><a class="nav-page-title" href="/"><span class="site-name">SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-05T02:00:00.000Z" title="发表于 2026-12-05 10:00:00">2026-12-05</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-26T15:38:15.234Z" title="更新于 2026-11-26 23:38:15">2026-11-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BB%8E-Cell-%E5%88%B0-SSD/">从 Cell 到 SSD</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2031</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 ONFI、JEDEC、NVMe、PCIe 等公开标准整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：规格书第一页那个数"><a href="#前言：规格书第一页那个数" class="headerlink" title="前言：规格书第一页那个数"></a>前言：规格书第一页那个数</h1><p>买盘的时候大家都在看一个数：顺序读多少 GB&#x2F;s。</p>
+<p>打开颗粒的规格书，第一页也印着一个数：<strong>6.4 GB&#x2F;s</strong>。</p>
+<p>装到机器上跑起来，实际是 <strong>3.5 GB&#x2F;s</strong> 上下。</p>
+<p>第一反应是「虚标」。但这两个数说的是两件事：上面那个是<strong>总线在理想状态下能搬多快</strong>，下面那个是<strong>你的文件真正能从中拿到多少</strong>。中间隔着四道关，每道都要切走一块。</p>
+<p>这篇把这四刀数清楚。</p>
+<h2 id="一、理论值只需要一条乘法"><a href="#一、理论值只需要一条乘法" class="headerlink" title="一、理论值只需要一条乘法"></a>一、理论值只需要一条乘法</h2><p>颗粒的峰值带宽，算法朴素得有点意外：</p>
+<p><strong>通道数 × 单通道速率 × 位宽 ÷ 8</strong></p>
+<p>拿一套常见配置代进去：</p>
+<ul>
+<li>8 条通道</li>
+<li>每条通道 800 MT&#x2F;s（ONFI 4.0 那一档）</li>
+<li>数据线 8 根</li>
+</ul>
+<p><code>8 × 800 × 8 ÷ 8 = 6400 MB/s = 6.4 GB/s</code></p>
+<p>就这一个乘式。<strong>没有任何一项涉及「数据从浮栅里出来有多快」</strong>——因为它算的只是接口这一段，不是阵列。</p>
+<p>这里必须再强调一遍上一篇纠过的坑：<strong>MT&#x2F;s 是每秒传输次数，不是每秒字节数。</strong> x8 的线、双沿采样，一次传输刚好送 1 个字节，所以 800 MT&#x2F;s 恰好等于 800 MB&#x2F;s。要是哪天数据线变成 x16，同样的 MT&#x2F;s 就直接翻倍。</p>
+<blockquote>
+<p>顺手算个上限：企业级盘用 16 通道、1200 MT&#x2F;s，理论能到 19.2 GB&#x2F;s。但这个数根本出不来——第五节会讲为什么。</p>
+</blockquote>
+<h2 id="二、第一刀：总线有一大半时间是空的"><a href="#二、第一刀：总线有一大半时间是空的" class="headerlink" title="二、第一刀：总线有一大半时间是空的"></a>二、第一刀：总线有一大半时间是空的</h2><p>上一次算过：一页 16 KB，在 800 MT&#x2F;s 下光数据段要 20 µs 左右；而 <code>tR</code> 是几十微秒。</p>
+<p><strong>读完一页，等下一轮。</strong> 等待的时间没有数据在流，但这条通道已经占着了。</p>
+<figure><img src="/793ea326/duty-overlap.svg" class="" loading='lazy'><figcaption>这就是 cache read 的代价：得提前猜下一批读什么，猜错了这段填充就白填</figcaption></figure>
+
+<p>粗算一下占空比：数据段 20 µs，<code>tR</code> 加命令开销 45 µs 上下，<strong>忙碌比例大概 30%</strong>。</p>
+<p>这个数字就是所有并行手段的靶子：</p>
+<ul>
+<li><strong>Cache Read</strong>：读下一页的命令提前发，<code>tR</code> 和前一批数据同时进行；</li>
+<li><strong>多 plane</strong>：一个 die 里几个 plane 交替攒数据，轮流占通道；</li>
+<li><strong>多 CE</strong>：同一通道挂几颗颗粒，一颗在等、另一颗在传。</li>
+</ul>
+<p>三种手段叠起来，占空比做到 <strong>80% 以上</strong>是常见的。这不是把硬件变快了，是<strong>把空闲填掉了</strong>。</p>
+<h2 id="三、第二刀：一页里不全是你的数据"><a href="#三、第二刀：一页里不全是你的数据" class="headerlink" title="三、第二刀：一页里不全是你的数据"></a>三、第二刀：一页里不全是你的数据</h2><p>一页 16 KB，是不是就能存 16 KB 的文件？不是。</p>
+<p>每个物理页旁边还有一块 <strong>OOB</strong>（spare area，冗余区）。TLC 颗粒上，大约每 16 KB 页配 1 KB 上下——<strong>占比约 1&#x2F;16</strong>。</p>
+<p>这块地方不放用户数据，它住的是：</p>
+<ul>
+<li><strong>ECC 校验位</strong>：BCH 或 LDPC 的校验码，纠正读出来的错；</li>
+<li><strong>坏块与寿命信息</strong>：擦写计数、块状态；</li>
+<li><strong>FTL 自己的一些元数据</strong>。</li>
+</ul>
+<p>所以算「有效载荷率」的时候要打这一刀：<strong>16 KB &#x2F; 17 KB ≈ 94%</strong>。</p>
+<blockquote>
+<p>这一刀和「标称容量 1 TB、格式化后 931 GB」不是一回事，别混。后者是十进制与二进制口径的差别，加上主控留的 OP 空间。OOB 属于<strong>物理页结构</strong>，是更底层的一层开销。</p>
+</blockquote>
+<h2 id="四、第三刀：写比读贵得多"><a href="#四、第三刀：写比读贵得多" class="headerlink" title="四、第三刀：写比读贵得多"></a>四、第三刀：写比读贵得多</h2><p>到这里为止，读和写的账还能一起算。再往下就不行了。</p>
+<p><strong>读和写根本不在一个时间尺度上。</strong></p>
+<figure><img src="/793ea326/rw-asym.svg" class="" loading='lazy'><figcaption>tR 与 tPROG 差了一个数量级，QLC 还要再翻一倍多</figcaption></figure>
+
+<ul>
+<li>读一页：<code>tR</code> 四五十微秒；</li>
+<li>写一页：<code>tPROG</code> 六百微秒上下（TLC，一遍编程）；</li>
+<li>QLC 要两遍编程，<code>tPROG</code> 到 1.5 毫秒量级。</li>
+</ul>
+<p><strong>写本来就慢一个数量级。</strong> 这还没算上写放大。</p>
+<p>NAND 不能原地改，改一个字节要按 block 擦、按 page 重写。所以主控看到一个随机的 4 KB 写，落到颗粒上可能要搬走一整个 block 的有效数据再写回去。这个倍率叫 <strong>WAF</strong>（写放大因子）：</p>
+<ul>
+<li>顺序写：WAF 接近 1.0，几乎不亏；</li>
+<li>随机写：TLC 上 2 上下，QLC 上能到 3~4。</li>
+</ul>
+<p><strong>注意 WAF 只砍写，不砍读。</strong> 这就是为什么几乎所有盘的顺序读都好看，而随机写一测就露馅。</p>
+<h2 id="五、第四刀：最外面还有一道门"><a href="#五、第四刀：最外面还有一道门" class="headerlink" title="五、第四刀：最外面还有一道门"></a>五、第四刀：最外面还有一道门</h2><p>假设前面三刀都很仁慈，颗粒侧真的跑到了 6 GB&#x2F;s 以上。还有一道门在等着。</p>
+<p><strong>主机接口。</strong></p>
+<ul>
+<li>PCIe Gen4 x4：理论 8 GB&#x2F;s，扣掉编码开销约 7.9 GB&#x2F;s；</li>
+<li>PCIe Gen5 x4：约 16 GB&#x2F;s。</li>
+</ul>
+<p>也就是说，<strong>一块 Gen4 的盘，颗粒侧再快也出不了 8 GB&#x2F;s。</strong> 这也是为什么企业级盘明明能堆到 16 通道，实际产品往往不会堆满——通道数要和接口带宽匹配，多出来的通道只是多花钱。</p>
+<blockquote>
+<p>一个反过来的推论：到了 Gen5 时代，盘厂宣传的重点从「频率又高了」转向「并行度、平面数、调度」，正是因为单通道频率的收益已经被接口这道门吃掉了。</p>
+</blockquote>
+<h2 id="六、把四刀合起来"><a href="#六、把四刀合起来" class="headerlink" title="六、把四刀合起来"></a>六、把四刀合起来</h2><p>现在可以把账算完了。</p>
+<figure><img src="/793ea326/budget.gif" class="" loading='lazy'><figcaption>从峰值到实际：四刀砍下去，剩下的大约一半多点</figcaption></figure>
+
+<p><code>6.4 × 0.70（占空比）× 0.94（载荷率）× 0.85（主控与固件开销）≈ 3.6 GB/s</code></p>
+<p>对照公开评测里常见的 3.5 GB&#x2F;s 上下——<strong>对得上。</strong></p>
+<p>这个吻合不是巧合，也不是精确。真实跑分还会被队列深度、文件系统、测试工具、盘的温度和后台任务影响，写测试更是一测一个样。但<strong>量级和来源是清楚的</strong>：那 45% 不是被谁偷走了，是一层一层按物理规律扣掉的。</p>
+<blockquote>
+<p>数字纪律再重申一次：这一节的具体数值都是<strong>示例配置下的量级</strong>，不同代次、不同容量、不同厂家的差别不小。<strong>链式关系才是要记住的东西</strong>——任何一环掉下来，后面全部跟着掉。</p>
+</blockquote>
+<h2 id="结语：带宽从来不是一个数"><a href="#结语：带宽从来不是一个数" class="headerlink" title="结语：带宽从来不是一个数"></a>结语：带宽从来不是一个数</h2><p>写完这一篇，回头看那句「这块盘 7 GB&#x2F;s」，就该知道要追问三件事：</p>
+<ol>
+<li><strong>是顺序读还是顺序写？</strong> 两者差一个数量级；</li>
+<li><strong>队列深度多少？</strong> 单线程和 QD32 是两个世界；</li>
+<li><strong>跑多久？</strong> 缓存写满之后的掉速，才是这颗颗粒的真实水平。</li>
+</ol>
+<p><strong>一个 GB&#x2F;s 的数字，前面不加定语，基本没有信息量。</strong></p>
+<p>到这里，卷 2「接口篇」就写完了：地址怎么送到、命令怎么发、一页怎么搬、带宽怎么算。这一卷讲的全是<strong>颗粒和主控之间那条线上发生的事</strong>。</p>
+<p>再往上一层，就是这些数字进入系统之后的故事了——主控拿着这一堆不听话的颗粒，怎么拼成一块能用的盘：FTL 怎么记账、垃圾回收什么时候来、写放大怎么把寿命吃掉、掉电了怎么办。</p>
+<p>那是卷 3 的事。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.onfi.org/">ONFI 官网（Open NAND Flash Interface Workgroup）</a>——接口速率档位的出处</li>
+<li><a target="_blank" rel="noopener" href="https://www.jedec.org/standards-documents/docs/jesd230c">JEDEC JESD230《NAND Flash Interface Interoperability》</a>——ONFI 与 JEDEC 联合制定的 NAND 器件接口标准，Toggle DDR 的 JEDEC 出处</li>
+<li><a target="_blank" rel="noopener" href="https://nvmexpress.org/specifications/">NVMe 规范（NVM Express）</a>——主机与盘之间协议规范的官方发布页</li>
+<li><a target="_blank" rel="noopener" href="https://pcisig.com/specifications">PCI-SIG 规范</a>——PCIe 规范与工程变更的官方入口</li>
+</ul>
+<hr>
+<p><strong>延伸阅读</strong></p>
+<ul>
+<li><a href="/ead3d2b0.html">NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道</a>——上一篇，这一段流水线的物理动作。</li>
+<li><a href="/38cffe7f.html">NAND 读电压谁说了算：Read Retry、Vth Tracking 与 AVD</a>——占空比再高，读错了也得重来。</li>
+</ul>
+<p>下一季见。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">咕噜元</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/793ea326.html">https://www.edison007.top/793ea326.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">咕噜元</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/NAND/">NAND</a><a class="post-meta__tags" href="/tags/%E5%B8%A6%E5%AE%BD/">带宽</a><a class="post-meta__tags" href="/tags/%E6%8E%A5%E5%8F%A3/">接口</a><a class="post-meta__tags" href="/tags/%E6%80%A7%E8%83%BD/">性能</a></div><div class="post-share"><div class="social-share" data-image="/img/page/NandDeep/205%20Bandwidth.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a><a class="pagination-related" href="/6d04b8e2.html" title="NAND 800MT/s 之后：DQ Training 的四道体检"><img class="cover" src="/img/page/NandDeep/204%20Training.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">NAND 800MT/s 之后：DQ Training 的四道体检</div></div><div class="info-2"><div class="info-item-1">每秒八亿次传输，一个单位间隔只有 1.25 纳秒。信号跑到对面时相位早就偏了——不校准，读回来就是一团乱码。这篇讲清四道体检各自在治什么病。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/44fc021b.html" title="Nand Training"><img class="cover" src="/img/page/NandFlash/002%20Nand%20Training.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-09-14</div><div class="info-item-2">Nand Training</div></div><div class="info-2"><div class="info-item-1">Nand Training Feature NAND 设备在超过 800MT&#x2F;s 的重载系统中应支持本章节所述的 Training 功能。 Nand Training Type ZQ Calibration DCC Training Read DQ Training Write DQ Training WDCA(Option) Internal VrefQ    ZQ CalibrationZQ Calibration 介绍ZQ Calibration 是一种电子调整过程，用于精确设定芯片 I&#x2F;O 接口的电阻值，确保高速数据传输中信号的清晰与稳定。其原理类似于调音师用标准音叉校准乐器 —— ZQ Calibration 以一个外部精密参考电阻为基准，校准芯片内部电路的阻抗，使芯片在各种环境变化下都能保持最佳性能。 作为一个动态、持续的过程，内存控制器会在初始化、退出低功耗状态或定期发起 ZQ Calibration 命令，让内存芯片根据实时温度和电压重新校准，确保从轻载到重载的全工况下均处于最佳状态。 核心功能：  动态阻抗匹配 补偿环境温度 提升系统稳定性 ...</div></div></div></a><a class="pagination-related" href="/21fadef4.html" title="SCA 介绍与使用指南"><img class="cover" src="/img/page/NandFlash/005%20SCA%E4%BB%8B%E7%BB%8D%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-06</div><div class="info-item-2">SCA 介绍与使用指南</div></div><div class="info-2"><div class="info-item-1">一、SCA 是什么：一分钟看懂想象一条单向单车道的高速公路（传统 NAND 接口）：货车（数据）要过，客车（命令&#x2F;地址）也要过，全挤在 DQ[7:0] 这 8 根线上轮流走。车道限速提得再高（IO 速度提升），客车还是得一辆辆排队过——车流中客车占比太高，数据“有效运力”就上不去。落到真实芯片上就是：NAND IO 速度一提再提，命令&#x2F;地址传输时间却没能同步缩短，IO 效率反而被拖垮，成了存储性能的瓶颈。 SCA（Separate Command Address，命令地址分离）就是在旁边加修一条专用辅道（CA[1:0] 两根线）：客车全走辅道，主道只跑货车。       传统 NAND 接口 vs SCA 接口   这样多通道（way-interleaving）工作时：A 芯片在主道卸货的同时，B、C、D 芯片的“报单”已经在辅道上办完了——命令传输时间被“藏”进了数据传输时间里，总时间开销明显缩短。  一句话：SCA 把控制面（命令&#x2F;地址）和数据面（页数据）彻底分开，控制面走 CA 总线，数据面仍走 DQ&#x2F;DQS。新一代 NAND 产品陆...</div></div></div></a><a class="pagination-related" href="/fed49a31.html" title="ONFI 是什么：让还没造出来的颗粒，也能插上今天的主板"><img class="cover" src="/img/page/ONFI/01%20Introduction.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-01</div><div class="info-item-2">ONFI 是什么：让还没造出来的颗粒，也能插上今天的主板</div></div><div class="info-2"><div class="info-item-1">一块 2016 年定型的主板，插上 2026 年的新颗粒还能认出来——这不是运气，是规范第一页写下的目标。这篇讲清四件事：ONFI 到底统一了什么、6.0 删掉哪些东西、几个最容易混的词差在哪、309 页该从哪读起。</div></div></div></a><a class="pagination-related" href="/ead3d2b0.html" title="NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道"><img class="cover" src="/img/page/NandDeep/203%20BusCycles.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-03</div><div class="info-item-2">NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道</div></div><div class="info-2"><div class="info-item-1">16 KB 除以 8 根线，是 2048 次传输。命令和地址只占 6 个字节，数据要占 16384 个。把四段动作排开算一遍，就知道带宽到底卡在哪一段，以及为什么主控要开那么多通道、花那么多引脚。</div></div></div></a><a class="pagination-related" href="/6d04b8e2.html" title="NAND 800MT&#x2F;s 之后：DQ Training 的四道体检"><img class="cover" src="/img/page/NandDeep/204%20Training.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-04</div><div class="info-item-2">NAND 800MT&#x2F;s 之后：DQ Training 的四道体检</div></div><div class="info-2"><div class="info-item-1">每秒八亿次传输，一个单位间隔只有 1.25 纳秒。信号跑到对面时相位早就偏了——不校准，读回来就是一团乱码。这篇讲清四道体检各自在治什么病。</div></div></div></a><a class="pagination-related" href="/eeffe57a.html" title="SRAM、DRAM、NAND：三种砖块，三种命运"><img class="cover" src="/img/page/HBF/002%20%E5%AD%98%E5%82%A8%E7%9A%84%E6%9C%80%E5%B0%8F%E5%8D%95%E5%85%83.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-30</div><div class="info-item-2">SRAM、DRAM、NAND：三种砖块，三种命运</div></div><div class="info-2"><div class="info-item-1">前言：兑现预告——差别就在“怎么存 1 个 bit”上一篇结尾我们说：接下来把“存储的最小单元”讲透——SRAM、DRAM 和 NAND，分别是怎么存 1 个 bit 的？ 你可能会想：这跟我有什么关系？关系很大。三种存储器的所有性格差异，几乎都写在它们的最小单元里：  为什么 CPU 缓存那么快，却只做得起几十 MB？ 为什么内存条隔几十毫秒就要“刷新”一次？ 为什么 SSD 断了电，数据还在？  这三个问题的答案，都要从“存 1 个 bit”说起。 打个比方：存储器是大楼，存储单元就是砖块。砖块的形状和材质，决定了楼能盖多高、造价多贵、住得舒不舒服。今天我们就把三种砖块逐一拆开看。 一、SRAM：六个晶体管互相“锁死”SRAM（Static Random Access Memory，静态随机存取存储器），就是 CPU 里 L1&#x2F;L2&#x2F;L3 缓存的原材料。 它存 1 个 bit 的方式，是三种里面最“豪华”的——用 6 个晶体管（行话叫 6T 单元）。 两个反相器，首尾相接反相器（Inverter） 是个“说反话”的装置：输入 1 它输出 0，输入 0 它输...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">咕噜元</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">41</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临咕噜元，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E8%A7%84%E6%A0%BC%E4%B9%A6%E7%AC%AC%E4%B8%80%E9%A1%B5%E9%82%A3%E4%B8%AA%E6%95%B0"><span class="toc-number">1.</span> <span class="toc-text">前言：规格书第一页那个数</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%90%86%E8%AE%BA%E5%80%BC%E5%8F%AA%E9%9C%80%E8%A6%81%E4%B8%80%E6%9D%A1%E4%B9%98%E6%B3%95"><span class="toc-number">1.1.</span> <span class="toc-text">一、理论值只需要一条乘法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%AC%AC%E4%B8%80%E5%88%80%EF%BC%9A%E6%80%BB%E7%BA%BF%E6%9C%89%E4%B8%80%E5%A4%A7%E5%8D%8A%E6%97%B6%E9%97%B4%E6%98%AF%E7%A9%BA%E7%9A%84"><span class="toc-number">1.2.</span> <span class="toc-text">二、第一刀：总线有一大半时间是空的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%BA%8C%E5%88%80%EF%BC%9A%E4%B8%80%E9%A1%B5%E9%87%8C%E4%B8%8D%E5%85%A8%E6%98%AF%E4%BD%A0%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="toc-number">1.3.</span> <span class="toc-text">三、第二刀：一页里不全是你的数据</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%B8%89%E5%88%80%EF%BC%9A%E5%86%99%E6%AF%94%E8%AF%BB%E8%B4%B5%E5%BE%97%E5%A4%9A"><span class="toc-number">1.4.</span> <span class="toc-text">四、第三刀：写比读贵得多</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%AC%AC%E5%9B%9B%E5%88%80%EF%BC%9A%E6%9C%80%E5%A4%96%E9%9D%A2%E8%BF%98%E6%9C%89%E4%B8%80%E9%81%93%E9%97%A8"><span class="toc-number">1.5.</span> <span class="toc-text">五、第四刀：最外面还有一道门</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%8A%8A%E5%9B%9B%E5%88%80%E5%90%88%E8%B5%B7%E6%9D%A5"><span class="toc-number">1.6.</span> <span class="toc-text">六、把四刀合起来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD%EF%BC%9A%E5%B8%A6%E5%AE%BD%E4%BB%8E%E6%9D%A5%E4%B8%8D%E6%98%AF%E4%B8%80%E4%B8%AA%E6%95%B0"><span class="toc-number">1.7.</span> <span class="toc-text">结语：带宽从来不是一个数</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img src="/img/page/NandDeep/301%20Pipeline.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"/ loading='lazy'></a><div class="content"><a class="title" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</a><time datetime="2026-12-06T02:00:00.000Z" title="发表于 2026-12-06 10:00:00">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/793ea326.html" title="SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚"><img src="/img/page/NandDeep/205%20Bandwidth.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚"/ loading='lazy'></a><div class="content"><a class="title" href="/793ea326.html" title="SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚">SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚</a><time datetime="2026-12-05T02:00:00.000Z" title="发表于 2026-12-05 10:00:00">2026-12-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/6d04b8e2.html" title="NAND 800MT/s 之后：DQ Training 的四道体检"><img src="/img/page/NandDeep/204%20Training.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NAND 800MT/s 之后：DQ Training 的四道体检"/ loading='lazy'></a><div class="content"><a class="title" href="/6d04b8e2.html" title="NAND 800MT/s 之后：DQ Training 的四道体检">NAND 800MT/s 之后：DQ Training 的四道体检</a><time datetime="2026-12-04T02:00:00.000Z" title="发表于 2026-12-04 10:00:00">2026-12-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/ead3d2b0.html" title="NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道"><img src="/img/page/NandDeep/203%20BusCycles.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道"/ loading='lazy'></a><div class="content"><a class="title" href="/ead3d2b0.html" title="NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道">NAND 总线怎么搬走 16 KB：命令、地址、数据周期与多通道</a><time datetime="2026-12-03T02:00:00.000Z" title="发表于 2026-12-03 10:00:00">2026-12-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/9dc50640.html" title="ONFI 与 Toggle：两套 NAND 接口，为什么长成今天这样"><img src="/img/page/NandDeep/202%20Alliances.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ONFI 与 Toggle：两套 NAND 接口，为什么长成今天这样"/ loading='lazy'></a><div class="content"><a class="title" href="/9dc50640.html" title="ONFI 与 Toggle：两套 NAND 接口，为什么长成今天这样">ONFI 与 Toggle：两套 NAND 接口，为什么长成今天这样</a><time datetime="2026-12-02T02:00:00.000Z" title="发表于 2026-12-02 10:00:00">2026-12-02</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 咕噜元</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
