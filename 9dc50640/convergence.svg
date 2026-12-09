@@ -1,18 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
   <defs>
     <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
   </defs>
   <rect width="880" height="430" rx="16" fill="#ffffff"/>
   <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">两条线，在最新一代挨到了一起</text>
-  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">4.8 Gb/s、SCA、PI-LTT——最后用的药是同一批</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">4.8 GB/s、SCA、PI-LTT——最后用的药是同一批</text>
   <rect x="40" y="108" width="130" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
   <text x="105" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e40af">ONFI</text>
   <text x="105" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">2006 · Intel</text>
   <rect x="40" y="300" width="130" height="50" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
   <text x="105" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#115e59">Toggle</text>
   <text x="105" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">三星 / 东芝</text>
-  <text x="250" y="100" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#2563eb">800 → 1200 → 2400 → 3600</text>
+  <text x="238" y="100" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#2563eb">MT/s  800 → 1200 → 2400 → 3600</text>
   <text x="250" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#0d9488">DDR 4.0 → 5.0 → 6.0</text>
   <path d="M 176 133 C 300 133, 380 200, 470 214" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M 176 325 C 300 325, 380 258, 470 244" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -26,6 +25,5 @@
   <text x="516" y="331" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">PI-LTT</text>
   <text x="516" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">低摆幅端接</text>
   <line x1="468" y1="228" x2="496" y2="228" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
-  <line x1="468" y1="228" x2="496" y2="228" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr1)"/>
-  <text x="40" y="402" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">趋同不是谁抄谁：频率到 4.8 Gb/s 之后，反射、串扰、命令与数据的干扰是同一批物理问题。</text>
+  <text x="40" y="402" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">趋同不是谁抄谁：频率到 4.8 GB/s 之后，反射、串扰、命令与数据的干扰是同一批物理问题。</text>
 </svg>
