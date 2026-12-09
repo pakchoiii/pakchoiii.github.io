@@ -15,7 +15,7 @@
   <text x="340" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">2 根</text>
   <text x="470" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">这一拍是命令还是地址</text>
   <rect x="40" y="274" width="800" height="54" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="58" y="308" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#7c3aed">CE</text>
+  <text x="58" y="308" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">CE</text>
   <text x="340" y="308" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">1 ~ 8 根</text>
   <text x="470" y="308" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">每颗颗粒一根片选</text>
   <rect x="40" y="332" width="800" height="54" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>

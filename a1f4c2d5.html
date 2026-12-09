@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的 | 咕噜元</title><meta name="author" content="咕噜元"><meta name="copyright" content="咕噜元"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="主机的写入量和颗粒的写入量，在 SMART 里是两个不同的数。差出来的倍数叫写放大，它来自 GC 搬迁、部分页和元数据三处，最后全部折算成寿命和性能。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的">
+<meta property="og:url" content="https://www.edison007.top/a1f4c2d5.html">
+<meta property="og:site_name" content="咕噜元">
+<meta property="og:description" content="主机的写入量和颗粒的写入量，在 SMART 里是两个不同的数。差出来的倍数叫写放大，它来自 GC 搬迁、部分页和元数据三处，最后全部折算成寿命和性能。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/NandDeep/304%20WA.webp">
+<meta property="article:published_time" content="2026-12-09T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-26T16:13:30.167Z">
+<meta property="article:author" content="咕噜元">
+<meta property="article:tag" content="SSD">
+<meta property="article:tag" content="FTL">
+<meta property="article:tag" content="写放大">
+<meta property="article:tag" content="垃圾回收">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/NandDeep/304%20WA.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的",
+  "url": "https://www.edison007.top/a1f4c2d5.html",
+  "image": "https://www.edison007.top/img/page/NandDeep/304%20WA.webp",
+  "datePublished": "2026-12-09T02:00:00.000Z",
+  "dateModified": "2026-11-26T16:13:30.167Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "咕噜元",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/a1f4c2d5.html"><link rel="preload" as="image" href="/img/page/NandDeep/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">38</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">43</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/NandDeep/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">咕噜元</span></a><a class="nav-page-title" href="/"><span class="site-name">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-09T02:00:00.000Z" title="发表于 2026-12-09 10:00:00">2026-12-09</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-26T16:13:30.167Z" title="更新于 2026-11-27 00:13:30">2026-11-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BB%8E-Cell-%E5%88%B0-SSD/">从 Cell 到 SSD</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">6630</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>21分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 ONFI、JEDEC、NVMe、PCIe 等公开标准整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：两个数，差了三倍"><a href="#前言：两个数，差了三倍" class="headerlink" title="前言：两个数，差了三倍"></a>前言：两个数，差了三倍</h1><p>打开一块盘的 SMART，找到两个字段：一个是主机写入量（Host Writes），一个是 NAND 写入量（NAND Writes）。</p>
+<p>前一个是你以为的，后一个是颗粒实际承受的。</p>
+<p>一块用了一段时间的盘，这两个数往往差得很远。主机写了 1 TB，NAND 写了 3 TB。比例 3。</p>
+<p>这个比值叫<strong>写放大</strong>（Write Amplification，WA）。</p>
+<p>它意味着什么？</p>
+<p>意味着你那块标称 600 TBW 的盘，实际只能写 200 TB。因为 TBW 是按 NAND 写入量算的，而 NAND 多写了三倍。</p>
+<p>意味着每一次你以为的「写 1 GB」，颗粒里都做了 3 GB 的功。多出来的 2 GB 不是浪费在传输上，是实实在在的编程、擦除、再编程。</p>
+<p>最要命的是，这个倍数不是常数。它随你的负载、盘的空闲程度、甚至使用时长而变。同一块盘，刚买回来 WA 可能是 1.2，用满之后能到 4。</p>
+<p>这篇把这三倍拆开，看看它们分别从哪来，以及能不能压下去。</p>
+<h1 id="一、三处来源"><a href="#一、三处来源" class="headerlink" title="一、三处来源"></a>一、三处来源</h1><p>WA 的来源可以分成三类，重要性依次递减：</p>
+<p><strong>第一类，垃圾回收搬迁。</strong> 这是最大的一笔，通常占到 60% 以上。</p>
+<p><strong>第二类，部分页编程。</strong> 主机写的小块，填不满一整页，剩下的空间作废。在随机写负载下，这一项能到 20%–30%。</p>
+<p><strong>第三类，元数据。</strong> 映射日志、checkpoint、块头信息。通常只有几个百分点，但在 QLC 上会被放大。</p>
+<figure><img src="/a1f4c2d5/wa-sources.svg" class="" loading='lazy'><figcaption>三处来源的典型占比。负载不同，比例会变——顺序写为主的盘，GC 占比会低得多。</figcaption></figure>
+
+<p>这三处的占比，完全由负载决定。同样一块盘：</p>
+<p><strong>顺序写（拷电影、备份）</strong>：每页都填满，没有部分页；写入地址连续，块里的数据一起变旧，GC 效率极高。WA 能到 1.05–1.2。</p>
+<p><strong>大块随机写（虚拟机、数据库）</strong>：每页填满，但地址跳。GC 要挑 block 搬，WA 1.5–2.5。</p>
+<p><strong>小块随机写（小文件、元数据）</strong>：部分页 + 频繁改映射 + GC 三样齐发。WA 3–5。</p>
+<p><strong>混合负载</strong>：最难处理，因为冷热交织，GC 分不清。WA 2–4，且波动大。</p>
+<p>所以「这块盘 WA 是 2」这种说法没有意义——得说「在什么负载下」。厂商标 TBW 的时候用的是一套标准负载（通常是 JEDEC 的 enterprise workload 或者 client workload），跟你实际用的完全可能不是一回事。</p>
+<p>下面一处一处算。</p>
+<h1 id="二、GC-搬迁：最大那一笔"><a href="#二、GC-搬迁：最大那一笔" class="headerlink" title="二、GC 搬迁：最大那一笔"></a>二、GC 搬迁：最大那一笔</h1><p>先回忆 301 讲的：NAND 只能整块擦，页不能单独擦。</p>
+<p>所以当一个页被判死（被覆盖了），它占的空间不会立刻还回来。要等同一个 block 里的垃圾攒够，才能搬走有效页、整块擦除。</p>
+<p>搬有效页这个动作，就是 WA 的主要来源。</p>
+<h2 id="算一遍"><a href="#算一遍" class="headerlink" title="算一遍"></a>算一遍</h2><p>一个 block 512 个页，每页 16 KB，总容量 8 MB。</p>
+<p>假设这个 block 里有 400 个页有效、112 个页是垃圾。有效页占比 78%。</p>
+<p>GC 决定回收它，要做的事：</p>
+<ol>
+<li>读 400 个有效页（6.25 MB）；</li>
+<li>写到一个新 block（6.25 MB）；</li>
+<li>擦掉旧 block。</li>
+</ol>
+<p><strong>颗粒里多写了 6.25 MB。</strong> 这 6.25 MB 不是主机要求的，是 GC 为了腾出 1.75 MB 空间付出的代价。</p>
+<p>如果主机这段时间正好写了 1.75 MB 的新数据（产生了这 112 个垃圾页），那这一轮的局部 WA 是 6.25 ÷ 1.75 ≈ 3.6。</p>
+<p><strong>这就是 WA 的原始形态：你写的每一份垃圾，都要用「搬走同块里所有有效数据」来换。</strong></p>
+<h2 id="公式"><a href="#公式" class="headerlink" title="公式"></a>公式</h2><p>把上面的算术抽象一下，会得到一个很简洁的关系。</p>
+<p>设 u 为「有效数据占容量的比例」（也就是盘有多满）。稳态下，每次写入都会让某个 block 变脏一点点，而 GC 每次回收要搬走剩余的有效部分。</p>
+<p>推导出来的结果是：</p>
+<p><strong>WA &#x3D; 1 &#x2F; (1 − u)</strong></p>
+<p>代入几个数看看：</p>
+<ul>
+<li>u &#x3D; 0.5（半满）：WA &#x3D; 2</li>
+<li>u &#x3D; 0.7：WA &#x3D; 3.3</li>
+<li>u &#x3D; 0.8：WA &#x3D; 5</li>
+<li>u &#x3D; 0.9：WA &#x3D; 10</li>
+<li>u &#x3D; 0.95：WA &#x3D; 20</li>
+</ul>
+<figure><img src="/a1f4c2d5/wa-curve.svg" class="" loading='lazy'><figcaption>写放大与空间利用率是一条反比曲线。盘越满，涨得越陡——最后那 5% 的空间，代价是前面所有空间的几十倍。</figcaption></figure>
+
+<p>这条曲线解释了很多现象：</p>
+<p><strong>为什么盘用到 90% 就开始卡。</strong> 不是心理作用，是 WA 从 5 跳到了 10，GC 的工作量翻倍。</p>
+<p><strong>为什么企业盘要留 OP。</strong> 留 7% 的 OP，等价于把 u 的上限从 100% 压到 93%，WA 上限从「无穷」压到 14。听起来还是很差，但这已经是从「不可用」到「能用」的区别。</p>
+<p><strong>为什么 QLC 更怕满。</strong> QLC 的写本来就慢、寿命本来就短，WA 再翻倍，直接击穿。</p>
+<h2 id="公式之外"><a href="#公式之外" class="headerlink" title="公式之外"></a>公式之外</h2><p>上面那个 1&#x2F;(1−u) 是<strong>理论上限</strong>，假设 GC 只能挑最差的 block、且负载持续不断。</p>
+<p>实际值通常比它低，原因有两个：</p>
+<p><strong>一是 GC 有选择权。</strong> 真实固件会挑「垃圾最多」的 block 回收，而不是随便挑。所以局部 WA 会低于公式预测。</p>
+<p><strong>二是负载不是持续的。</strong> 主机写一阵停一阵，GC 可以在空闲时做，不必和前台抢。</p>
+<p>企业盘 OP 7%、负载中等时，实测 WA 通常在 2–3。公式给 14，差了一个数量级——不是公式错，是公式算的是最坏情况。</p>
+<h2 id="GC-什么时候动手"><a href="#GC-什么时候动手" class="headerlink" title="GC 什么时候动手"></a>GC 什么时候动手</h2><p>GC 不是随时都在跑。它由「空闲 block 数量」触发。</p>
+<p>固件维护一个空闲 block 池。写入消耗空闲 block，GC 生产空闲 block。池子低于某个水位，GC 启动；高于高水位，GC 停下。</p>
+<p>这个水位线调得很讲究：</p>
+<p><strong>水位太低</strong>，GC 来不及生产，主机的写就得等——这叫「前台 GC」，延迟直接飙。</p>
+<p><strong>水位太高</strong>，GC 经常在跑，占用 die 的时间，影响吞吐，而且搬得勤、WA 高。</p>
+<p>所以一般设两档：低水位触发后台 GC（慢慢做），极低水位触发紧急 GC（抢占前台资源，宁可牺牲延迟也要腾出空间）。</p>
+<p>还有一个更细的选择：<strong>回收哪个 block？</strong></p>
+<p>理论上的最优是「挑垃圾最多的那个」，因为搬的东西最少。这叫贪心策略（greedy）。但光看垃圾比例不够，还要看成本——搬 400 个有效页比搬 40 个贵十倍，即使前者垃圾比例更高。</p>
+<p>实际的评分函数大致是：</p>
+<p><strong>收益 ÷ 成本 &#x3D; 腾出的空间 ÷ (有效页数 × 单页搬运时间)</strong></p>
+<p>按这个排序，从高到低回收。听起来很合理，做起来有个麻烦：每次写入都会改变所有 block 的评分，重算一遍太贵。所以实际用近似——定期重算，或者只维护一个粗略的优先队列。</p>
+<h2 id="三种回收模式"><a href="#三种回收模式" class="headerlink" title="三种回收模式"></a>三种回收模式</h2><p>按紧急程度分：</p>
+<p><strong>后台回收（background）。</strong> 主机闲的时候做，慢一点没关系，不抢资源。</p>
+<p><strong>前台回收（foreground）。</strong> 主机的写触发了空间不足，必须先回收才能继续。这时候 GC 和主机抢 die，延迟会明显上升。</p>
+<p><strong>紧急回收（urgent）。</strong> 空闲 block 见底了，GC 全力开动，甚至暂停部分前台请求。这是最坏的情况，延迟能到几十毫秒。</p>
+<p>很多盘「一边写一边卡」，就是前台回收在工作。而「写完放着不动反而快」，是因为后台回收把活干完了。</p>
+<p>GC 还有一个隐性代价：<strong>它加速磨损。</strong></p>
+<p>搬一个有效页，就是对这个页做一次新的编程。编程次数计入 P&#x2F;E 循环——虽然搬的是「同一份数据」，但对颗粒来说，是一次实实在在的写入。</p>
+<p>所以 WA 高，不只是「多写了数据」，是「多消耗了寿命」。这两件事是同一件事的两种说法。</p>
+<p>更麻烦的是，GC 搬运会让数据分布不断变化，导致磨损不均衡。有的 block 被反复搬入搬出，P&#x2F;E 消耗远超其他 block。磨损均衡（305）要解决的正是这个问题——把写压力摊到全盘，而不是集中在几个「热点 block」上。</p>
+<p>所以 WA、GC、磨损均衡，这三个是绑在一起的。只看其中一个，永远调不好。</p>
+<h1 id="三、部分页：不起眼但一直在漏"><a href="#三、部分页：不起眼但一直在漏" class="headerlink" title="三、部分页：不起眼但一直在漏"></a>三、部分页：不起眼但一直在漏</h1><p>第二处来源更隐蔽。</p>
+<p>主机写 4 KB，颗粒一页 16 KB。剩下的 12 KB 怎么办？</p>
+<p>三个选择：</p>
+<p><strong>等。</strong> 把 4 KB 攒着，等后面的写凑满一页。延迟变差，WA 不变。</p>
+<p><strong>写部分页。</strong> 直接写，但这一页只用了四分之一，剩下的空间永久作废。</p>
+<p><strong>读改写。</strong> 把整页读出来，改那 4 KB，再整页写回去。多一次读，且这一页的其他 12 KB 是「重写」——如果它们本来有效，这就是白白多写了一遍。</p>
+<figure><img src="/a1f4c2d5/partial-page.svg" class="" loading='lazy'><figcaption>同样写 4 KB，三种处理方式的代价完全不同。实际固件通常混用，按写入模式动态切换。</figcaption></figure>
+
+<p>第三种在 SSD 上很少用（因为读改写太贵），主流是前两种的混合。</p>
+<p>为什么读改写这么贵？拆开算。</p>
+<p>主机写 LBA 1000–1004（4 KB），这一页里另外 12 KB 属于 LBA 1004–1016，是有效数据。</p>
+<p>读改写要做：</p>
+<ol>
+<li>读出整个 16 KB 页（tR，几十微秒）；</li>
+<li>在 SRAM 里把新的 4 KB 覆盖上去；</li>
+<li>整页写到一个新位置（tProg，几百微秒）；</li>
+<li>更新映射，把旧页标死。</li>
+</ol>
+<p><strong>一次 4 KB 的写，变成了一次读 + 一次整页写。</strong> 而且旧页作废，新页占一份新空间——等于这次写消耗了双倍空间。</p>
+<p>对比一下「等」：同样是 4 KB 进来，等到凑满 16 KB 再写，一次编程搞定，没有读，没有浪费。</p>
+<p>所以只要不是「必须立刻落盘」的场景，固件一定选「等」。</p>
+<p>什么情况必须立刻落盘？主机发了 FUA（Force Unit Access），或者盘处于写穿模式。这时候固件只能读改写或者写部分页，两者都得认。</p>
+<p>但不管是哪种，<strong>只要主机写的小块没有填满物理页，浪费就发生了</strong>。这个浪费不体现在 WA 的公式里，它体现在「有效容量」上——一块 4 TB 的盘，如果长期跑 4 KB 随机写，实际能装的数据可能只有 3 TB。</p>
+<p>在 WA 的账本上，部分页的贡献是这样算的：主机写 4 KB，颗粒写 16 KB，比值 4。当然这是极端情况，实际会因为写合并而低很多。</p>
+<p><strong>4 KB 随机写的 WA 能到 3–5，其中很大一部分来自这里。</strong></p>
+<h2 id="QLC-更麻烦：一次写要两遍"><a href="#QLC-更麻烦：一次写要两遍" class="headerlink" title="QLC 更麻烦：一次写要两遍"></a>QLC 更麻烦：一次写要两遍</h2><p>TLC 有 8 个电平，一次编程就能定下来。QLC 有 16 个电平，精度要求高得多，一次编程容易出错，所以业界普遍用「两遍编程」：</p>
+<p>第一遍粗调，把 cell 推到大概的位置；第二遍细调，精确定位。</p>
+<p>两遍写意味着：<strong>同一个页被编程了两次。</strong> 从颗粒的账本上看，写入量直接翻倍。</p>
+<p>这就解释了为什么 QLC 盘的 WA 天生比 TLC 高一截——不是固件做得差，是物理要求。</p>
+<p>更麻烦的是，两遍编程之间有时间窗。如果中间发生了读干扰或者掉电，第一遍写的数据可能已经偏了，第二遍要重新判断。这让 QLC 的错误管理更复杂（109、401 有展开）。</p>
+<p>所以 QLC 盘的标称 TBW 通常只有同容量 TLC 的三分之一到一半，价格便宜，寿命短，这是明摆着的交换。</p>
+<h1 id="四、元数据：几个百分点，但不为零"><a href="#四、元数据：几个百分点，但不为零" class="headerlink" title="四、元数据：几个百分点，但不为零"></a>四、元数据：几个百分点，但不为零</h1><p>第三处来源容易被忽略：映射表和元数据自己的写入。</p>
+<p>每次写数据，映射都要更新。302 讲过，映射的更新走日志，日志要落盘；日志攒够了要 checkpoint，checkpoint 要写整张表。</p>
+<p>这些写入不是主机要求的，但确实占用了颗粒的编程量。</p>
+<p>占比多少？看负载。</p>
+<p>顺序大块写：元数据占比很小，可能 1%–2%。<br>小文件随机写：每个 4 KB 都要改一次映射，元数据占比能到 5%–8%。</p>
+<p>QLC 盘上这一项更明显，因为 QLC 的写入效率本来就低，元数据的相对占比反而升高。</p>
+<p>这部分基本压不下去——除非用 302 讲的压缩把表变小，间接减少日志量。</p>
+<h1 id="五、OP-到底换来了什么"><a href="#五、OP-到底换来了什么" class="headerlink" title="五、OP 到底换来了什么"></a>五、OP 到底换来了什么</h1><p>把上面三处合起来，再看 OP（Over-Provisioning，预留空间）的作用就清楚了。</p>
+<p>OP 的定义：<strong>颗粒的物理容量中，不向主机暴露的那部分。</strong></p>
+<p>一块标称 4 TB 的盘，颗粒实际可能有 4.3 TB，多出来的 7% 就是 OP。主机只能看到 4 TB，多出来的空间留给 GC 腾挪。</p>
+<p>它怎么起作用？</p>
+<p><strong>一是抬高 u 的下限空间。</strong> 主机把 4 TB 装满了，物理上还有 300 GB 空着，u &#x3D; 0.93 而不是 1.0。WA 从「无穷」降到 14。</p>
+<p><strong>二是给 GC 一个「干净的落点」。</strong> 回收一个 block 时，搬出来的有效页要有地方去。没有 OP，就得先腾出空间再搬，陷入死锁。</p>
+<p><strong>三是减少「被迫回收」。</strong> OP 越足，越可以从容挑垃圾最多的 block，而不是被逼着回收一个还很干净的。</p>
+<figure><img src="/a1f4c2d5/op-effect.svg" class="" loading='lazy'><figcaption>OP 不是「浪费容量」，是买「写放大」和「延迟稳定性」。这笔交易划不划算，取决于负载。</figcaption></figure>
+
+<p>代价很直接：<strong>标称容量变小，单位成本变高。</strong></p>
+<p>一块 4 TB 的盘如果用 28% OP，实际颗粒要 5.1 TB 的料。这就是为什么企业盘比同容量消费盘贵那么多——不只是 DRAM 和电容，还有实打实多出来的颗粒。</p>
+<p>那 OP 到底该留多少？</p>
+<p><strong>消费盘：0%–7%。</strong> 很多消费盘的 OP 是 0，全靠「别写满」的软件建议。7% 是常见配置，能撑住大部分家用场景。</p>
+<p><strong>企业读密集：7%–15%。</strong> 读多写少，WA 影响相对小，OP 可以省一点。</p>
+<p><strong>企业写密集：15%–28%。</strong> 这是主流数据库盘、日志盘的配置。写压力大，WA 必须压住，宁可少卖容量。</p>
+<p>这个数字不是拍脑袋定的，是「寿命 vs 容量」的权衡算出来的。举个例子：</p>
+<p>一块 3.84 TB 的企业盘（这个奇怪的数字，正是因为颗粒总量是 4 TB，留了 4% 的额外 OP，再加上进制换算），DWPD（每天整盘写入次数）标称 1。如果 OP 加到 28%，同样颗粒能标到 DWPD 3。</p>
+<p><strong>三个 DWPD 换 28% 的容量损失。</strong> 客户愿意付这个钱，因为数据库盘的寿命比容量更值钱。</p>
+<p>顺带解释一个常见疑问：<strong>为什么硬盘的容量总是些奇怪的数字？</strong></p>
+<p>3.84 TB、7.68 TB、1.92 TB——这些不是随便定的，是「颗粒原始容量 × 进制换算 × OP」算出来的。</p>
+<p>比如一颗标 4 TB 的颗粒，按 4096 进制算是 4096 GB，按 1000 进制算是 4.096 TB。厂商为了标注规范，用 4000 GB 做标称。再扣掉 OP，可能就成了 3.84 TB。</p>
+<p>消费盘也一样：标 1 TB 的盘，颗粒通常正好是 1024 GiB，扣掉少量 OP 和保留区，可用 1000 GB。所以插到系统里显示 931 GiB——不是「缺斤短两」，是两种进制。</p>
+<p>反过来，消费盘绝不可能这么干——用户看到「1 TB 的盘只有 700 GB 可用」，会直接退货。</p>
+<h1 id="六、把-WA-压到-1-1-的四个手段"><a href="#六、把-WA-压到-1-1-的四个手段" class="headerlink" title="六、把 WA 压到 1.1 的四个手段"></a>六、把 WA 压到 1.1 的四个手段</h1><p>理论上完美的情况下（顺序写、永远不满、从不覆盖），WA 可以接近 1。实际产品能压到 1.1 左右，靠的是四件事。</p>
+<h2 id="手段一：写合并"><a href="#手段一：写合并" class="headerlink" title="手段一：写合并"></a>手段一：写合并</h2><p>主机发来四个 4 KB 的写，地址连续。如果一条一条往下送，就是四次部分页编程。</p>
+<p>攒一下，合成一次 16 KB 整页写。<strong>写入量从 4×16 KB 降到 1×16 KB，直接省掉四分之三。</strong></p>
+<p>写合并的前提是「地址连续」和「愿意等」。前者靠主机的访问模式，后者靠固件的缓冲策略。</p>
+<p><strong>但「等」是有代价的。</strong></p>
+<p>数据攒在 DRAM 里，主机的 <code>write()</code> 已经返回了，可数据还没落盘。这时候掉电，数据就丢了——这就是 301 里讲的写缓存问题。</p>
+<p>所以写合并的窗口不能开太长。常见做法是几十微秒到几毫秒，或者按「攒够一页就发」而不按时间。</p>
+<p>还有一个副作用：<strong>写合并会让延迟分布变得不均匀。</strong> 大部分写很快就进了缓冲，看起来极快；偶尔一个写触发了「必须刷盘」，要等完整的一次 tProg。平均延迟好看，p99 很难看。</p>
+<p>这就是为什么有的盘「顺序写很快，但偶尔卡一下」——不是故障，是合并策略在起作用。</p>
+<h2 id="手段二：冷热分离"><a href="#手段二：冷热分离" class="headerlink" title="手段二：冷热分离"></a>手段二：冷热分离</h2><p>GC 的成本，取决于「被回收的 block 里有多少有效页」。</p>
+<p>如果一个 block 里全是冷数据（写了就不动），那它永远不值得回收；如果一个 block 里全是热数据（频繁覆盖），那它很快就全是垃圾，回收成本极低。</p>
+<p><strong>把冷热数据分开存，让「垃圾 block」和「有效 block」各自纯粹</strong>，GC 就能专挑全垃圾的回收，几乎不用搬东西。</p>
+<figure><img src="/a1f4c2d5/cold-hot.svg" class="" loading='lazy'><figcaption>混在一起时，每个 block 都是半垃圾；分开之后，热 block 可以几乎零成本回收。</figcaption></figure>
+
+<p>怎么分？靠访问计数、写入模式识别、或者让主机自己标记（多流写、ZNS，504 展开）。</p>
+<p>效果有多明显？看一组典型数据：</p>
+<p>冷热混存（不做分离）的盘，跑混合负载，WA 约 3.2。<br>开启冷热分离后，同样的负载，WA 降到 1.4。</p>
+<p><strong>一半以上。</strong> 因为 GC 现在能专挑「全热」的 block 回收，几乎不用搬东西。</p>
+<p>代价是实现复杂度：要维护访问计数（会占内存）、要判断「什么时候算冷」、要处理「冷数据突然变热」的情况。这些判断做不好，效果会打折，甚至会因为误判产生额外的搬移。</p>
+<h2 id="手段三：TRIM"><a href="#手段三：TRIM" class="headerlink" title="手段三：TRIM"></a>手段三：TRIM</h2><p>主机删除文件，盘并不知道——它只看到「这个 LBA 不再被访问」。如果盘不知道这些页已经无效，GC 会把它们当有效页搬走，白搬。</p>
+<p>TRIM（NVMe 里叫 Dataset Management &#x2F; Deallocate）就是让主机主动告诉盘：「这些 LBA 我不要了。」</p>
+<p>有了它，GC 能准确识别垃圾，WA 立刻下降。SSD 用久了变慢，一部分原因就是 TRIM 没开或者不及时。</p>
+<h2 id="手段四：留空闲"><a href="#手段四：留空闲" class="headerlink" title="手段四：留空闲"></a>手段四：留空闲</h2><p>最朴素也最有效：<strong>别把盘写满。</strong></p>
+<p>留 20% 空闲，u 的上限是 0.8，WA 理论上限 5。虽然还是比 1.1 差，但比 u&#x3D;0.95 时的 20 好太多。</p>
+<p>这条不需要任何技术，只需要习惯。</p>
+<figure><img src="/a1f4c2d5/wa-roadmap.svg" class="" loading='lazy'><figcaption>从 3 到 1.1 不是一步到位的，是四件事叠起来的效果。每一件都不难，难的是都做到。</figcaption></figure>
+
+<h1 id="七、一个能自己做的测量"><a href="#七、一个能自己做的测量" class="headerlink" title="七、一个能自己做的测量"></a>七、一个能自己做的测量</h1><p>WA 不是只能用公式猜，你可以自己量。</p>
+<p>方法很简单：看 SMART 里那两个数，算比值。</p>
+<p><strong>第一步，记录基线。</strong> 用 <code>smartctl -a /dev/nvme0</code> 或者厂商工具，记下当前的 Host Writes 和 NAND Writes（有的盘叫 Data Units Written &#x2F; NAND Bytes Written，单位可能是 512 B 扇区、也可能是 GB，注意换算）。</p>
+<p><strong>第二步，制造一段确定的负载。</strong> 比如写一个 100 GB 的大文件，或者用 fio 跑 4K 随机写 10 分钟。关键是<strong>知道主机到底写了多少</strong>。</p>
+<p><strong>第三步，再读一次 SMART。</strong> 两个数的增量相除，就是这段时间的 WA。</p>
+<p>做三次，分别在盘空着、装了 70%、装了 95% 的时候，你会看到一条很陡的曲线：</p>
+<ul>
+<li>空盘：WA 约 1.1–1.3</li>
+<li>70%：WA 约 1.8–2.5</li>
+<li>95%：WA 约 3–6</li>
+</ul>
+<p><strong>这就是 1&#x2F;(1−u) 那条曲线在真实盘上的样子。</strong> 数字因盘而异，但形状都一样。</p>
+<p>注意事项：</p>
+<p><strong>单位要换算对。</strong> NVMe 的 Data Units Written 单位是 1000 × 512 B &#x3D; 512 KB，不是 512 B。算错会差 1000 倍。</p>
+<p><strong>要扣掉后台任务。</strong> 盘在空闲时也会写（刷新、巡检），测的时候尽量让读写集中。</p>
+<p><strong>QLC 盘的数字会更难看。</strong> 因为 SLC 缓存的存在，小量写入可能全进缓存，WA 看起来很低；写满缓存之后才开始真实反映。</p>
+<p>这个测量不精确，但足以让你知道「自己的盘在什么状态下 WA 是多少」。比看厂商的宣传数字有用得多。</p>
+<p><strong>如果测出来的 WA 高得离谱，先别急着骂固件。</strong> 四个常见原因：</p>
+<p><strong>一是盘快满了。</strong> u 接近 1，WA 自然飙。清出 20% 空间再测一次。</p>
+<p><strong>二是 TRIM 没开。</strong> Windows 上被关掉的 TRIM、Linux 上没挂 <code>discard</code>、虚拟机的磁盘直通配置不当，都会让盘把垃圾当有效数据搬。这个问题在虚拟机里特别常见——宿主的文件系统不知道客户机删了什么。</p>
+<p><strong>三是负载太碎。</strong> 一堆 4 KB 随机写，WA 高是应该的。换成 128 KB 顺序写再测，数字会好看很多。</p>
+<p><strong>四是单位算错。</strong> NVMe 的 Data Units Written 单位是「1000 × 512 字节」，很多人当成 512 字节，算出来小 1000 倍；也有人把 GB 和 GiB 混着用，差 7%。</p>
+<p>排除这四条之后还是高，那才可能是固件的问题。但说实话，消费级产品里，前两条能解释八成案例。</p>
+<p>最后把 WA 的代价列清楚，因为它影响的不只是寿命。</p>
+<p><strong>寿命。</strong> 这是最直接的。TBW &#x3D; 颗粒可写总量 ÷ WA。WA 从 2 涨到 4，寿命直接减半。</p>
+<p><strong>性能。</strong> GC 要占用 die 的时间。WA 高意味着 GC 干得多，前台 IO 抢不到资源，延迟上升、IOPS 下降。</p>
+<p><strong>发热。</strong> 编程和擦除都耗电。WA 高，功耗上去，温度上去，然后触发降频——又是一个恶性循环。</p>
+<p><strong>写放大还会自我强化。</strong> WA 高 → GC 多 → 占用更多 die → 前台变慢 → 主机重试或超时 → 产生更多无效写 → WA 更高。</p>
+<p>这个正反馈是很多「盘越用越差」现象的根源。</p>
+<h1 id="八、TBW-这个数字是怎么算出来的"><a href="#八、TBW-这个数字是怎么算出来的" class="headerlink" title="八、TBW 这个数字是怎么算出来的"></a>八、TBW 这个数字是怎么算出来的</h1><p>讲 WA 讲到这儿，可以顺手把 TBW 拆开——厂商印在规格书上的那个数字，跟 WA 什么关系。</p>
+<p><strong>TBW</strong>（Total Bytes Written，总写入量）的意思是：主机累计写入多少数据之后，这块盘的寿命算是到了。</p>
+<p>它的算法是：</p>
+<p><strong>TBW &#x3D; 颗粒可写总量 ÷ WA</strong></p>
+<p>颗粒可写总量怎么来？P&#x2F;E 次数 × 容量。</p>
+<p>拿一颗典型 TLC 算：3000 次 P&#x2F;E，1 TB 容量，颗粒可写总量 &#x3D; 3000 × 1 TB &#x3D; 3000 TB。</p>
+<p>如果 WA &#x3D; 2，TBW &#x3D; 1500 TB。<br>如果 WA &#x3D; 5，TBW &#x3D; 600 TB。</p>
+<p><strong>同一颗颗粒，WA 不同，标称寿命差两倍半。</strong></p>
+<p>所以有些厂商标的 TBW 特别高，不一定是颗粒更好，可能是它的负载假设更乐观（WA 更小）。</p>
+<p>正规的标法有依据：JEDEC 的 JESD218 &#x2F; JESD219 定义了「client workload」和「enterprise workload」两套标准负载，厂商按标准跑，跑出来的 WA 用来算 TBW。但「按标准」也有解释空间——用哪一档、留多少 OP、要不要算上 SLC 缓存的影响，各家做法不一样。</p>
+<p>还有一个相关指标：<strong>DWPD</strong>（Drive Writes Per Day，每天整盘写入次数）。</p>
+<p>DWPD &#x3D; TBW ÷ (容量 × 保修年数 × 365)</p>
+<p>一块 3.84 TB 的盘，TBW 7000 TB，保修 5 年：<br>DWPD &#x3D; 7000 ÷ (3.84 × 5 × 365) ≈ 1.0</p>
+<p>意思是：这块盘可以连续五年每天都写满自己一次。</p>
+<p>消费盘一般标 TBW 不标 DWPD，因为家用场景的写入量远低于保修上限，标了也没人看。企业盘反过来，DWPD 是采购的核心指标。</p>
+<p>所以看到两块盘 TBW 差一倍，先别急着下结论，看看它们的容量、保修年限和 DWPD 是不是也差一倍——大概率是同一个数换了个说法。</p>
+<p><strong>最后提醒一句：TBW 是保修线，不是死亡线。</strong> 用到 TBW 之后盘通常还能用，只是厂商不再保证。实际寿命取决于颗粒质量和固件策略，有的盘超过 TBW 一倍还在跑，有的一到线就进入只读模式（这是一种保护策略，防止数据丢失）。</p>
+<h1 id="结语：三倍不是-bug"><a href="#结语：三倍不是-bug" class="headerlink" title="结语：三倍不是 bug"></a>结语：三倍不是 bug</h1><p>回到开头那两个数。</p>
+<p>主机写 1 TB，NAND 写 3 TB。这三倍里，大约两倍来自 GC 搬家和部分页，剩下一点来自元数据。</p>
+<p>它不是谁写错了，是「异地写 + 块擦除」这套架构的必然成本。只要 NAND 还不能原地改，这笔账就永远存在。</p>
+<p>换个角度想：这三倍其实买到了东西。</p>
+<p>因为异地写，写 4 KB 不用等整块；因为块擦除，擦除次数被摊薄到每个 cell 上；因为有 GC，空间能被反复利用。这三倍是<strong>为了「可改写」付出的租金</strong>。</p>
+<p>机械盘没有这笔租金——它能原地改。但它有另一笔更贵的租金：寻道。一次随机读要几毫秒，比 SSD 的写放大贵得多。换句话说，SSD 用「写三倍」换掉了「等几毫秒」。这笔交易在绝大多数场景下划算——否则我们不会把机械盘从笔记本里赶出去。这也解释了为什么 SSD 的随机性能提升远大于顺序性能：省掉的正是寻道，而寻道恰恰是随机访问最贵的那一段。</p>
+<p>所以不要想着「消除写放大」，那等于要求 NAND 能原地改。要想的是「在给定负载下，把它压到多低才划算」——这是一道成本题，不是技术题。</p>
+<p>能做的只有两件事：<strong>把倍数压小</strong>（合并、分离、TRIM、留空），<strong>把分母做大</strong>（更好的颗粒、更大的 OP）。</p>
+<p>前者是固件的工作，后者是钱的工作。</p>
+<p>下一讲接着往深里走：GC 什么时候最凶，为什么盘会「越写越慢」，以及磨损均衡怎么让所有 block 一起老去。</p>
+<p>我们下一篇见。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">咕噜元</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/a1f4c2d5.html">https://www.edison007.top/a1f4c2d5.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">咕噜元</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/SSD/">SSD</a><a class="post-meta__tags" href="/tags/FTL/">FTL</a><a class="post-meta__tags" href="/tags/%E5%86%99%E6%94%BE%E5%A4%A7/">写放大</a><a class="post-meta__tags" href="/tags/%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6/">垃圾回收</a></div><div class="post-share"><div class="social-share" data-image="/img/page/NandDeep/304%20WA.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"><img class="cover" src="/img/page/NandDeep/303%20CMT.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</div></div><div class="info-2"><div class="info-item-1">4 TB 的盘要 4 GB 的表，可消费盘的 DRAM 只有 128 MB。这道三十倍的缺口，逼出了三层缓存、按需加载和 HMB。代价藏在一次 miss 里：本来读一次，变成读两次。这篇把缺口、补法和代价都算清楚。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img class="cover" src="/img/page/NandDeep/302%20Mapping.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="info-item-2">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</div></div><div class="info-2"><div class="info-item-1">NAND 不能原地改写，所以「改一个字节」在盘里等于「找一个新地方重写一遍」。这一层翻译由 FTL 负责，它的选择直接决定 了写放大、寿命和成本。三种映射怎么取舍，一个表项里到底存了什么，4 TB 的盘为什么需要 4 GB 的表——这篇算清楚。</div></div></div></a><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-06</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a><a class="pagination-related" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"><img class="cover" src="/img/page/NandDeep/303%20CMT.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-08</div><div class="info-item-2">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</div></div><div class="info-2"><div class="info-item-1">4 TB 的盘要 4 GB 的表，可消费盘的 DRAM 只有 128 MB。这道三十倍的缺口，逼出了三层缓存、按需加载和 HMB。代价藏在一次 miss 里：本来读一次，变成读两次。这篇把缺口、补法和代价都算清楚。</div></div></div></a><a class="pagination-related" href="/15e4a269.html" title="NAND 为什么不能原地改：擦一次 3 毫秒，写一页 0.5 毫秒"><img class="cover" src="/img/page/NandDeep/105%20NoInPlace.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-23</div><div class="info-item-2">NAND 为什么不能原地改：擦一次 3 毫秒，写一页 0.5 毫秒</div></div><div class="info-2"><div class="info-item-1">读一页几十微秒，写一页几百微秒，擦一块要毫秒级。三个数字摆在一起，NAND 后面所有别扭机制的源头就出来了：想改 4 KB，最后得搬走一整个 Block。</div></div></div></a><a class="pagination-related" href="/4e3f07d8.html" title="拆开一块 M.2 SSD：五样东西怎么串成一块盘"><img class="cover" src="/img/page/NandDeep/000%20%E4%B8%80%E5%9D%97M2.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">拆开一块 M.2 SSD：五样东西怎么串成一块盘</div></div><div class="info-2"><div class="info-item-1">学过 SSD 的人常有个怪现象：参数背了一堆，遇到「为什么这块盘写满就掉速」还是答不上来。原因不是知识不够，而是那些知识彼此没连上。这篇不给参数，只画一张地图。</div></div></div></a><a class="pagination-related" href="/a56d778d.html" title="NAND 地址怎么落到一个 Page：三个 bit 选一组电压"><img class="cover" src="/img/page/NandDeep/201%20Address.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-01</div><div class="info-item-2">NAND 地址怎么落到一个 Page：三个 bit 选一组电压</div></div><div class="info-2"><div class="info-item-1">一个 LBA 变成一组电压，中间要过五拍地址、三张表。这篇把地址拆开看：列地址为什么是两拍、 行地址 24 位怎么切给 plane 和 block、以及为什么「地址有了」不等于「数据到了」。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">咕噜元</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">38</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">43</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临咕噜元，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E4%B8%A4%E4%B8%AA%E6%95%B0%EF%BC%8C%E5%B7%AE%E4%BA%86%E4%B8%89%E5%80%8D"><span class="toc-number">1.</span> <span class="toc-text">前言：两个数，差了三倍</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E5%A4%84%E6%9D%A5%E6%BA%90"><span class="toc-number">2.</span> <span class="toc-text">一、三处来源</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81GC-%E6%90%AC%E8%BF%81%EF%BC%9A%E6%9C%80%E5%A4%A7%E9%82%A3%E4%B8%80%E7%AC%94"><span class="toc-number">3.</span> <span class="toc-text">二、GC 搬迁：最大那一笔</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%97%E4%B8%80%E9%81%8D"><span class="toc-number">3.1.</span> <span class="toc-text">算一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AC%E5%BC%8F"><span class="toc-number">3.2.</span> <span class="toc-text">公式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AC%E5%BC%8F%E4%B9%8B%E5%A4%96"><span class="toc-number">3.3.</span> <span class="toc-text">公式之外</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#GC-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%8A%A8%E6%89%8B"><span class="toc-number">3.4.</span> <span class="toc-text">GC 什么时候动手</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E7%A7%8D%E5%9B%9E%E6%94%B6%E6%A8%A1%E5%BC%8F"><span class="toc-number">3.5.</span> <span class="toc-text">三种回收模式</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%83%A8%E5%88%86%E9%A1%B5%EF%BC%9A%E4%B8%8D%E8%B5%B7%E7%9C%BC%E4%BD%86%E4%B8%80%E7%9B%B4%E5%9C%A8%E6%BC%8F"><span class="toc-number">4.</span> <span class="toc-text">三、部分页：不起眼但一直在漏</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#QLC-%E6%9B%B4%E9%BA%BB%E7%83%A6%EF%BC%9A%E4%B8%80%E6%AC%A1%E5%86%99%E8%A6%81%E4%B8%A4%E9%81%8D"><span class="toc-number">4.1.</span> <span class="toc-text">QLC 更麻烦：一次写要两遍</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%85%83%E6%95%B0%E6%8D%AE%EF%BC%9A%E5%87%A0%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%EF%BC%8C%E4%BD%86%E4%B8%8D%E4%B8%BA%E9%9B%B6"><span class="toc-number">5.</span> <span class="toc-text">四、元数据：几个百分点，但不为零</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81OP-%E5%88%B0%E5%BA%95%E6%8D%A2%E6%9D%A5%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">6.</span> <span class="toc-text">五、OP 到底换来了什么</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%8A%8A-WA-%E5%8E%8B%E5%88%B0-1-1-%E7%9A%84%E5%9B%9B%E4%B8%AA%E6%89%8B%E6%AE%B5"><span class="toc-number">7.</span> <span class="toc-text">六、把 WA 压到 1.1 的四个手段</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%8B%E6%AE%B5%E4%B8%80%EF%BC%9A%E5%86%99%E5%90%88%E5%B9%B6"><span class="toc-number">7.1.</span> <span class="toc-text">手段一：写合并</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%8B%E6%AE%B5%E4%BA%8C%EF%BC%9A%E5%86%B7%E7%83%AD%E5%88%86%E7%A6%BB"><span class="toc-number">7.2.</span> <span class="toc-text">手段二：冷热分离</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%8B%E6%AE%B5%E4%B8%89%EF%BC%9ATRIM"><span class="toc-number">7.3.</span> <span class="toc-text">手段三：TRIM</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%8B%E6%AE%B5%E5%9B%9B%EF%BC%9A%E7%95%99%E7%A9%BA%E9%97%B2"><span class="toc-number">7.4.</span> <span class="toc-text">手段四：留空闲</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E5%81%9A%E7%9A%84%E6%B5%8B%E9%87%8F"><span class="toc-number">8.</span> <span class="toc-text">七、一个能自己做的测量</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AB%E3%80%81TBW-%E8%BF%99%E4%B8%AA%E6%95%B0%E5%AD%97%E6%98%AF%E6%80%8E%E4%B9%88%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84"><span class="toc-number">9.</span> <span class="toc-text">八、TBW 这个数字是怎么算出来的</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD%EF%BC%9A%E4%B8%89%E5%80%8D%E4%B8%8D%E6%98%AF-bug"><span class="toc-number">10.</span> <span class="toc-text">结语：三倍不是 bug</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"><img src="/img/page/NandDeep/304%20WA.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"/ loading='lazy'></a><div class="content"><a class="title" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</a><time datetime="2026-12-09T02:00:00.000Z" title="发表于 2026-12-09 10:00:00">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"><img src="/img/page/NandDeep/303%20CMT.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"/ loading='lazy'></a><div class="content"><a class="title" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</a><time datetime="2026-12-08T02:00:00.000Z" title="发表于 2026-12-08 10:00:00">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img src="/img/page/NandDeep/302%20Mapping.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"/ loading='lazy'></a><div class="content"><a class="title" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</a><time datetime="2026-12-07T02:00:00.000Z" title="发表于 2026-12-07 10:00:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img src="/img/page/NandDeep/301%20Pipeline.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"/ loading='lazy'></a><div class="content"><a class="title" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</a><time datetime="2026-12-06T02:00:00.000Z" title="发表于 2026-12-06 10:00:00">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/793ea326.html" title="SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚"><img src="/img/page/NandDeep/205%20Bandwidth.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚"/ loading='lazy'></a><div class="content"><a class="title" href="/793ea326.html" title="SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚">SSD 带宽 6.4 GB/s，实际只剩 3.5：四笔折扣算清楚</a><time datetime="2026-12-05T02:00:00.000Z" title="发表于 2026-12-05 10:00:00">2026-12-05</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 咕噜元</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 496" width="880" height="496">
+  <rect width="880" height="496" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">读的时候线忙三成，写的时候不到一成</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同一个 20 µs 的数据段，等的时间差一个数量级</text>
+  <text x="40" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">读一页</text>
+  <rect x="250" y="142" width="160.0" height="40" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="330.0" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 20 µs</text>
+  <rect x="410.0" y="142" width="360.0" height="40" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="590.0" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">等 tR 约 45 µs</text>
+  <text x="842" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="end" fill="#2563eb">≈ 31%</text>
+  <text x="40" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#dc2626">写一页（TLC 一遍）</text>
+  <rect x="250" y="302" width="16.774193548387096" height="40" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.2"/>
+  <line x1="258.38709677419354" y1="302" x2="258.38709677419354" y2="276" stroke="#ea580c" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="266.38709677419354" y="272" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#9a3412">数据 20 µs</text>
+  <rect x="266.7741935483871" y="302" width="503.2258064516129" height="40" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="518.3870967741935" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">等 tPROG 约 600 µs</text>
+  <text x="842" y="328" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="end" fill="#dc2626">≈ 3%</text>
+  <text x="40" y="392" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">写的「等」比读长十几倍，所以写带宽不能靠调接口频率解决——</text>
+  <text x="40" y="416" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">它卡在编程的物理过程上：注一次电荷、验一次阈值，一轮轮 pulse 上去。</text>
+  <rect x="40" y="440" width="800" height="40" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="56" y="464" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">同一个「接口 6.4 GB/s」的说法，对读是上限，对写几乎无关。</text>
+</svg>

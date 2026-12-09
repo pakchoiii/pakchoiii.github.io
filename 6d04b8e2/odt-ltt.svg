@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="470" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">终端接在哪，决定信号怎么收尾</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">不接、接到中点、接到地——三种做法，三种代价</text>
+  <text x="40" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#64748b">不接端接</text>
+  <text x="40" y="144" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">反射叠在信号上，眼图收窄</text>
+  <rect x="300" y="104" width="96" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="348" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#1e40af">驱动</text>
+  <line x1="396" y1="126" x2="700" y2="126" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="548" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">传输线</text>
+  <line x1="700" y1="126" x2="700" y2="110" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="714" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">开路</text>
+  <line x1="700" y1="156" x2="620" y2="156" stroke="#dc2626" stroke-width="1.3" marker-end="url(#arr0)"/>
+  <text x="608" y="161" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#dc2626">反射</text>
+  <text x="40" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">低速能用，高速不行</text>
+  <text x="40" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">CTT 中点端接</text>
+  <text x="40" y="248" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">接到 VTT，摆幅切成两半</text>
+  <rect x="300" y="208" width="96" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="348" y="234" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#1e40af">驱动</text>
+  <line x1="396" y1="230" x2="700" y2="230" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="548" y="216" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">传输线</text>
+  <line x1="700" y1="230" x2="700" y2="216" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="688" y="216" width="24" height="14" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="730" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#1e40af">VTT</text>
+  <line x1="730" y1="228" x2="730" y2="246" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="730" y="262" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">半电源</text>
+  <text x="40" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#2563eb">VTT = 0.5 × VccQ，NV-DDR3 那一代</text>
+  <text x="40" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">LTT 低摆幅端接</text>
+  <text x="40" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">接到 Vss，终端电压低功耗小</text>
+  <rect x="300" y="312" width="96" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="348" y="338" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#1e40af">驱动</text>
+  <line x1="396" y1="334" x2="700" y2="334" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="548" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">传输线</text>
+  <line x1="700" y1="334" x2="700" y2="320" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="688" y="320" width="24" height="14" rx="2" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="730" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#115e59">Vss</text>
+  <line x1="730" y1="332" x2="730" y2="350" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+  <text x="730" y="366" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">地</text>
+  <text x="40" y="374" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#0d9488">配合压低的摆幅一起用</text>
+  <rect x="40" y="428" width="800" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="54" y="449" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">PI-LTT 里的「PI」是电源隔离：接口自己的 VccQ 与 VccQL 分开走，噪声不串。</text>
+</svg>

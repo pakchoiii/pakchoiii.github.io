@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 472" width="880" height="472">
+  <rect width="880" height="472" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同一条线，能被填到多满</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">这不是把硬件变快，是把空闲填掉</text>
+  <text x="40" y="132" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">单 die，一次读一页</text>
+  <rect x="330" y="116" width="420" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <rect x="330" y="116" width="126.0" height="30" rx="6" fill="#64748b" fill-opacity="0.85"/>
+  <text x="762" y="137" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#64748b">30%</text>
+  <text x="330" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">数据 20 µs，剩下全是等</text>
+  <text x="40" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">加 Cache Read</text>
+  <rect x="330" y="192" width="420" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <rect x="330" y="192" width="210.0" height="30" rx="6" fill="#2563eb" fill-opacity="0.85"/>
+  <text x="762" y="213" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#2563eb">50%</text>
+  <text x="330" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">下一页的 tR 藏在数据后面</text>
+  <text x="40" y="284" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">加多 plane 交错</text>
+  <rect x="330" y="268" width="420" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <rect x="330" y="268" width="294.0" height="30" rx="6" fill="#0d9488" fill-opacity="0.85"/>
+  <text x="762" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#0d9488">70%</text>
+  <text x="330" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">四个 plane 的等待互相重叠</text>
+  <text x="40" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">加多 CE / 多通道</text>
+  <rect x="330" y="344" width="420" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <rect x="330" y="344" width="357.0" height="30" rx="6" fill="#ea580c" fill-opacity="0.85"/>
+  <text x="762" y="365" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">85%</text>
+  <text x="330" y="396" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">一条通道上换着颗粒说话</text>
+  <rect x="40" y="426" width="800" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="56" y="448" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">竖着加的是并行的来源：一个 die 里加 plane，同一通道上加 CE，板子上加通道。</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 452" width="880" height="452">
+  <rect width="880" height="452" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">上电那几百毫秒，花在哪</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">一颗颗粒、一条通道、一档速率，都要体检一遍（示意比例）</text>
+  <rect x="40" y="130" width="800" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="40" y="130" width="48.0" height="52" rx="0" fill="#64748b" fill-opacity="0.85"/>
+  <text x="64.0" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#ffffff">·</text>
+  <rect x="88.0" y="130" width="112.00000000000001" height="52" rx="0" fill="#2563eb" fill-opacity="0.85"/>
+  <text x="144.0" y="154" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ffffff">ZQ 长校准</text>
+  <text x="144.0" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ffffff">阻抗</text>
+  <rect x="200.0" y="130" width="72.0" height="52" rx="0" fill="#0d9488" fill-opacity="0.85"/>
+  <text x="236.0" y="154" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ffffff">DCC</text>
+  <text x="236.0" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ffffff">占空比</text>
+  <rect x="272.0" y="130" width="176.0" height="52" rx="0" fill="#ea580c" fill-opacity="0.85"/>
+  <text x="360.0" y="154" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ffffff">Read DQ</text>
+  <text x="360.0" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ffffff">读相位</text>
+  <rect x="448.0" y="130" width="320.0" height="52" rx="0" fill="#dc2626" fill-opacity="0.85"/>
+  <text x="608.0" y="154" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ffffff">Write DQ</text>
+  <text x="608.0" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ffffff">写相位</text>
+  <rect x="768.0" y="130" width="72.0" height="52" rx="0" fill="#0891b2" fill-opacity="0.85"/>
+  <text x="804.0" y="154" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ffffff">VrefQ</text>
+  <text x="804.0" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ffffff">门限</text>
+  <rect x="40" y="206" width="14" height="14" rx="3" fill="#64748b" fill-opacity="0.85"/>
+  <text x="62" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">探测与读参数页</text>
+  <text x="40" y="264" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">为什么 Write DQ 最贵：每试一个延迟点，都要「写一遍 → 读回来 → 比对」，</text>
+  <text x="40" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">一次完整的写加一次完整的读。读训练只需要反复读同一段固定数据。</text>
+  <rect x="40" y="316" width="800" height="96" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+  <text x="58" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#9a3412">这几百毫秒不是白花的</text>
+  <text x="58" y="368" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">一块盘有 8 条通道、每条挂几颗颗粒，每颗都要走一遍；训练期间总线不能传数据。</text>
+  <text x="58" y="392" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以训练预算和「上电多久能被主机认出来」是一笔账——快启需求就是这么挤出来的。</text>
+</svg>
