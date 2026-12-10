@@ -3,34 +3,28 @@
   <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">把下一轮提前发出去，tR 就藏起来了</text>
   <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同样一条通道，等待和数据能不能同时发生，差别在这里</text>
   <text x="40" y="108" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#334155">一次读一页，读完再发下一条</text>
-  <text x="40" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">总线忙 40 µs / 共 240 µs —— 三成不到</text>
-  <rect x="250" y="120" width="56" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
-  <text x="278.0" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#1e40af">命令</text>
-  <rect x="306" y="120" width="132" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="372.0" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR</text>
-  <rect x="438" y="120" width="110" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
-  <text x="493.0" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 20 µs</text>
-  <rect x="548" y="120" width="34" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="565.0" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">空</text>
-  <rect x="582" y="120" width="116" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="640.0" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR</text>
-  <rect x="698" y="120" width="142" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
-  <text x="769.0" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据</text>
-  <text x="40" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#334155">先发 15h，把下一页攒着</text>
-  <text x="40" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">数据段接着排，灰条被挤到数据后面 —— 同一段时间里搬了两页</text>
-  <rect x="250" y="270" width="56" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
-  <text x="278.0" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#1e40af">命令</text>
-  <rect x="306" y="270" width="120" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="366.0" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR₁</text>
-  <rect x="426" y="270" width="110" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
-  <text x="481.0" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 1</text>
-  <rect x="536" y="270" width="124" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="598.0" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR₂ 已并行</text>
-  <rect x="660" y="270" width="110" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
-  <text x="715.0" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 2</text>
-  <rect x="770" y="270" width="70" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="805.0" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR₃</text>
+  <text x="40" y="170" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">130 µs 里只有 40 µs 在搬数据，其余全在等——忙三成</text>
+  <rect x="230" y="120" width="215" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="337.5" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR 45 µs</text>
+  <rect x="445" y="120" width="95" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
+  <text x="492.5" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 1</text>
+  <rect x="540" y="120" width="215" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="647.5" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR 45 µs</text>
+  <rect x="755" y="120" width="95" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
+  <text x="802.5" y="143" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 2</text>
+  <text x="40" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#334155">数据一走，就把 31h 发下去</text>
+  <text x="40" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">同样 130 µs，两页搬完了，还顺手把第三页的 tR 一起跑了</text>
+  <rect x="230" y="270" width="215" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="337.5" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR₁</text>
+  <rect x="445" y="270" width="95" height="34" rx="4" fill="#fed7aa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="492.5" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 1</text>
+  <rect x="540" y="270" width="95" height="34" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.1"/>
+  <text x="587.5" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">数据 2</text>
+  <rect x="635" y="270" width="215" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="742.5" y="293" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">tR₃ 下一轮</text>
+  <text x="492.5" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#0f766e">tR₂ 在这段里跑</text>
+  <line x1="492.5" y1="256" x2="492.5" y2="268" stroke="#0f766e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/>
   <line x1="40" y1="350" x2="840" y2="350" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"/>
   <text x="40" y="384" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">Cache Read 的代价是「提前猜」：猜错方向，预读出来的那页白搬，还多占了总线。</text>
-  <text x="40" y="412" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">规范里对应的是 15h / 00h 那一组命令：15h 先取进缓存，主控回头再用 00h … 30h 单独取。</text>
+  <text x="40" y="412" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">规范里的顺序：00h + 地址 + 30h 起头，数据往外走的同时发 31h，最后一页用 3Fh 收尾。</text>
 </svg>

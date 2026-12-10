@@ -23,5 +23,5 @@
   <text x="762" y="365" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#ea580c">85%</text>
   <text x="330" y="396" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">一条通道上换着颗粒说话</text>
   <rect x="40" y="426" width="800" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
-  <text x="56" y="448" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">竖着加的是并行的来源：一个 die 里加 plane，同一通道上加 CE，板子上加通道。</text>
+  <text x="56" y="448" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">每往下一级，都是多一个并行来源：一个 die 里加 plane，同一通道上加 CE，板子上加通道。</text>
 </svg>
