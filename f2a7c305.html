@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>盘闲着的时候，它到底在忙什么 | 咕噜元</title><meta name="author" content="咕噜元"><meta name="copyright" content="咕噜元"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一放一晚再跑分，成绩会变好；刚写完就读，最差。这不是玄学，是盘在空闲时做的一堆后台任务——GC、巡检、刷新、统计——它们都要占 die、占带宽。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="盘闲着的时候，它到底在忙什么">
+<meta property="og:url" content="https://www.edison007.top/f2a7c305.html">
+<meta property="og:site_name" content="咕噜元">
+<meta property="og:description" content="一放一晚再跑分，成绩会变好；刚写完就读，最差。这不是玄学，是盘在空闲时做的一堆后台任务——GC、巡检、刷新、统计——它们都要占 die、占带宽。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/NandDeep/308%20Background.webp">
+<meta property="article:published_time" content="2026-12-13T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-26T16:37:55.753Z">
+<meta property="article:author" content="咕噜元">
+<meta property="article:tag" content="SSD">
+<meta property="article:tag" content="后台任务">
+<meta property="article:tag" content="调度">
+<meta property="article:tag" content="温度">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/NandDeep/308%20Background.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "盘闲着的时候，它到底在忙什么",
+  "url": "https://www.edison007.top/f2a7c305.html",
+  "image": "https://www.edison007.top/img/page/NandDeep/308%20Background.webp",
+  "datePublished": "2026-12-13T02:00:00.000Z",
+  "dateModified": "2026-11-26T16:37:55.753Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "咕噜元",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/f2a7c305.html"><link rel="preload" as="image" href="/img/page/NandDeep/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '盘闲着的时候，它到底在忙什么',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">52</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/NandDeep/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">咕噜元</span></a><a class="nav-page-title" href="/"><span class="site-name">盘闲着的时候，它到底在忙什么</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">盘闲着的时候，它到底在忙什么</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-13T02:00:00.000Z" title="发表于 2026-12-13 10:00:00">2026-12-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-26T16:37:55.753Z" title="更新于 2026-11-27 00:37:55">2026-11-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BB%8E-Cell-%E5%88%B0-SSD/">从 Cell 到 SSD</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">6494</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>20分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 ONFI、JEDEC、NVMe、PCIe 等公开标准整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：两个反常识的实验"><a href="#前言：两个反常识的实验" class="headerlink" title="前言：两个反常识的实验"></a>前言：两个反常识的实验</h1><p>有两个现象，很多人测过，但说不清原因。</p>
+<p><strong>现象一：一块盘刚拷完 100 GB 文件，马上测随机读，结果很差；等半小时再测，好了。</strong></p>
+<p><strong>现象二：一台笔记本跑分，刚开机测一次，成绩一般；跑一会儿再测，成绩掉了。</strong></p>
+<p>第一个是「后台任务还没做完」，第二个是「温度上来了」。</p>
+<p>两个现象方向相反，但根源是同一个：<strong>SSD 内部有一堆你没看见的活儿，它们在和你的测试抢资源。</strong></p>
+<p>再加一个：</p>
+<p><strong>现象三：同一块盘，装了一半和装满了，测出来的随机写速度能差一倍。</strong></p>
+<p>前两个是「时间维度」的，这个是「空间维度」的。它们共同说明一件事：<strong>SSD 的性能不是一个固定值，是当前内部状态的一个函数。</strong></p>
+<p>这篇把这些活儿列出来，看看它们各自干什么、什么时候被唤醒、以及怎么和前台 IO 抢 die。</p>
+<p>顺带说一句：写这一篇的时候我意识到，前面几篇讲的 GC、巡检、SLC 回写，其实都属于「后台任务」这个更大的框架。把它们放在一起看，很多现象就串起来了——比如为什么「刚写完测速最差」，不只是 GC 在跑，还有回写、映射重建、巡检排队。</p>
+<h1 id="一、空闲时在做的四件事"><a href="#一、空闲时在做的四件事" class="headerlink" title="一、空闲时在做的四件事"></a>一、空闲时在做的四件事</h1><p>盘没有请求的时候，不是在睡觉。它在做四类事：</p>
+<p><strong>垃圾回收（GC）。</strong> 305 讲过。主机不写了，正好把积压的垃圾搬走，把空闲块补回来。</p>
+<p>具体做什么：挑一个垃圾比例最高的 block，把里面还有效的页读出来、写到新 block、擦掉旧的。一轮下来，空闲块池回血一点。</p>
+<p>它是最急的后台任务，因为它直接关系到「还能不能写」。空闲块见底，前台就得等。</p>
+<p>GC 在空闲时的表现有个特点：<strong>它会「加班」。</strong> 平时受前台压制，只能抢缝隙做；一旦空闲，它会尽量多做一些，把空闲块补到一个比较高的水位（不只是够用就行），为下一次突发写做准备。</p>
+<p>所以「拷完文件之后盘还在忙」，很大一部分是 GC 在补仓。</p>
+<p><strong>巡检（patrol read）。</strong> 307 讲过。定期扫全盘，找错误率上升的块，提前搬走。</p>
+<p>它的节奏跟 GC 不同：GC 是「被需求驱动」（空闲块不够就做），巡检是「被时间驱动」（到点就做，不管忙不忙）。</p>
+<p>所以巡检更像是「定期体检」——即使你感觉盘一切正常，它也会按计划扫一遍。</p>
+<p>扫描的代价是读。一次全盘扫描要读几百 GB 到几 TB 的数据，即使分几十轮做，总量也不小。</p>
+<p>这也是为什么企业盘要限制巡检速率：不能让体检把日常工作的带宽吃光。</p>
+<p><strong>数据刷新（refresh）。</strong> 这个前面没细讲——数据放着不动，电荷会慢慢漏掉，Vth 会漂移。放久了可能读不出来，所以要定期「读出来、重新写一遍」。</p>
+<p>刷新是最「反直觉」的一个：数据没被修改，为什么还要写一遍？</p>
+<p>因为电荷会跑。写进去的电子，会通过氧化层的缺陷慢慢泄漏，尤其在高温下。放几个月，Vth 就会明显偏移；放几年，可能完全读不出来。</p>
+<p>刷新就是「把快漏光的水，重新灌满」。它不改变数据内容，但要让电荷回到正确的位置。</p>
+<p>代价：读一次 + 写一次，计入 WA。所以刷新是很贵的后台任务，频率要算得很细。</p>
+<p><strong>统计与日志。</strong> SMART 计数、温度记录、坏块表更新。这些量小，但也要写 NAND。</p>
+<p>它们不起眼，但有个特点：<strong>必须可靠。</strong> 因为它们是「盘自己的记忆」——坏块表丢了，盘就不知道哪些块不能用；映射日志丢了，掉电就恢复不了。</p>
+<p>所以这部分通常写在专门的区域，带冗余、带校验，写的优先级也比较高（虽然量小）。</p>
+<p>合起来看，这四类任务的共同点是：<strong>不做会慢慢坏，做了会占资源。</strong> 它们构成了一笔「维护成本」，跟 304 讲的写放大是同一笔账的两个侧面。</p>
+<figure><img src="/f2a7c305/idle-tasks.svg" class="" loading='lazy'><figcaption>四类任务，共同点是「不做会慢慢坏，做了会占资源」。空闲时正是做它们的时候。</figcaption></figure>
+
+<h1 id="二、刷新：数据会自己跑掉"><a href="#二、刷新：数据会自己跑掉" class="headerlink" title="二、刷新：数据会自己跑掉"></a>二、刷新：数据会自己跑掉</h1><p>这一节单独说，因为它最容易被忽略。</p>
+<p>NAND 存数据靠的是浮栅里的电子。电子不会老老实实待着——它会通过氧化层慢慢泄漏，也会被热激发。</p>
+<p>泄漏的速度取决于：</p>
+<ul>
+<li><strong>温度</strong>：温度每升 10°C，泄漏速度大约翻倍（Arrhenius 关系）</li>
+<li><strong>磨损程度</strong>：擦写次数多的 cell，氧化层缺陷多，漏得快</li>
+<li><strong>数据 pattern</strong>：某些 pattern 更容易受干扰</li>
+</ul>
+<p>结果就是：<strong>一块盘放着不用，数据也会变差。</strong></p>
+<p>企业级的标准是「断电存放一年，数据不丢」；消费级通常只保证「通电状态下几个月」。差别就在刷新策略和颗粒质量。</p>
+<p>固件怎么应对？<strong>定期把数据读出来，重新写一遍。</strong> 这叫 refresh。</p>
+<p>刷新的触发条件：</p>
+<ul>
+<li>某个 block 超过 N 天没被写过</li>
+<li>巡检发现错误率上升</li>
+<li>温度长期偏高</li>
+</ul>
+<figure><img src="/f2a7c305/refresh.svg" class="" loading='lazy'><figcaption>刷新是「把快漏光的数据重新灌一遍」。它不改变内容，但要读一次、写一次。</figcaption></figure>
+
+<p>刷新的代价很明显：读一次 + 写一次，计入 WA。所以不能刷太勤——刷太勤，寿命消耗快；刷太懒，数据丢了。</p>
+<p>这个平衡点，跟温度强相关。所以好的固件会根据温度动态调刷新周期：热的时候刷得勤，凉的时候刷得少。</p>
+<h2 id="保持特性：一个被低估的指标"><a href="#保持特性：一个被低估的指标" class="headerlink" title="保持特性：一个被低估的指标"></a>保持特性：一个被低估的指标</h2><p>NAND 的「保持特性」（retention）在规格书里通常写成「断电存放 X 年，数据不丢」。</p>
+<p>这个 X 是条件值：在某个温度下、某个 P&#x2F;E 磨损程度下、某个 ECC 能力下。</p>
+<p>三个条件任一变差，X 就变小：</p>
+<p><strong>温度：</strong> 25°C 下能存 10 年的数据，55°C 下可能只能存 1 年。温度每升 10°C，寿命大约减半。</p>
+<p><strong>磨损：</strong> 擦写 100 次的 cell 和擦了 3000 次的 cell，保持特性差好几倍——因为氧化层被反复折腾，缺陷多了，漏得更快。</p>
+<p><strong>ECC：</strong> 同样的电荷漂移，ECC 强就能多扛一阵。这就是为什么 QLC 的保持时间标得比 TLC 短——它本来就靠更强的 ECC 勉强撑住。</p>
+<h2 id="为什么企业盘要「通电存放」"><a href="#为什么企业盘要「通电存放」" class="headerlink" title="为什么企业盘要「通电存放」"></a>为什么企业盘要「通电存放」</h2><p>看懂上面三条，就能理解一个规格书里的细节。</p>
+<p>企业盘经常写「Powered-off retention: 3 months」——断电只保证三个月。</p>
+<p>这不是厂商偷工减料，是<strong>条件不同</strong>。企业盘的磨损通常很高（天天满负荷写），而且机房温度不低。在这个条件下，断电三个月的保持时间已经是保守估计。</p>
+<p>而「通电状态下」呢？固件会定期刷新，所以数据可以存很多年。</p>
+<p><strong>所以「SSD 适合长期存档吗」这个问题，答案取决于「通不通电」。</strong> 不通电的冷备份，SSD 不如机械盘靠谱——机械盘的磁记录能存十年以上，NAND 的电荷撑不了那么久。</p>
+<h2 id="刷新还在对付另一件事：读干扰"><a href="#刷新还在对付另一件事：读干扰" class="headerlink" title="刷新还在对付另一件事：读干扰"></a>刷新还在对付另一件事：读干扰</h2><p>刷新不只对付「电子跑掉」，还对付「读得太多」。</p>
+<p>读一个 cell 的时候，要在它的控制栅上加一个比较高的电压。这个电压会顺带影响到同一条 string 上其它 cell 的浮栅——虽然影响很小，但读的次数多了（十万次量级），旁边的 cell 就被「抬」起来了一点，阈值偏移。</p>
+<p>这叫读干扰（read disturb）。它的特点很干脆：<strong>只跟读次数有关，跟时间无关。</strong> 一块盘放着不读，不会有读干扰；一块盘天天被扫，即使一个字节都不写，也会慢慢读坏。</p>
+<p>所以固件要记账：每个 block 被读了多少次。超过阈值，就把这个 block 里的数据搬到新 block，把旧的擦掉——本质上也是一次 refresh，只不过触发原因不是「时间到了」，是「读够了」。</p>
+<p>阈值怎么定？大致是「这个 block 被读的次数，和它被写时那一次擦除所对应的可靠性代价相当」。因为一次擦除对氧化层的损伤，在量级上可以和几十万次读相比。</p>
+<p>对企业盘来说，这笔账特别重要。企业盘的读放大可能很高——数据库扫表、备份校验、日志回放，都是反复读同一片区域。有些 block 写一次被读几百万次，全靠后台搬迁撑着。</p>
+<p>这也是为什么大容量盘做长时间顺序读压测时，性能会慢慢掉——不是温度，是后台的读干扰搬迁开始了。</p>
+<h2 id="巡检：不等出错才处理"><a href="#巡检：不等出错才处理" class="headerlink" title="巡检：不等出错才处理"></a>巡检：不等出错才处理</h2><p>四类任务里，「巡检」（background scan &#x2F; patrol read）的名字最不起眼，但它是企业盘可靠性的底盘。</p>
+<p>做法很朴素：定时把盘上所有 block 顺序读一遍，统计每个 block 的 ECC 纠错位数（bit error count），记在表里。</p>
+<p>为什么要记这个数？因为 NAND 的错误不是「突然出现」，是「慢慢变多」。</p>
+<p>一个 block 刚写完，ECC 纠错 0 位；放三个月，纠错 3 位；放半年，纠错 15 位；等到纠错位数超过 ECC 能纠的上限，数据就没了。</p>
+<p><strong>纠错位数是一条可以外推的曲线。</strong> 巡检就是定期采样这条曲线，看斜率有没有异常。</p>
+<p>如果某个 block 的纠错位数涨得比同龄 block 快很多，说明它快坏了——固件会主动把数据搬走，把这个 block 标记为坏块，提前退役。</p>
+<p>这叫预警性搬迁。它的价值在于：<strong>在数据还能读出来的时候搬，而不是在读不出来之后报错。</strong> 报错的时候，用户看到的是「文件损坏」，而搬走的时候，用户什么都没感觉到。</p>
+<p>机械盘也有类似机制（SMART 里的 reallocated sector count），但机械盘的坏道是物理损伤，常常来得突然；NAND 的退化是渐变的，给了固件提前介入的窗口。这个窗口是 NAND 相比机械盘的一个隐性优势，也是企业盘敢承诺「年度故障率 0.5%」的底气之一。</p>
+<h1 id="三、调度：谁先谁后"><a href="#三、调度：谁先谁后" class="headerlink" title="三、调度：谁先谁后"></a>三、调度：谁先谁后</h1><p>四类后台任务，加上前台 IO，都要抢同一批 die。怎么分？</p>
+<p><strong>第一层：前台优先。</strong> 有主机请求，先做主机请求。这是铁律。</p>
+<p><strong>第二层：后台保底。</strong> 前台再忙，也要给后台留一点资源，否则后台永远做不完，最后演变成「空闲块耗尽」的悬崖。</p>
+<p><strong>第三层：后台之间排序。</strong> GC 最急（关系到能不能继续写），巡检次之（关系到数据可靠性），刷新再次（关系到长期保持），统计最不急。</p>
+<figure><img src="/f2a7c305/scheduler.svg" class="" loading='lazy'><figcaption>调度器的三层结构：前台优先、后台保底、后台内部再排序。</figcaption></figure>
+
+<p>具体实现上，常见的是「配额 + 优先级队列」：</p>
+<ul>
+<li>给后台留固定的 die 时间比例（比如 20%）</li>
+<li>后台任务之间按优先级排</li>
+<li>前台请求到来时，后台立刻让路（但已经发出去的 NAND 命令不能中断）</li>
+</ul>
+<p>最后一句很关键：<strong>NAND 命令一旦发出去，就不能中断。</strong> 一个 tProg 要几百微秒，这期间那颗 die 是被占住的。所以「让路」只能发生在「下一个命令」的层面。</p>
+<p>这就是为什么高优先级的请求，有时候也要等几百微秒——它撞上了一个正在执行的 tProg。</p>
+<h2 id="一个具体的调度实现"><a href="#一个具体的调度实现" class="headerlink" title="一个具体的调度实现"></a>一个具体的调度实现</h2><p>说「配额」，实际怎么落地？</p>
+<p>常见做法是<strong>按 die 分配</strong>，而不是按请求。</p>
+<p>一颗有 64 个 die 的盘，可以这样分：</p>
+<ul>
+<li>前台用 48 个 die（75%）</li>
+<li>后台用 16 个 die（25%）</li>
+</ul>
+<p>前台请求来了，只往那 48 个 die 的队列里塞；后台的搬运、巡检，只在剩下的 16 个上做。</p>
+<p>好处是<strong>物理隔离</strong>：后台的任务再重，也影响不到前台的 die。</p>
+<p>坏处是<strong>灵活性差</strong>：前台闲下来的时候，那 48 个 die 空着，后台却不能借过来用（因为队列结构是静态的）。</p>
+<p>所以更精细的做法是「动态配额」：前台忙的时候 3:1，前台闲的时候 1:3。按负载调整。</p>
+<h2 id="为什么不用「时间片轮转」"><a href="#为什么不用「时间片轮转」" class="headerlink" title="为什么不用「时间片轮转」"></a>为什么不用「时间片轮转」</h2><p>有人会问：为什么不像操作系统那样，给每个任务分时间片轮转？</p>
+<p>因为 NAND 的操作不可中断。一个 tProg 发下去，几百微秒内那颗 die 就是被占着的，你没法「切走一半」给别人。</p>
+<p>所以调度的粒度只能是「一次 NAND 操作」，不能更细。这跟 CPU 的抢占式调度有本质区别。</p>
+<p>理解这一点，就能理解为什么 SSD 的调度「看起来很简单」——不是不想做得更精细，是硬件不给你这个机会。</p>
+<h2 id="「空闲」怎么判定"><a href="#「空闲」怎么判定" class="headerlink" title="「空闲」怎么判定"></a>「空闲」怎么判定</h2><p>上面所有策略的前提，是知道「现在闲不闲」。这件事比听起来难。</p>
+<p>最朴素的做法是「没有未完成命令就算空闲」。但这样会出问题：主机偶尔发一个 4 KB 读，间隔 5 毫秒一个，这个判定会认为「一直有空闲」，于是后台任务不断被启动、又不断被打断。</p>
+<p>启动一次 GC 是有开销的：要读映射表定位有效页、要挑源块、要把命令排进 die 队列。启动完立刻被打断，等于白做，还留下了半成品状态。</p>
+<p>所以实际固件用的是一个「窗口」：连续 N 毫秒（典型值几十到几百毫秒）没有主机命令，才算进入空闲。窗口内的偶发请求不会翻转空闲判定。</p>
+<p>另一个维度是队列深度。队列深度持续是 0 或 1，说明轻载；持续大于 8，说明重载。轻载和重载用不同的后台配额。</p>
+<p>还有第三个维度，是命令的类型分布。全是 4 KB 随机读的时候，带宽占用不高，但 die 占用很高——每个读都要占一颗 die 的一小段时间，切得碎。这时候后台能挤进去的空隙，比「顺序大块读」的时候小得多。只看带宽利用率会误判。</p>
+<p><strong>所以「空闲」不是一个布尔值，是一个多维度的估计。</strong> 估得保守，后台永远做不完；估得激进，前台被拖慢。这个估计器的调参，是固件工程师最常吵架的地方之一。</p>
+<h2 id="后台被饿死会怎样"><a href="#后台被饿死会怎样" class="headerlink" title="后台被饿死会怎样"></a>后台被饿死会怎样</h2><p>第二层说「后台保底」，为什么必须有保底？</p>
+<p>设想一个极端：盘 24 小时满负荷写入，前台永远有请求。如果严格按「前台优先」，后台一点资源都拿不到。</p>
+<p>后果不是「GC 变慢」，而是<strong>空闲块池只出不进</strong>。写请求消耗空闲块，GC 不补充。池子见底的时候，写入必须停下来等 GC——这就是写悬崖。</p>
+<p>悬崖的表现很有特征：<strong>前一刻还在 500 MB&#x2F;s，下一刻掉到 50 MB&#x2F;s，而且不是慢慢恢复，是阶梯式地卡。</strong></p>
+<p>所以「保底」不是为了让后台「也做点事」，是为了<strong>避免悬崖</strong>。给后台留 20% 的资源，前台损失 20% 的峰值性能，换来的是「永不断崖」。</p>
+<p>这笔交易在消费级盘上经常被做反——为了跑分好看，前台优先给到极致，后台配额压得很低，缓存放得很大。结果是跑分很高，连续写十几分钟就崩，而且崩了之后要静置很久才缓过来。</p>
+<p>企业盘反过来：峰值让一点，稳态必须守住。因为企业负载永远是持续的，跑分那几十秒没有意义。</p>
+<h1 id="四、为什么「放一晚再测」会变快"><a href="#四、为什么「放一晚再测」会变快" class="headerlink" title="四、为什么「放一晚再测」会变快"></a>四、为什么「放一晚再测」会变快</h1><p>现在能解释第一个现象了。</p>
+<p>拷完 100 GB 之后，盘的状态是：</p>
+<ul>
+<li>空闲块池被消耗到低位</li>
+<li>大量 block 变成「半垃圾」状态</li>
+<li>SLC 缓存里还有一批没回写的数据</li>
+</ul>
+<p>这时候测随机读，会遇到：</p>
+<ul>
+<li>映射表 miss 多（数据刚刚写过，缓存里全是新映射，但表页可能被挤出去了）</li>
+<li>GC 在后台拼命搬，抢 die</li>
+<li>回写在跑，抢带宽</li>
+</ul>
+<p><strong>三个因素叠加，读延迟能翻两三倍。</strong></p>
+<p>等一晚之后：</p>
+<ul>
+<li>GC 把空闲块补回来了</li>
+<li>回写做完了</li>
+<li>映射表稳定了</li>
+</ul>
+<p>再测，就是「正常状态」。</p>
+<figure><img src="/f2a7c305/night-test.svg" class="" loading='lazy'><figcaption>同一块盘，刚写完和静置一夜，是两个完全不同的状态。测出来的数字当然不一样。</figcaption></figure>
+
+<p>所以「放一晚再测」不是玄学，是<strong>让盘回到稳态</strong>。</p>
+<p>反过来说：<strong>如果你要测一块盘的真实性能，必须先让它进入稳态。</strong> 这也是企业级测试标准（SNIA、JEDEC）要求「先写满两倍容量再测」的原因——不是为了折磨盘，是为了排除缓存和后台任务的影响。</p>
+<h2 id="稳态是怎么定义的"><a href="#稳态是怎么定义的" class="headerlink" title="稳态是怎么定义的"></a>稳态是怎么定义的</h2><p>「先写满两倍容量」这句话来自 SNIA 的固态存储测试规范。它的逻辑分五步：</p>
+<ol>
+<li>用顺序写把盘写满。这一步把 SLC 缓存打掉，把 OP 消耗掉。</li>
+<li>再写一遍。这一步让 GC 真正开始工作，盘进入「边写边回收」的状态。</li>
+<li>全程持续测 IOPS 和带宽，记录每一轮的数值。</li>
+<li>当连续五轮的数值波动都在 20% 以内（曲线斜率足够平），认为进入稳态。</li>
+<li>从这一刻开始的数字，才是「稳态性能」。</li>
+</ol>
+<p>JEDEC 是另一套体系（JESD218 &#x2F; JESD219），更侧重寿命而不是性能：它规定了 TBW 的测量条件——负载长什么样、数据 pattern 是什么、温度多少、什么算「用完」。两套标准管的不是一件事：SNIA 管「性能怎么测」，JEDEC 管「寿命怎么算」。但共同点是：<strong>都必须先让盘进入稳定状态，再取数。</strong></p>
+<p>不这么做的后果很具体。一块 TLC 消费盘，空盘测随机写能到 8 万 IOPS；写满两倍容量之后，掉到 8000。差十倍。两个数字都是真的，但只有后面那个能拿去写进采购文档。</p>
+<figure><img src="/f2a7c305/steady-test.svg" class="" loading='lazy'><figcaption>稳态判定看的是「曲线平不平」，不是「第几秒」。前几轮的高点是缓存给的，不属于这块盘。</figcaption></figure>
+
+<h2 id="一个更细的现象：p99-比平均更能说明问题"><a href="#一个更细的现象：p99-比平均更能说明问题" class="headerlink" title="一个更细的现象：p99 比平均更能说明问题"></a>一个更细的现象：p99 比平均更能说明问题</h2><p>前面说的都是平均值——IOPS、MB&#x2F;s。但真实体验由尾部决定。</p>
+<p>后台任务对平均值的影响可能只有 10%，对 p99 的影响可能有 3 倍。</p>
+<p>原因是这样：GC 搬一个 block 的时候，如果这个 block 里有正在被读的数据，那个读请求就得等——等映射更新、等搬运完成、等 die 空出来。这种等待是偶发的，摊到平均值上几乎看不见，但落在某一个具体请求上，就是几十毫秒。</p>
+<p>所以评价一块盘「稳不稳」，看的是 p99 和 p999，不是峰值 IOPS。企业采购文档里越来越强调 QoS，指的就是这件事：<strong>延迟一致性比峰值性能值钱。</strong> 一个 4 个 9（99.99% 的请求在 1 毫秒内完成）的盘，比一个平均更快但偶尔卡 200 毫秒的盘，更适合放数据库。</p>
+<p>要让 p99 好看，固件要做的和「提高平均值」不是一回事：不是加快搬运，是<strong>让搬运不挡路</strong>。常见手段是给后台留专用 die、把 GC 写入和前台写入排到不同的时间窗、在检测到延迟敏感负载时临时冻结 GC。</p>
+<p>这也解释了一个反直觉的现象：有些企业盘标称 IOPS 不如消费盘，但装到服务器上「感觉快得多」。因为数据库感受到的是 p99，不是平均值。</p>
+<h1 id="五、温度墙"><a href="#五、温度墙" class="headerlink" title="五、温度墙"></a>五、温度墙</h1><p>第二个现象：跑一会儿成绩掉了。</p>
+<p>原因是温度。SSD 的功耗不大（几瓦），但集中在很小的面积上，主控和颗粒都会发热。温度到一定程度，固件会主动降频——减少并行度、降低命令下发速率，甚至暂停部分 die。</p>
+<p>这不是保护颗粒（NAND 能扛 85°C），是保护主控。主控是 CMOS 工艺，高温下时序余量变小，可能出错。</p>
+<figure><img src="/f2a7c305/thermal.svg" class="" loading='lazy'><figcaption>温度墙不是「慢慢变慢」，是「到点就跳」。所以曲线看起来像台阶。</figcaption></figure>
+
+<p>温度墙的典型位置：</p>
+<ul>
+<li>消费级 M.2：70–80°C 开始降，85°C 大幅降</li>
+<li>企业级 U.2&#x2F;E1.S：有更好的散热，阈值高一些，而且降得平缓</li>
+</ul>
+<p>症状很好认：<strong>性能曲线是一条平滑的线，然后突然往下跳一截，摸一下盘是烫的。</strong></p>
+<p>跟写悬崖的区别：悬崖是锯齿状、掉下去不回来；温度墙是台阶状、凉下来就恢复。</p>
+<h2 id="温度是从哪读到的"><a href="#温度是从哪读到的" class="headerlink" title="温度是从哪读到的"></a>温度是从哪读到的</h2><p>盘自己知道温度，靠的是主控内部和颗粒附近的热敏二极管。这些读数通过 SMART 暴露出来，通常有两个字段：</p>
+<ul>
+<li><strong>Composite Temperature</strong>：综合温度，一般取几个传感器里最高的那个</li>
+<li><strong>Temperature Sensor 1 &#x2F; 2 &#x2F; …</strong>：各传感器单独的值</li>
+</ul>
+<p>麻烦在于不同厂商的语义不完全一致：有的报主控结温，有的报外壳附近温度，有的报加权平均。所以两块盘都显示 65°C，实际热状态可能差不少。</p>
+<p>更麻烦的是<strong>响应滞后</strong>。热敏二极管测的是它所在位置的温度，而主控结温的上升比外壳快得多——主控一开满负荷，几百毫秒内结温就能冲上去，而外壳要几十秒才跟上。所以「软件显示 70°C」的时候，结温可能已经接近 90°C 了。</p>
+<p>而固件判断降频，用的是结温或者一个内部估算值，不是 SMART 那个数。这就是为什么有时候会看到「才 65°C 怎么就降频了」——不是固件算错，是你看到的和它看的不是同一个数。</p>
+<h2 id="笔记本和台式，是两个世界"><a href="#笔记本和台式，是两个世界" class="headerlink" title="笔记本和台式，是两个世界"></a>笔记本和台式，是两个世界</h2><p>M.2 盘的散热条件差别极大，大到一个评测结论可以完全失效。</p>
+<p>台式机主板上的 M.2 槽，上方有空间、有机箱风道，一块带薄散热片的盘能稳在 50°C 左右。</p>
+<p>笔记本不一样：M.2 槽通常在键盘下面或者底盖内侧，空间只有几毫米，没有独立风道，周围还有 CPU 和显卡的热量辐射过来。同一条盘，在笔记本里跑到 80°C 是常态。</p>
+<p>所以「这块盘在测试台上不降频」推不出「在笔记本上也不降频」。很多评测用开放式测试台测 M.2，持续写入成绩很好看，装进轻薄本要打七折——不是盘变差了，是原来的热量没地方去。</p>
+<p>厂商也知道这件事。有些盘内置「笔记本模式」：检测到温度上升斜率异常陡，或者环境温度偏高，就提前压低功耗上限，用峰值性能换稳定。这个策略在跑分软件里是负分，在真实使用里是正分。</p>
+<h2 id="企业盘为什么长那样"><a href="#企业盘为什么长那样" class="headerlink" title="企业盘为什么长那样"></a>企业盘为什么长那样</h2><p>U.2 和 E1.S 的盘，外形跟 M.2 完全不同：厚、金属壳、有的还带鳍片。</p>
+<p>不是为了好看，是为了<strong>把热量导到外壳，再导到机箱风道</strong>。企业机箱有强风扇，2U 十二盘位的机器，每个盘位都有几十 CFM 的气流。盘的外壳做成金属、和盘位导轨紧密接触，热量才有出路。</p>
+<p>这也解释了一个常见困惑：为什么企业盘不能塞进普通台式机用？物理上能插（U.2 转接卡），但散热条件不匹配——没有那套风道，盘会一直贴着温度墙，性能比同代消费盘还差，噪声还大。</p>
+<p><strong>形态是散热方案的一部分，不是包装。</strong> 看一块盘的时候，把它的外形和它被设计来待的那个机箱放在一起看，很多参数才讲得通。</p>
+<h1 id="六、结语：空闲不是停工"><a href="#六、结语：空闲不是停工" class="headerlink" title="六、结语：空闲不是停工"></a>六、结语：空闲不是停工</h1><p>把这一篇收一下。</p>
+<p>SSD 的「空闲」，只是「没有主机请求」，不是「不工作」。它在做四件事：回收、巡检、刷新、统计。</p>
+<p>这四件事都是必要的——不做，盘会慢慢坏掉。但它们都要占资源，都会影响你测出来的数字。</p>
+<p>所以理解盘的状态，比记住任何一个跑分数字都重要：</p>
+<ul>
+<li><strong>刚写完</strong>：后台在忙，测出来最差</li>
+<li><strong>静置一夜</strong>：回到稳态，测出来正常</li>
+<li><strong>持续写入</strong>：进入稳态写入，测出来是 sustained</li>
+<li><strong>温度高</strong>：撞墙，测出来是降频后的</li>
+</ul>
+<p><strong>同一块盘，四种状态，四个数字。</strong> 说「这盘多快」的时候，最好说清楚是哪种状态。</p>
+<p>下一篇讲一个更极端的情况：掉电的那一瞬间，盘在做什么。</p>
+<p>我们下一篇见。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">咕噜元</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/f2a7c305.html">https://www.edison007.top/f2a7c305.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">咕噜元</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/SSD/">SSD</a><a class="post-meta__tags" href="/tags/%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1/">后台任务</a><a class="post-meta__tags" href="/tags/%E8%B0%83%E5%BA%A6/">调度</a><a class="post-meta__tags" href="/tags/%E6%B8%A9%E5%BA%A6/">温度</a></div><div class="post-share"><div class="social-share" data-image="/img/page/NandDeep/308%20Background.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关"><img class="cover" src="/img/page/NandDeep/307%20ReadPath.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">一次读，为什么要读两次：读路径上的三道关</div></div><div class="info-2"><div class="info-item-1">主机发一个 4 KB 读，盘里可能发生三件事：查映射、纠错、和后台巡检抢资源。任意一件不顺，延迟就翻倍甚至翻十倍。 这就是为什么读延迟是一条长尾分布，而不是一个固定值。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/4e3f07d8.html" title="拆开一块 M.2 SSD：五样东西怎么串成一块盘"><img class="cover" src="/img/page/NandDeep/000%20%E4%B8%80%E5%9D%97M2.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">拆开一块 M.2 SSD：五样东西怎么串成一块盘</div></div><div class="info-2"><div class="info-item-1">学过 SSD 的人常有个怪现象：参数背了一堆，遇到「为什么这块盘写满就掉速」还是答不上来。原因不是知识不够，而是那些知识彼此没连上。这篇不给参数，只画一张地图。</div></div></div></a><a class="pagination-related" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img class="cover" src="/img/page/NandDeep/302%20Mapping.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="info-item-2">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</div></div><div class="info-2"><div class="info-item-1">NAND 不能原地改写，所以「改一个字节」在盘里等于「找一个新地方重写一遍」。这一层翻译由 FTL 负责，它的选择直接决定 了写放大、寿命和成本。三种映射怎么取舍，一个表项里到底存了什么，4 TB 的盘为什么需要 4 GB 的表——这篇算清楚。</div></div></div></a><a class="pagination-related" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"><img class="cover" src="/img/page/NandDeep/303%20CMT.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-08</div><div class="info-item-2">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</div></div><div class="info-2"><div class="info-item-1">4 TB 的盘要 4 GB 的表，可消费盘的 DRAM 只有 128 MB。这道三十倍的缺口，逼出了三层缓存、按需加载和 HMB。代价藏在一次 miss 里：本来读一次，变成读两次。这篇把缺口、补法和代价都算清楚。</div></div></div></a><a class="pagination-related" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡"><img class="cover" src="/img/page/NandDeep/305%20GC.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-10</div><div class="info-item-2">为什么盘会越写越慢：GC、写悬崖与磨损均衡</div></div><div class="info-2"><div class="info-item-1">写大文件的时候，前一半飞快、后一半卡顿，这是 SSD 最经典的一条曲线。它背后是空闲块池被耗尽、GC 从后台被迫转到前台。看懂这条曲线，就知道为什么「留 20% 空闲」和「冷热分离」比换更好的颗粒更管用。</div></div></div></a><a class="pagination-related" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉"><img class="cover" src="/img/page/NandDeep/306%20SLC.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">SLC 缓存：跑分很好看，写满就掉</div></div><div class="info-2"><div class="info-item-1">把 TLC 的一部分当 SLC 用，写入速度快三四倍——代价是数据迟早要「搬」到 TLC 区，搬的时候又写一遍。这篇算清 楚这笔账：缓存有多大、耗尽曲线长什么样、动态和静态有什么区别、为什么企业盘宁可不要这个加速。</div></div></div></a><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-06</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">咕噜元</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">52</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临咕噜元，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E4%B8%A4%E4%B8%AA%E5%8F%8D%E5%B8%B8%E8%AF%86%E7%9A%84%E5%AE%9E%E9%AA%8C"><span class="toc-number">1.</span> <span class="toc-text">前言：两个反常识的实验</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A9%BA%E9%97%B2%E6%97%B6%E5%9C%A8%E5%81%9A%E7%9A%84%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="toc-number">2.</span> <span class="toc-text">一、空闲时在做的四件事</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%88%B7%E6%96%B0%EF%BC%9A%E6%95%B0%E6%8D%AE%E4%BC%9A%E8%87%AA%E5%B7%B1%E8%B7%91%E6%8E%89"><span class="toc-number">3.</span> <span class="toc-text">二、刷新：数据会自己跑掉</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%9D%E6%8C%81%E7%89%B9%E6%80%A7%EF%BC%9A%E4%B8%80%E4%B8%AA%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E6%8C%87%E6%A0%87"><span class="toc-number">3.1.</span> <span class="toc-text">保持特性：一个被低估的指标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%81%E4%B8%9A%E7%9B%98%E8%A6%81%E3%80%8C%E9%80%9A%E7%94%B5%E5%AD%98%E6%94%BE%E3%80%8D"><span class="toc-number">3.2.</span> <span class="toc-text">为什么企业盘要「通电存放」</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%B7%E6%96%B0%E8%BF%98%E5%9C%A8%E5%AF%B9%E4%BB%98%E5%8F%A6%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%9A%E8%AF%BB%E5%B9%B2%E6%89%B0"><span class="toc-number">3.3.</span> <span class="toc-text">刷新还在对付另一件事：读干扰</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%A1%E6%A3%80%EF%BC%9A%E4%B8%8D%E7%AD%89%E5%87%BA%E9%94%99%E6%89%8D%E5%A4%84%E7%90%86"><span class="toc-number">3.4.</span> <span class="toc-text">巡检：不等出错才处理</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E8%B0%83%E5%BA%A6%EF%BC%9A%E8%B0%81%E5%85%88%E8%B0%81%E5%90%8E"><span class="toc-number">4.</span> <span class="toc-text">三、调度：谁先谁后</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%85%B7%E4%BD%93%E7%9A%84%E8%B0%83%E5%BA%A6%E5%AE%9E%E7%8E%B0"><span class="toc-number">4.1.</span> <span class="toc-text">一个具体的调度实现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%94%A8%E3%80%8C%E6%97%B6%E9%97%B4%E7%89%87%E8%BD%AE%E8%BD%AC%E3%80%8D"><span class="toc-number">4.2.</span> <span class="toc-text">为什么不用「时间片轮转」</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8C%E7%A9%BA%E9%97%B2%E3%80%8D%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A"><span class="toc-number">4.3.</span> <span class="toc-text">「空闲」怎么判定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E%E5%8F%B0%E8%A2%AB%E9%A5%BF%E6%AD%BB%E4%BC%9A%E6%80%8E%E6%A0%B7"><span class="toc-number">4.4.</span> <span class="toc-text">后台被饿死会怎样</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E3%80%8C%E6%94%BE%E4%B8%80%E6%99%9A%E5%86%8D%E6%B5%8B%E3%80%8D%E4%BC%9A%E5%8F%98%E5%BF%AB"><span class="toc-number">5.</span> <span class="toc-text">四、为什么「放一晚再测」会变快</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%B3%E6%80%81%E6%98%AF%E6%80%8E%E4%B9%88%E5%AE%9A%E4%B9%89%E7%9A%84"><span class="toc-number">5.1.</span> <span class="toc-text">稳态是怎么定义的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E6%9B%B4%E7%BB%86%E7%9A%84%E7%8E%B0%E8%B1%A1%EF%BC%9Ap99-%E6%AF%94%E5%B9%B3%E5%9D%87%E6%9B%B4%E8%83%BD%E8%AF%B4%E6%98%8E%E9%97%AE%E9%A2%98"><span class="toc-number">5.2.</span> <span class="toc-text">一个更细的现象：p99 比平均更能说明问题</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%B8%A9%E5%BA%A6%E5%A2%99"><span class="toc-number">6.</span> <span class="toc-text">五、温度墙</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%A9%E5%BA%A6%E6%98%AF%E4%BB%8E%E5%93%AA%E8%AF%BB%E5%88%B0%E7%9A%84"><span class="toc-number">6.1.</span> <span class="toc-text">温度是从哪读到的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%94%E8%AE%B0%E6%9C%AC%E5%92%8C%E5%8F%B0%E5%BC%8F%EF%BC%8C%E6%98%AF%E4%B8%A4%E4%B8%AA%E4%B8%96%E7%95%8C"><span class="toc-number">6.2.</span> <span class="toc-text">笔记本和台式，是两个世界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%81%E4%B8%9A%E7%9B%98%E4%B8%BA%E4%BB%80%E4%B9%88%E9%95%BF%E9%82%A3%E6%A0%B7"><span class="toc-number">6.3.</span> <span class="toc-text">企业盘为什么长那样</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%BB%93%E8%AF%AD%EF%BC%9A%E7%A9%BA%E9%97%B2%E4%B8%8D%E6%98%AF%E5%81%9C%E5%B7%A5"><span class="toc-number">7.</span> <span class="toc-text">六、结语：空闲不是停工</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/f2a7c305.html" title="盘闲着的时候，它到底在忙什么"><img src="/img/page/NandDeep/308%20Background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="盘闲着的时候，它到底在忙什么"/ loading='lazy'></a><div class="content"><a class="title" href="/f2a7c305.html" title="盘闲着的时候，它到底在忙什么">盘闲着的时候，它到底在忙什么</a><time datetime="2026-12-13T02:00:00.000Z" title="发表于 2026-12-13 10:00:00">2026-12-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关"><img src="/img/page/NandDeep/307%20ReadPath.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一次读，为什么要读两次：读路径上的三道关"/ loading='lazy'></a><div class="content"><a class="title" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关">一次读，为什么要读两次：读路径上的三道关</a><time datetime="2026-12-12T02:00:00.000Z" title="发表于 2026-12-12 10:00:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉"><img src="/img/page/NandDeep/306%20SLC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SLC 缓存：跑分很好看，写满就掉"/ loading='lazy'></a><div class="content"><a class="title" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉">SLC 缓存：跑分很好看，写满就掉</a><time datetime="2026-12-11T02:00:00.000Z" title="发表于 2026-12-11 10:00:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡"><img src="/img/page/NandDeep/305%20GC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="为什么盘会越写越慢：GC、写悬崖与磨损均衡"/ loading='lazy'></a><div class="content"><a class="title" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡">为什么盘会越写越慢：GC、写悬崖与磨损均衡</a><time datetime="2026-12-10T02:00:00.000Z" title="发表于 2026-12-10 10:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"><img src="/img/page/NandDeep/304%20WA.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"/ loading='lazy'></a><div class="content"><a class="title" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</a><time datetime="2026-12-09T02:00:00.000Z" title="发表于 2026-12-09 10:00:00">2026-12-09</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 咕噜元</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
