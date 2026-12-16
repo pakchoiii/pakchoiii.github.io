@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同一条链路，两种负载，瓶颈在两个地方</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">条形是示意占比，不是实测值</text>
+  <text x="40" y="120" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">QD1：一次只有一个请求</text>
+  <text x="40" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">没有别的东西可以重叠</text>
+  <rect x="40" y="160" width="560" height="34" rx="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.2" fill-opacity="0.16"/>
+  <text x="320.0" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">介质 tR / tProg</text>
+  <rect x="600" y="160" width="200" height="34" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.16"/>
+  <text x="700.0" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">固件路径</text>
+  <rect x="800" y="160" width="40" height="34" rx="5" fill="#64748b" stroke="#64748b" stroke-width="1.2" fill-opacity="0.16"/>
+  <text x="820.0" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b"></text>
+  <text x="40" y="248" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">满并发：几十个请求同时在飞</text>
+  <text x="40" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">介质被摊满，换别人卡住</text>
+  <rect x="40" y="288" width="300" height="34" rx="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.2" fill-opacity="0.16"/>
+  <text x="190.0" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#ea580c">介质已摊满</text>
+  <rect x="340" y="288" width="300" height="34" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.16"/>
+  <text x="490.0" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">固件锁 / tag</text>
+  <rect x="640" y="288" width="200" height="34" rx="5" fill="#64748b" stroke="#64748b" stroke-width="1.2" fill-opacity="0.16"/>
+  <text x="740.0" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">主机 CPU / PCIe</text>
+  <text x="40" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">所以「加队列」能提带宽，但改不了单次延迟；想降延迟，只能缩路径或把数据放到更近的地方。</text>
+</svg>
