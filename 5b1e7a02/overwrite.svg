@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">主机改的是「位置」，颗粒换的是「地方」</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同一个 LBA，两次写落在两个完全不同的物理页上</text>
+  <text x="40" y="118" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">主机视角</text>
+  <text x="40" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">LBA 1000 的内容变了</text>
+  <rect x="40" y="158" width="320" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="200" y="186" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">LBA 1000  →  版本 A</text>
+  <text x="200" y="204" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">（第一次写）</text>
+  <rect x="40" y="226" width="320" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="200" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#2563eb">LBA 1000  →  版本 B</text>
+  <text x="200" y="272" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">（覆盖写，同一个地址）</text>
+  <line x1="374" y1="210" x2="430" y2="210" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr0)"/>
+  <text x="402" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">映射</text>
+  <text x="470" y="118" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">颗粒视角</text>
+  <text x="470" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">两个物理页，一个已作废</text>
+  <rect x="470" y="158" width="180" height="56" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="560" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">Page 3F00</text>
+  <text x="560" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">版本 A · 已作废</text>
+  <rect x="470" y="226" width="180" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="560" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#2563eb">Page 7A20</text>
+  <text x="560" y="268" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">版本 B · 当前有效</text>
+  <line x1="660" y1="186" x2="700" y2="186" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="706" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#94a3b8">旧的不能擦，</text>
+  <text x="706" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#94a3b8">只能等整块回收</text>
+  <rect x="40" y="316" width="800" height="60" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="340" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">主机以为自己「改了原地」，盘实际做的是「换个地方重写 + 改一行记录」。</text>
+  <text x="58" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">这个错位，就是映射表存在的全部理由。</text>
+</svg>
