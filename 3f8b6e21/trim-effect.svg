@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">TRIM 让 GC 知道哪些是垃圾</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">主机删了文件，不代表盘知道</text>
+  <text x="40" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">没开 TRIM</text>
+  <text x="40" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">已删数据的页还标着有效</text>
+  <rect x="40" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="86" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="132" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="178" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="224" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="270" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="316" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="362" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">GC 要搬：6 页</text>
+  <text x="460" y="112" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">开了 TRIM</text>
+  <text x="460" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">映射项已标无效</text>
+  <rect x="460" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="506" y="150" width="42" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="552" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="598" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="644" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="690" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="736" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="782" y="150" width="42" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="460" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">GC 要搬：2 页</text>
+  <text x="40" y="260" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">同一个 block，开了 TRIM 之后 GC 少搬 4 页——省下的是真实的编程量、真实的时间。</text>
+  <text x="40" y="284" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">虚拟机里最容易漏：客户机删了几百 GB，宿主的文件系统完全不知道。</text>
+  <rect x="40" y="308" width="800" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="332" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">Windows 默认开；Linux 要挂 discard 或配 fstrim.timer；虚拟机要配 discard 直通。</text>
+  <text x="58" y="350" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#64748b">这一条几乎零成本，收益却很大——是最该先检查的一项。</text>
+</svg>
