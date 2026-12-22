@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂 | 固隅</title><meta name="author" content="固隅"><meta name="copyright" content="固隅"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="从颗粒、接口到 SSD 固件与行业渠道，100 条高频存储术语按六组排好；每条一句人话，附一张速查地图和一组易混词对照。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂">
+<meta property="og:url" content="https://www.edison007.top/1772fe2e.html">
+<meta property="og:site_name" content="固隅">
+<meta property="og:description" content="从颗粒、接口到 SSD 固件与行业渠道，100 条高频存储术语按六组排好；每条一句人话，附一张速查地图和一组易混词对照。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp">
+<meta property="article:published_time" content="2026-12-22T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T14:19:53.649Z">
+<meta property="article:author" content="固隅">
+<meta property="article:tag" content="NAND">
+<meta property="article:tag" content="存储">
+<meta property="article:tag" content="SSD">
+<meta property="article:tag" content="固件">
+<meta property="article:tag" content="术语">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂",
+  "url": "https://www.edison007.top/1772fe2e.html",
+  "image": "https://www.edison007.top/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp",
+  "datePublished": "2026-12-22T02:00:00.000Z",
+  "dateModified": "2026-12-22T14:19:53.649Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "固隅",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/1772fe2e.html"><link rel="preload" as="image" href="/img/page/StorageSlang/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">40</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">47</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/StorageSlang/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">固隅</span></a><a class="nav-page-title" href="/"><span class="site-name">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-22T02:00:00.000Z" title="发表于 2026-12-22 10:00:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-22T14:19:53.649Z" title="更新于 2026-12-22 22:19:53">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D/">存储黑话</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">8548</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>27分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 ONFI、JEDEC、NVMe、PCIe 等公开标准，以及各厂商公开的接口应用笔记、半导体器件物理公开教材与论文整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：每个字都认识，连起来却没听懂"><a href="#前言：每个字都认识，连起来却没听懂" class="headerlink" title="前言：每个字都认识，连起来却没听懂"></a>前言：每个字都认识，连起来却没听懂</h1><p>面试的时候，面试官翻着简历问了一句：</p>
+<blockquote>
+<p>「你这个盘掉速，是 SLC 缓存写满了，还是 GC 追不上？先看下 WA 和 OP。」</p>
+</blockquote>
+<p>一句话里五个词，每个字都认识，连起来却像另一种语言。</p>
+<p>这不是你基础差。存储这行的黑话密度本来就高：NAND 颗粒、主控、固件各有各的缩写，接口标准又有一层，到了渠道和二手市场还有一层。学校里不讲这些，网上搜到的解释常常一句话里再套三个新词。</p>
+<p>这篇就来干这件事：把存储行业和 SSD 固件里最高频的 100 条黑话，按六组排好，每条一句人话。不求你看完就能去做固件，但求下次开会、看规格书、逛二手市场的时候，不用再一边听一边偷偷查手机。</p>
+<h1 id="怎么用这篇"><a href="#怎么用这篇" class="headerlink" title="怎么用这篇"></a>怎么用这篇</h1><ul>
+<li><strong>当字典查</strong>：100 条从 001 编到 100，按主题分组，遇到不认识的词看编号定位。相关的近义词、成对词合在一条里，所以是 100 条，不是 100 个单词。</li>
+<li><strong>按顺序读</strong>：第一次建议从第一组顺着读到第四组：颗粒 → 阵列 → 接口 → SSD 与固件。这条线是后面两组的地基。</li>
+<li><strong>别背</strong>：黑话不是考点，是压缩包。知道它展开是什么、在什么场景用，就够了。</li>
+</ul>
+<blockquote>
+<p>如果今天只带走三句话：① NAND 按页读写、按块擦除，不能原地覆盖；② SSD 是 NAND 加主控、固件和必要的缓存，固件干的核心活是 FTL、GC、磨损均衡；③ 规格书上的每个数字都带着测试条件。</p>
+</blockquote>
+<figure><img src="/1772fe2e/hundred-map.svg" class="" loading='lazy'><figcaption>先有地图再记词：六组按「看得见的颗粒 → 管得住的盘 → 打交道的行业」排；面试和日常最常被追问的是第四组。</figcaption></figure>
+
+<h1 id="一、颗粒与单元：NAND-到底是什么（001–018，18-条）"><a href="#一、颗粒与单元：NAND-到底是什么（001–018，18-条）" class="headerlink" title="一、颗粒与单元：NAND 到底是什么（001–018，18 条）"></a>一、颗粒与单元：NAND 到底是什么（001–018，18 条）</h1><p>先把介质这一层说清。NAND 为什么不能像内存那样直接改一个字节、为什么一个 Cell 能塞进好几个 bit、写和擦到底在干什么——这 18 条是整块 SSD 的地基，后面所有的速度、寿命和掉盘问题，几乎都能追回这里。</p>
+<p><strong>001｜NAND Flash（闪存）</strong> 靠电荷存数据的非易失性存储器，SSD、U 盘、SD 卡、手机闪存的核心介质。它按页读、按页写、按块擦，不能像内存那样原地改一个字节。</p>
+<p><strong>002｜NOR Flash（或非闪存）</strong> 另一支闪存，容量小、随机读快、可靠性高，主要用来存 BIOS、启动代码和小块固件。它和 NAND 是两种结构，别混着叫「闪存」。</p>
+<p><strong>003｜非易失性存储（NVM，Non-Volatile Memory）</strong> 断电后数据还在的存储器总称：NAND、NOR、EEPROM 都算。相对的是 DRAM，一断电数据就没了。</p>
+<p><strong>004｜Cell（存储单元）</strong> NAND 里存一个或几个 bit 的最小单元，本质是一只可以锁住电荷的晶体管。一个 Cell 存 n 个 bit，读的时候就要把它的电压分成 2 的 n 次方个状态。</p>
+<p><strong>005｜浮栅（Floating Gate，FG）</strong> 早期 NAND 的储电结构：一层被绝缘层包住的「悬空栅极」，电子进去后被关在里面。现在主流 3D NAND 多用下面的电荷陷阱结构。</p>
+<p><strong>006｜电荷陷阱（Charge Trap，CT）</strong> 把电子关在氮化硅薄膜的缺陷里，而不是导体浮栅里。它更容易做薄、更容易往上堆层，是现在 3D NAND 的主流方案。</p>
+<p><strong>007｜3D NAND（三维闪存）</strong> 把 Cell 一层层往垂直方向堆起来，而不是只在平面上铺。密度上去了、单位容量成本下来了，代价是工艺和单元间干扰更复杂。</p>
+<p><strong>008｜堆叠层数（Layers）</strong> 3D NAND 堆了多少层字线，常听到「200 层」「300 层」这种说法。层数越高，同面积能塞的容量越多，但刻蚀、填充和读写干扰也越难。</p>
+<p><strong>009｜SLC（Single-Level Cell）</strong> 一个 Cell 存 1 bit，只有擦除和编程两个状态。写得最快、寿命最长、误码最少，同容量成本也最高；工控、企业级和高可靠性场景还在用。</p>
+<p><strong>010｜MLC（Multi-Level Cell）</strong> 一个 Cell 存 2 bit，共四个状态。速度和寿命介于 SLC 与 TLC 之间，消费级 SSD 里基本被 TLC 取代，部分工控盘和旧企业盘还见得到。</p>
+<p><strong>011｜TLC（Triple-Level Cell）</strong> 一个 Cell 存 3 bit，共八个状态。现在消费级 SSD 的主流：容量、成本、寿命折中，靠更细的读取电压、LDPC 纠错和 SLC 缓存撑住体验。</p>
+<p><strong>012｜QLC（Quad-Level Cell）</strong> 一个 Cell 存 4 bit，共十六个状态。容量大、每 GB 便宜，但写得慢、擦写寿命短、更容易受读干扰；适合读多写少、预算敏感的场景。</p>
+<p><strong>013｜PLC（Penta-Level Cell）</strong> 一个 Cell 存 5 bit，共三十二个状态。还停留在研发和展示阶段，离大规模商用有距离；越往后每加一个 bit，速度、寿命和纠错难度都往上跳一截。</p>
+<p><strong>014｜阈值电压（Vth，Threshold Voltage）</strong> 让 Cell 刚好导通所需的栅极电压。存进去多少电荷，就对应哪一档 Vth；读数据本质上是拿读取电平和它比，判断它落在哪个区间。</p>
+<p><strong>015｜ISPP（Incremental Step Pulse Programming，增量步进脉冲编程）</strong> 编程时每打一个脉冲就把电压抬高一小步、再验证一次，直到 Vth 越过目标档。TLC&#x2F;QLC 一页要很多步，所以写比读慢得多。</p>
+<p><strong>016｜读取电平（Read Level &#x2F; Vref）</strong> 判断 Cell 落在哪个状态的门槛电压。SLC 只要 1 道，TLC 要 7 道，QLC 要 15 道；盘放久了 Vth 会漂，固件就换一组合适的电平重读，这就是 Read Retry 的用武之地。</p>
+<p><strong>017｜编程（Program）</strong> 往 Cell 里注入电子、把状态从「1」写成「0」的过程。NAND 只能单向写，想把 0 改回 1 得整块擦除，所以 SSD 写新数据前要先找空闲页。</p>
+<p><strong>018｜数据保持（Data Retention）</strong> 断电之后数据还能保多久。电子会慢慢漏走，温度越高、擦写越多、存放越久漏得越快；长期不开机的盘，也可能突然读出错。</p>
+<h1 id="二、阵列、操作与可靠性：数据怎么进去，又怎么坏掉（019–037，19-条）"><a href="#二、阵列、操作与可靠性：数据怎么进去，又怎么坏掉（019–037，19-条）" class="headerlink" title="二、阵列、操作与可靠性：数据怎么进去，又怎么坏掉（019–037，19 条）"></a>二、阵列、操作与可靠性：数据怎么进去，又怎么坏掉（019–037，19 条）</h1><p>把几百万个 Cell 排成阵列，再让主控去读、写、擦，就会多出一整套词。这一组解决两个问题：地址怎么排（Page、Block、Plane、Die、LUN），以及数据为什么会坏、怎么救（ECC、Read Retry、Disturb）。</p>
+<p><strong>019｜Page（页）</strong> NAND 读写的最小单位，常见 4 KB 到 16 KB。哪怕只改一个字节，也要把整页读出来、改好、写到另一个空闲页，不能只改那一个字节。</p>
+<p><strong>020｜Block（块）</strong> 由很多页组成的擦除单位，常见几百到上千页。擦除只能整块进行，所以更新数据要先写新页、再把旧页标为无效，等整块都成了垃圾才能擦掉。</p>
+<p><strong>021｜Plane（平面）</strong> 一个 Die 里可以独立并行的一组 Block。一个 Die 通常有 2 个或 4 个 Plane；多平面操作能同时读写多个 Plane，一次命令干几份活，带宽和延迟都好看。</p>
+<p><strong>022｜Die（晶粒）</strong> 从晶圆上切下来的 NAND 裸片，是能独立执行命令的基本单元。一个封装里可以叠 2、4、8 个 Die，所以颗粒容量是单 Die 容量乘堆叠数。</p>
+<p><strong>023｜LUN（Logical Unit Number，逻辑单元）</strong> NAND 内部可独立接收命令、独立读写的逻辑单元。一个封装里常常有多个 LUN，主控靠片选信号和 LUN 地址找到目标；并发度也来自这里。</p>
+<p><strong>024｜Wordline（字线）</strong> 把一排 Cell 的栅极连起来的线。给某条字线加电压，就能选中这一整排单元；3D NAND 说的「堆了多少层」，数的就是字线的层数。</p>
+<p><strong>025｜Bitline（位线）</strong> 把一列 Cell 的沟道电流引出来读的线。读的时候给字线加电平、看位线上有没有电流，就能判断这个 Cell 的 Vth 是高是低。</p>
+<p><strong>026｜NAND String（NAND 串）</strong> 多个 Cell 首尾串联成一条串，两端各有一个选择管，再接到 Bitline。串里的 Cell 共用沟道，读写时会互相扰动，这是 Read Disturb 和 Program Disturb 的结构根源。</p>
+<p><strong>027｜擦除（Erase）</strong> 把一整块里的电荷赶走，让所有 Cell 回到「1」态。擦除是毫秒级的，比读慢几十到上百倍，还会损耗隧道氧化层，所以擦除次数就是寿命。</p>
+<p><strong>028｜隧道氧化层（Tunnel Oxide）</strong> 夹在沟道与浮栅&#x2F;电荷陷阱之间的氧化层，电子靠隧穿效应穿过它进出。每编程、擦除一次就伤一次，伤多了漏电、保持不住数据——NAND 寿命就卡在这里。</p>
+<p><strong>029｜P&#x2F;E Cycle（Program&#x2F;Erase Cycle，擦写循环）</strong> 一个块从擦到写、再到擦的回合数，是 NAND 寿命的计量单位。SLC 能扛几万到十万次，TLC 约几千次，QLC 约一千次量级；数值越高越贵。</p>
+<p><strong>030｜Bad Block（坏块）</strong> 因为工艺缺陷或磨损，已经不能可靠读写、被标记弃用的块。出厂自带的叫原生坏块，用着用着新增的叫增长坏块；主控会跳过它，用备用块顶上。</p>
+<p><strong>031｜ECC（Error Correction Code，纠错码）</strong> 给数据加冗余校验信息，读的时候用校验位把错的 bit 纠回来。NAND 天生带误码，没有 ECC 根本不能拿去存数据；纠错能力越强，能用的颗粒范围越宽。</p>
+<p><strong>032｜LDPC（Low-Density Parity-Check，低密度奇偶校验码）</strong> 现在 SSD 主控的主流纠错码，比早期 BCH 码纠错能力强，适合 TLC&#x2F;QLC 这种误码高的颗粒。代价是译码算力大，需要专门的硬件加速。</p>
+<p><strong>033｜On-die ECC（片内 ECC）</strong> 做在 NAND 颗粒内部的自纠错，只负责抵消颗粒本身的一部分原始误码。它不等于主控 ECC——主控那一层仍然要在，两层是叠加关系。</p>
+<p><strong>034｜RBER &#x2F; UBER</strong> RBER 是纠错前的原始误码率，UBER 是纠错后仍恢复不了的误码率。ECC 的工作就是把 RBER 压到 UBER 那个数量级以下；看颗粒能不能用，两个数要一起看。</p>
+<p><strong>035｜Read Retry（读重试）</strong> 第一次读失败时，固件换一组读取电平、或者微调电压，再读一遍。很多「读不出来」其实是电荷漂了，不是数据没了；重试是 SSD 把演砸的读救回来最便宜的一招。</p>
+<p><strong>036｜Read &#x2F; Program Disturb（读干扰 &#x2F; 编程干扰）</strong> 读或编程某条字线时，同一串里其他单元也被反复加电压，电子慢慢溜进或溜出电荷层，Vth 跟着漂。读的次数多了，同串邻居的 Vth 也会被带偏，所以盘要定期刷新来抵消它。</p>
+<p><strong>037｜Vth Drift（阈值漂移）</strong> Cell 的 Vth 因为漏电、读干扰、温度变化而慢慢偏移。漂到两个状态之间的判定区，就读出错码；Read Retry、读刷新、更勤的 GC 都是在跟它抢时间。</p>
+<h1 id="三、接口与协议：颗粒怎么跟主控说话（038–054，17-条）"><a href="#三、接口与协议：颗粒怎么跟主控说话（038–054，17-条）" class="headerlink" title="三、接口与协议：颗粒怎么跟主控说话（038–054，17 条）"></a>三、接口与协议：颗粒怎么跟主控说话（038–054，17 条）</h1><p>颗粒再快，也要主控能把它喂饱。接口这一层决定「命令怎么发、数据怎么采、带宽怎么算」；再往上一层，是 SSD 插到主机上用的总线和协议。先把最容易混的一条分清楚：<strong>ONFI 是主控和颗粒之间的语言，NVMe 是主机和 SSD 之间的语言。</strong></p>
+<p><strong>038｜ONFI（Open NAND Flash Interface）</strong> NAND 颗粒的标准接口规范，统一引脚、时序、命令和参数页，让不同厂家的颗粒能接到同一个主控上。2006 年出第一版，现在已经走到 6.0 一代；主控和颗粒之间说哪种话，先看它支不支持 ONFI。</p>
+<p><strong>039｜Toggle NAND</strong> 另一套 NAND 接口标准，用差分 DQS 的上下沿采样，速率高、时序简单，是很多高速颗粒用的方案。和 ONFI 是两套方言；主控要么两种都支持，要么只能挑一种颗粒。</p>
+<p><strong>040｜SCA（Separate Command Address，独立命令地址）</strong> ONFI 5.2 引入、6.0 独立成章的机制：把命令和地址从 DQ 数据线上挪到独立通道发，让数据总线腾出时间传数据。它提高的是命令吞吐，不是免费的——要多几根线，平台要愿意配合。</p>
+<p><strong>041｜Training（接口训练）</strong> 上电或变速之后，用已知图样把采样窗口、驱动强度和参考电压调好的过程。速率越高、走线越长越要做；不训练直接读，采到的基本是随机数。</p>
+<p><strong>042｜DQS（Data Strobe，数据选通）</strong> 读数据时的节拍器：每个有效边沿告诉主控什么时候到 DQ 上取数。写的时候由主机把 DQS 和 DQ 一起送给颗粒；它和系统时钟是两回事。</p>
+<p><strong>043｜R&#x2F;B#（Ready&#x2F;Busy，就绪&#x2F;忙）</strong> 颗粒告诉主控「我还在忙」的硬件信号，低电平表示正在读、写或擦。主控可以直接等这根线，不用反复发状态查询命令。</p>
+<p><strong>044｜Multi-plane（多平面操作）</strong> 一条命令同时操作同一个 Die 里的多个 Plane，把读写时间摊薄。代价是地址要按 Plane 对齐、状态要一起看，调度写不好反而会拖慢尾延迟。</p>
+<p><strong>045｜Interleave（交错）</strong> 让不同 Die 或不同 LUN 交替执行命令：A 在忙的时候发 B 的命令，谁也不用干等谁。SSD 标称速度能跑满，很大程度上靠多通道加交错，而不是单颗颗粒快。</p>
+<p><strong>046｜Channel（通道）</strong> 主控到一组 NAND 颗粒的总线，一条通道上可以挂多个 Die、多个片选。通道越多，能同时干活的颗粒越多；消费盘常见 2–4 通道，企业盘能到 8–16 通道。</p>
+<p><strong>047｜PHY（Physical Layer，物理层）</strong> 接口的最底层：引脚、电平、驱动强度、采样时刻，都在这一层。上层协议说「发一页数据」，PHY 负责把这串比特按节拍送上线、再稳定地收回来。</p>
+<p><strong>048｜PCIe（Peripheral Component Interconnect Express）</strong> SSD 连主机的首选高速总线，点对点串行，按通道数叠带宽。PCIe 3.0、4.0、5.0 一代代翻倍；但接口只是路，盘能跑多快还得看主控和颗粒。</p>
+<p><strong>049｜NVMe（Non-Volatile Memory Express）</strong> 专为 SSD 设计的命令协议，通常跑在 PCIe 上。相比 SATA 时代的 AHCI，它支持更多队列、更深的队列和更低的延迟，命令提交和完成路径都更短。</p>
+<p><strong>050｜SATA（Serial ATA）</strong> 上一代主流硬盘接口，走 AHCI 协议；SSD 用 SATA 时实际吞吐约 500–600 MB&#x2F;s 见顶，会被接口卡死。机械盘、老机器和便宜方案还大量用它。</p>
+<p><strong>051｜SAS（Serial Attached SCSI）</strong> 企业盘常用的串行接口，走 SCSI 命令集，支持双端口、更长的线缆和更完善的错误恢复。比 SATA 贵，但双主机访问和企业级可靠性是它的价值。</p>
+<p><strong>052｜UFS（Universal Flash Storage）</strong> 手机、平板里的高速闪存接口，走 M-PHY 串行、支持命令队列。手机宣传里的「UFS 闪存」说的是焊在板上的这一套，不是可插拔的存储卡。</p>
+<p><strong>053｜eMMC（embedded MultiMediaCard）</strong> 把 NAND、主控和协议封在一起、直接焊到主板上的嵌入式存储，常见于中低端手机、电视和工业板。协议老、带宽低，但便宜、好焊、生态成熟。</p>
+<p><strong>054｜CXL（Compute Express Link）</strong> 在 PCIe 物理层上跑的内存一致性互联，用来给 CPU 扩内存、连内存池。它不是 NAND 接口；但「内存不够拿 CXL 扩」和「存储不够拿 SSD 扩」经常放在同一张架构图里讲。</p>
+<h1 id="四、SSD-与固件：一块盘怎么被管起来（055–075，21-条）"><a href="#四、SSD-与固件：一块盘怎么被管起来（055–075，21-条）" class="headerlink" title="四、SSD 与固件：一块盘怎么被管起来（055–075，21 条）"></a>四、SSD 与固件：一块盘怎么被管起来（055–075，21 条）</h1><p>到这里，颗粒和接口都有了。SSD 真正变成一块「能像硬盘一样用」的设备，靠的是主控和固件。这一组词最多，也最像行话：面试里被追问的、跑分里被打分的、掉盘时背锅的，基本都在这里。</p>
+<p><strong>055｜SSD（Solid State Drive，固态硬盘）</strong> 用 NAND 做介质、没有旋转磁盘的硬盘。它不是「一堆颗粒」，还要有主控、固件、缓存和一套把闪存翻译成普通硬盘的机制；颗粒只决定上限，主控和固件决定能不能摸到上限。</p>
+<p><strong>056｜Controller（主控）</strong> SSD 的大脑，一颗 SoC：管主机接口和 NAND 接口、做 ECC 编解码、跑 FTL 和 GC，还要调度命令。盘的速度、掉速曲线、掉电表现和寿命，很大程度由主控和固件决定。</p>
+<p><strong>057｜Firmware（固件）</strong> 跑在主控上的程序和参数，负责把不规则、会坏的 NAND 伪装成一个连续、可随机读写的块设备。主控硬件提供算力，具体怎么搬、怎么擦、怎么救，全看固件。</p>
+<p><strong>058｜FTL（Flash Translation Layer，闪存转换层）</strong> 固件里最核心的一层：把主机看到的逻辑地址翻译成 NAND 的物理地址，同时负责 GC、磨损均衡、坏块管理和掉电恢复。SSD 的「魔术」基本都在这一层。</p>
+<p><strong>059｜Mapping Table（映射表）</strong> FTL 维护的「逻辑页 → 物理页」对照表，主流做法是页级映射。主机写某个逻辑地址时，固件找一页新物理页写进去、再改表；旧物理页里的数据随即作废。</p>
+<p><strong>060｜LBA &#x2F; PBA</strong> LBA 是主机看到的逻辑块地址，连续、规整；PBA 是 NAND 里真实的物理位置。SSD 之所以能像普通硬盘那样「原地覆盖」，靠的就是 LBA 到 PBA 的映射；它们不是同一个地址。</p>
+<p><strong>061｜DRAM Cache（板载缓存）</strong> 主控旁边的一颗 DRAM，主要放映射表缓存和读写缓冲区。有 DRAM 的盘映射表查得快、随机写更稳；无 DRAM 的盘靠 SRAM、HMB 或片上缓存顶，重载下差距会显出来。</p>
+<p><strong>062｜HMB（Host Memory Buffer，主机内存缓冲）</strong> 无 DRAM 盘向主机借一小块内存来缓存映射表，常见几十 MB。它省了颗粒成本，但主机一忙、内存一紧，性能就不如自有 DRAM 稳——「无缓盘」说的就是这种方案。</p>
+<p><strong>063｜SLC Cache（SLC 缓存）</strong> 把一部分 TLC&#x2F;QLC 块先用 SLC 模式写，用来吃突发写入，跑分和日常小文件会很好看。缓存写满后，固件要把数据腾回 TLC&#x2F;QLC，速度就掉下来——这是「写满掉速」最常见的原因。</p>
+<p><strong>064｜Write Cache（写缓存）</strong> 固件先把写数据收进 DRAM 或 SRAM，并回主机「写完了」，之后再刷进 NAND。它让短时间写入很快，但突然掉电时还没刷下去的数据会丢；没有 PLP 的盘通常会配 Flush 或 FUA 来划清边界。</p>
+<p><strong>065｜GC（Garbage Collection，垃圾回收）</strong> NAND 不能覆盖写，旧页只能整块擦。GC 把仍有用的页搬到新块、把旧块擦掉，回收空闲块。GC 会跟前台抢带宽和 IOPS，回收速度追不上写入速度，就会看到写悬崖。</p>
+<p><strong>066｜WA（Write Amplification，写放大）</strong> 主机写了 1 GB，NAND 实际写进去超过 1 GB，多写的那部分比值就是 WA。GC 搬页、映射表更新、元数据落盘都算在里面；盘越满、随机写越多，WA 越高，寿命和性能越吃亏。</p>
+<p><strong>067｜WL（Wear Leveling，磨损均衡）</strong> 让所有块被擦写的次数尽量平均，别盯着少数块写到冒烟。动态 WL 只在新写入的数据上轮换，静态 WL 连冷数据也搬；代价是额外的搬移和写放大。</p>
+<p><strong>068｜OP（Over-Provisioning，预留空间）</strong> 厂家扣下来、不映射给主机的那部分 NAND 容量，用来做 GC 周转、坏块替换和映射弹性。OP 越大，随机写越稳、WA 越低；但它不是白来的，直接减少了你买到的标称容量。</p>
+<p><strong>069｜Spare Block（备用块）</strong> 出厂时就留出来、不参与正常寻址的块，坏块出现时顶上去。原厂盘的备用块比例和替换门限写在固件里；它和 OP 的区别是：备用块是替换坏块的，OP 主要给 GC 当周转空间。</p>
+<p><strong>070｜TRIM</strong> 主机告诉 SSD「这些 LBA 上的数据删了，不用再保留」的命令。SSD 收到后可以不再搬迁这些无效页，GC 的活轻了，WA 和写速都会改善；机械盘没有这一套。</p>
+<p><strong>071｜SMART（Self-Monitoring, Analysis and Reporting Technology）</strong> 盘自己记录的体检表：温度、通电时间、介质错误、磨损余量、备用块剩余等。看一块盘的健康，先读 SMART；但它不是保险——SMART 正常也可能会突然掉盘，重要数据永远要备份。</p>
+<p><strong>072｜PLP（Power Loss Protection，掉电保护）</strong> 靠板载电容在断电瞬间给主控续命，让它把缓存里的数据写完、映射表落稳。企业盘常见；有 PLP 才敢默认开写缓存。消费盘多数没有，所以别在拷数据时随手拔电。</p>
+<p><strong>073｜Power Loss Recovery（掉电恢复）</strong> 固件处理写到一半断电的机制：靠日志、映射表快照和页级原子写，把盘恢复到一个一致状态。它保证的是盘还能被识别、还能用，不代表最后一笔数据一定保得住。</p>
+<p><strong>074｜Read Amplification（读放大）</strong> 主机读 4 KB，NAND 实际读出来的数据更多，这个比值就是读放大。原因可能是 NAND 页比主机块大、映射表 miss、或者读要跨多个 Plane；读放大越高，随机读越吃亏。</p>
+<p><strong>075｜ZNS（Zoned Namespaces，分区命名空间）</strong> 把 SSD 切成一个个有序写入的区，主机必须顺序写、整区重置，不再让 SSD 在背后偷偷搬数据。好处是 GC 和写放大大幅减少，坏处是文件系统、数据库和驱动都要改。</p>
+<h1 id="五、性能与测试：规格书和跑分里的词（076–088，13-条）"><a href="#五、性能与测试：规格书和跑分里的词（076–088，13-条）" class="headerlink" title="五、性能与测试：规格书和跑分里的词（076–088，13 条）"></a>五、性能与测试：规格书和跑分里的词（076–088，13 条）</h1><p>同样一块盘，两个人测出两倍差距，多半不是有人撒谎，而是条件不同。这一组是规格书、发布会和买家秀里最常被拿来比、也最容易被误读的词：看每个数字之前，先问它的测试条件。</p>
+<p><strong>076｜Sequential（顺序读写）</strong> 地址连续、大块写入的访问方式，比如拷一部几十 GB 的电影。能跑满通道和接口带宽，厂商宣传的「最高带宽」通常来自它。</p>
+<p><strong>077｜Random（随机读写）</strong> 地址跳来跳去的访问方式，常见 4 KB 一块。SSD 最擅长随机读；随机写会触发映射表更新和 GC，盘越满越慢。看数据库、虚拟机、手机 App，关心的是它。</p>
+<p><strong>078｜IOPS（Input&#x2F;Output Operations Per Second）</strong> 每秒能完成多少次读&#x2F;写操作，随机性能的常用单位。它一定带条件：块多大、读还是写、队列多深、盘用了多久；高到离谱的那个数通常是高队列深度下的峰值。</p>
+<p><strong>079｜Bandwidth（带宽）</strong> 单位时间能搬多少字节，顺序性能的单位，常见 MB&#x2F;s、GB&#x2F;s。别和接口速率混：NAND 接口说 2400 MT&#x2F;s，是每秒 24 亿次传输，不是每秒 2.4 GB；还要看总线宽度和通道数。</p>
+<p><strong>080｜Latency（延迟）</strong> 一个请求从发出去到数据返回的时间，常用 µs 或 ms。带宽看吞吐，延迟看点开文件、开数据库的体感；还要看 P99、P999 这些分位——平均值好看，不代表不卡顿。</p>
+<p><strong>081｜Queue Depth（QD，队列深度）</strong> 同时挂着、还没完成的请求数。QD1 是单线程一次只发一个，QD32&#x2F;128 是压满队列测极限。队列越深，吞吐越高，但单个请求的延迟也会跟着涨。</p>
+<p><strong>082｜4K 随机读写</strong> 以 4 KB 为单位的随机访问，数据库、虚拟机和文件系统元数据最常见的形态。跑分页上的 4K 数字要连同 QD 一起看：QD1 单线程往往只有一两万 IOPS 量级，和 QD32 的峰值能差很多倍。</p>
+<p><strong>083｜Mixed R&#x2F;W（混合读写）</strong> 同时有读有写的负载，常见按 70&#x2F;30、50&#x2F;50 的比例测。读和写要抢同一套 NAND 通道、同一个主控和同一批 GC 资源，所以混合负载的吞吐通常比纯读低不少；写比例越高越明显。</p>
+<p><strong>084｜Steady State（稳态）</strong> 盘经过预填充、反复写入、性能不再整体下滑之后的状态。厂商标称值应该在稳态下测，而空盘跑几秒的峰值不算数；消费盘用久了、快满了，才会露出它真实的稳态水平。</p>
+<p><strong>085｜Write Cliff（写悬崖）</strong> 空闲块用完之后，GC 从后台被逼到前台，写速从高位突然掉到低位，还伴随锯齿抖动。它不是故障，是前面写太快欠下的搬迁债；留出 20% 空闲空间、开 TRIM，能把它往后推。</p>
+<p><strong>086｜Thermal Throttling（热降频）</strong> 温度到阈值后，主控主动降速保护。曲线是平滑的斜坡，不是悬崖的锯齿；温度降下来会恢复。笔记本、无散热片的移动硬盘和闷在机箱里的盘最容易遇到。</p>
+<p><strong>087｜TBW（Terabytes Written）</strong> 厂商给出的终身写入量指标，单位 TB（企业盘也有写 PB 的）。它按颗粒寿命、OP、写放大和保修策略估算，不是「写到这个数就立刻坏」；超过之后可靠性和保修一起往下走。</p>
+<p><strong>088｜DWPD（Drive Writes Per Day）</strong> 每块盘每天能写满自身容量多少次，用来把 TBW 换成日均写入承诺。1 DWPD、保 5 年，就是在 5 年里每天都能写满整块盘；企业盘选型很爱看这个指标。</p>
+<h1 id="六、行业与渠道：供应链和日常黑话（089–100，12-条）"><a href="#六、行业与渠道：供应链和日常黑话（089–100，12-条）" class="headerlink" title="六、行业与渠道：供应链和日常黑话（089–100，12 条）"></a>六、行业与渠道：供应链和日常黑话（089–100，12 条）</h1><p>最后这一组，是从晶圆厂到二手市场的一层。它们大多不是技术名词，是行业里的缩写、行话和避坑暗号——不懂这一层，买盘和聊行情会一直隔着一层雾。</p>
+<p><strong>089｜Wafer（晶圆）</strong> 制造芯片用的圆形硅片，上面排满一颗颗 Die。一片晶圆能切出多少颗好 Die、能做多少层，决定了 NAND 的产能和成本，所以行业聊涨价、缺货，最后都会落回晶圆。</p>
+<p><strong>090｜原厂（IDM）</strong> 自己建晶圆厂、自己做 NAND、自己封盘卖的垂直整合厂商，比如三星、铠侠、美光、SK 海力士、长江存储这些。圈里说「原厂盘」「原厂颗粒」就是指这一层；原厂颗粒的型号、参数和等级通常可查。</p>
+<p><strong>091｜主控厂 &#x2F; 模组厂</strong> 主控厂只做主控芯片，如群联、慧荣、联芸等；模组厂买现成颗粒和主控，自己做 PCB、固件和品牌，如金士顿、威刚、江波龙等。原厂则从晶圆到成品盘一条龙，三类玩家的活法不一样。</p>
+<p><strong>092｜白片</strong> 行业里没有统一定义，通常泛指没有原厂官方丝印、由第三方封装测试的颗粒。它可能是原厂降级片，也可能是测试等级不明的货，参数和寿命不透明；低价盘和二手盘问「是不是白片」，问的就是这个。</p>
+<p><strong>093｜黑片</strong> 在圈里指没通过原厂测试、被淘汰或来路不明的颗粒，由小厂封装后甚至随便打丝印卖。它的问题不是「慢一点」，而是误码高、寿命短、容量可能虚标；超低价盘踩坑的重灾区。</p>
+<p><strong>094｜拆机片</strong> 从旧硬盘、旧手机、报废设备上拆下来的颗粒，重新分选、封装再卖。有的剩余寿命还行，但没有原厂质保，来源和擦写历史说不清；性价比看运气，不适合放重要数据。</p>
+<p><strong>095｜大船 &#x2F; 船货</strong> 圈里对一批低价批量货的叫法：可能是库存尾货、拆机料或来源不清的混批，价格比正常渠道低一截。买「大船盘」图的是便宜，就要接受没有原厂质保、批次和等级不可追溯；新手别拿它当主力盘。</p>
+<p><strong>096｜开卡 &#x2F; 量产（Mass Production）</strong> 用专门工具给主控重新初始化、写固件、重建映射表，让盘重新被系统识别，圈里叫「开卡」。翻新、救砖、扩容都靠它；普通用户别乱点，参数选错可能把盘直接锁死或变砖。</p>
+<p><strong>097｜扩容盘</strong> 用改固件、改主控配置的办法，把实际容量改大，比如 32 GB 显示成 256 GB。写到超过真实容量的部分会丢数据或回头覆盖前面的文件；价格低得离谱的 U 盘、SSD，先查实际容量。</p>
+<p><strong>098｜掉盘</strong> 盘用着用着突然从系统里消失，重启或重新插拔又能认一会儿，反复发生。可能是固件卡死、过热、供电不足、接口接触不良，也可能是主控或颗粒坏了；先看 SMART、温度和供电，再换线换口试。</p>
+<p><strong>099｜掉速</strong> 拷贝大文件时速度从标称值掉下来的口语。常见原因有 SLC 缓存写满、GC 追不上（写悬崖）、过热降频、USB 或接口瓶颈、盘快满了；先分清是「掉一次就恢复」还是「一直掉」，排查方向完全不同。</p>
+<p><strong>100｜存储周期</strong> 存储芯片的景气循环：涨价、扩产、跌价、减产、再涨价，一轮常常几年。行业里说「周期来了」，多半指缺货涨价或原厂缩减产能；它会影响颗粒报价和整盘价格，但别拿它当短线买卖依据。</p>
+<h1 id="附：最容易混的-10-组词"><a href="#附：最容易混的-10-组词" class="headerlink" title="附：最容易混的 10 组词"></a>附：最容易混的 10 组词</h1><p>看了 100 条还是会混？把下面这 10 组拎出来单独记，基本能挡住八成的「明明看过却说不清」。</p>
+<!-- table: 左边是容易混的词，右边是能一句话说清的区别；面试被追问时，先答右边那一列 -->
+
+<table>
+<thead>
+<tr>
+<th>容易混</th>
+<th>一句话区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SLC 颗粒 &#x2F; SLC 缓存</td>
+<td>前者是 Cell 类型；后者是拿 TLC、QLC 临时当 SLC 用的加速区</td>
+</tr>
+<tr>
+<td>写放大 &#x2F; 读放大</td>
+<td>写：NAND 实际写的大于主机写的；读：NAND 实际读的大于主机要的</td>
+</tr>
+<tr>
+<td>GC &#x2F; 磨损均衡</td>
+<td>前者腾空闲块；后者把擦写次数摊平，目的不同、经常一起干</td>
+</tr>
+<tr>
+<td>OP &#x2F; 剩余空间</td>
+<td>OP 是厂家扣下、主机看不见的；剩余空间是主机还没写满的</td>
+</tr>
+<tr>
+<td>写缓存 &#x2F; SLC 缓存</td>
+<td>前者在 DRAM 或 SRAM 里，掉电会丢；后者在 NAND 里，只是换了写法</td>
+</tr>
+<tr>
+<td>白片 &#x2F; 黑片 &#x2F; 拆机片</td>
+<td>白片来路与等级不明；黑片是淘汰品；拆机片是从旧设备拆下来的</td>
+</tr>
+<tr>
+<td>MT&#x2F;s &#x2F; MB&#x2F;s</td>
+<td>前者是每秒百万次传输，是速率；后者是每秒百万字节，是带宽</td>
+</tr>
+<tr>
+<td>PLP &#x2F; 掉电恢复</td>
+<td>PLP 靠电容把缓存写完；掉电恢复靠固件收拾半截状态，有 PLP 也要它</td>
+</tr>
+<tr>
+<td>TBW &#x2F; DWPD</td>
+<td>前者是终身写入量；后者是每天写满整块盘的次数</td>
+</tr>
+<tr>
+<td>写悬崖 &#x2F; 热降频</td>
+<td>前者台阶加锯齿、不会自己回升；后者是斜坡、温度降下来就恢复</td>
+</tr>
+</tbody></table>
+<h1 id="怎么把-100-条真正记住"><a href="#怎么把-100-条真正记住" class="headerlink" title="怎么把 100 条真正记住"></a>怎么把 100 条真正记住</h1><p>别从 001 背到 100。更省力的顺序是倒着来的：</p>
+<ol>
+<li><strong>先记 055–075 这 21 条</strong>：FTL、GC、写放大、磨损均衡、OP、SLC 缓存，是固件面试和日常讨论的半壁江山。</li>
+<li><strong>再回头补 019–037</strong>：Page、Block、Plane、Die 和 ECC、Read Retry，是上一组的地基。</li>
+<li><strong>接口当查表</strong>：038–054 不用一次记全，知道 ONFI 和 NVMe 说的是两颗不同语言、DQS 是采样节拍就够了。</li>
+<li><strong>最后用 076–100 对答案</strong>：跑分、报价、二手黑话，遇到再回来查。</li>
+</ol>
+<p>面试前可以自测四问：写放大是谁写多了？写悬崖是为什么？SLC 缓存和写缓存差在哪？白片和黑片怎么分？能用自己的话讲清这四题，这一页就没白看。</p>
+<h1 id="结语：黑话是压缩包，不是门槛"><a href="#结语：黑话是压缩包，不是门槛" class="headerlink" title="结语：黑话是压缩包，不是门槛"></a>结语：黑话是压缩包，不是门槛</h1><p>为什么大家爱说黑话？因为省事。「这盘 GC 追不上，SLC 缓存一写满就掉悬崖」，十几个字里塞进了好几个机制；对懂的人是压缩包，对不懂的人是加密包。</p>
+<p>这篇做的事，就是把压缩包一个个解开。解完你会发现，存储这行没那么玄：NAND 有物理限制，主控和固件在限制里做取舍，接口负责把取舍传出去，行业再给这些取舍起了各种名字。</p>
+<p>如果你刚开始接触这一行，不用被这一百条吓住。先记住那句最底层的：<strong>NAND 按页读写、按块擦除。</strong> SSD 的性能、寿命、掉速、掉盘，几乎都围着这条规矩打转；剩下的词，只是从不同角度给它起的外号。</p>
+<p>这篇放在这里，当作你的第一本小词典。下次听到一个新词，先回来找编号；找不到的，欢迎留言。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.onfi.org/">ONFI（Open NAND Flash Interface）</a>——NAND 接口、时序与 SCA 的标准来源</li>
+<li><a target="_blank" rel="noopener" href="https://www.jedec.org/standards-documents/docs/jesd218b">JEDEC JESD218《Solid-State Drive Requirements and Endurance Test Method》</a>——SSD 耐久性与 TBW、DWPD 的定义出处</li>
+<li><a target="_blank" rel="noopener" href="https://nvmexpress.org/specifications/">NVMe 规范（NVM Express）</a>——NVMe 命令集、Namespace 与 ZNS 的定义出处</li>
+<li><a target="_blank" rel="noopener" href="https://www.snia.org/education/dictionary">SNIA Dictionary</a>——存储术语的行业词典</li>
+</ul>
+<hr>
+<p><strong>延伸阅读</strong></p>
+<ul>
+<li><a href="/4e3f07d8.html">拆开一块 M.2 SSD：五样东西怎么串成一块盘</a>——先看物理上的五样东西，再回来看术语</li>
+<li><a href="/5b1e7a02.html">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</a>——把 058、059、060 展开成一篇</li>
+<li><a href="/a1f4c2d5.html">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</a>——把 066 的账算给你看</li>
+<li><a href="/3f8b6e21.html">为什么盘会越写越慢：GC、写悬崖与磨损均衡</a>——把 065、067、085 展开成一篇</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">固隅</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/1772fe2e.html">https://www.edison007.top/1772fe2e.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">固隅</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/NAND/">NAND</a><a class="post-meta__tags" href="/tags/%E5%AD%98%E5%82%A8/">存储</a><a class="post-meta__tags" href="/tags/SSD/">SSD</a><a class="post-meta__tags" href="/tags/%E5%9B%BA%E4%BB%B6/">固件</a><a class="post-meta__tags" href="/tags/%E6%9C%AF%E8%AF%AD/">术语</a></div><div class="post-share"><div class="social-share" data-image="/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡"><img class="cover" src="/img/page/NandDeep/305%20GC.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">为什么盘会越写越慢：GC、写悬崖与磨损均衡</div></div><div class="info-2"><div class="info-item-1">写大文件的时候，前一半飞快、后一半卡顿，这是 SSD 最经典的一条曲线。它背后是空闲块池被耗尽、GC 从后台被迫转到前台。看懂这条曲线，就知道为什么「留 20% 空闲」和「冷热分离」比换更好的颗粒更管用。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/4e3f07d8.html" title="拆开一块 M.2 SSD：五样东西怎么串成一块盘"><img class="cover" src="/img/page/NandDeep/000%20%E4%B8%80%E5%9D%97M2.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">拆开一块 M.2 SSD：五样东西怎么串成一块盘</div></div><div class="info-2"><div class="info-item-1">学过 SSD 的人常有个怪现象：参数背了一堆，遇到「为什么这块盘写满就掉速」还是答不上来。原因不是知识不够，而是那些知识彼此没连上。这篇不给参数，只画一张地图。</div></div></div></a><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a><a class="pagination-related" href="/eeffe57a.html" title="SRAM、DRAM、NAND：三种砖块，三种命运"><img class="cover" src="/img/page/HBF/002%20%E5%AD%98%E5%82%A8%E7%9A%84%E6%9C%80%E5%B0%8F%E5%8D%95%E5%85%83.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-30</div><div class="info-item-2">SRAM、DRAM、NAND：三种砖块，三种命运</div></div><div class="info-2"><div class="info-item-1">前言：兑现预告——差别就在“怎么存 1 个 bit”上一篇结尾我们说：接下来把“存储的最小单元”讲透——SRAM、DRAM 和 NAND，分别是怎么存 1 个 bit 的？ 你可能会想：这跟我有什么关系？关系很大。三种存储器的所有性格差异，几乎都写在它们的最小单元里：  为什么 CPU 缓存那么快，却只做得起几十 MB？ 为什么内存条隔几十毫秒就要“刷新”一次？ 为什么 SSD 断了电，数据还在？  这三个问题的答案，都要从“存 1 个 bit”说起。 打个比方：存储器是大楼，存储单元就是砖块。砖块的形状和材质，决定了楼能盖多高、造价多贵、住得舒不舒服。今天我们就把三种砖块逐一拆开看。 一、SRAM：六个晶体管互相“锁死”SRAM（Static Random Access Memory，静态随机存取存储器），就是 CPU 里 L1&#x2F;L2&#x2F;L3 缓存的原材料。 它存 1 个 bit 的方式，是三种里面最“豪华”的——用 6 个晶体管（行话叫 6T 单元）。 两个反相器，首尾相接反相器（Inverter） 是个“说反话”的装置：输入 1 它输出 0，输入 0 它输...</div></div></div></a><a class="pagination-related" href="/50b8a8e0.html" title="CPU 拿数据只要 1 秒，翻一次硬盘为什么要等 4 个月？"><img class="cover" src="/img/page/HBF/003%20%E5%86%85%E5%AD%98%E9%87%91%E5%AD%97%E5%A1%94.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-01</div><div class="info-item-2">CPU 拿数据只要 1 秒，翻一次硬盘为什么要等 4 个月？</div></div><div class="info-2"><div class="info-item-1">前言：从砖块到大楼上一篇我们把三种存储单元拆开看了：SRAM 的锁存器、DRAM 的电容、NAND 的浮栅——那是“砖块”的故事。 但一台真实的计算机，从不会只用一种存储器。它把好几种存储器组装成一栋大楼：快的在上、慢的在下，贵的少放、便宜的多放，中间靠搬运工衔接。 这就是今天的主角：存储层级（Memory Hierarchy），江湖人称“内存金字塔”。 为什么要分层？因为世界上不存在又快、又大、又便宜的存储器。SRAM 快但贵，NAND 便宜但慢，谁也通吃不了——于是工程师让它们组队分工。 一、完整的金字塔：从寄存器到硬盘      完整的内存金字塔：寄存器、三级缓存、主内存、HBF、SSD 与硬盘——HBF 是新插入的层级   从上往下逐层看一遍。先说明：下面的数字都是典型量级，不同产品、不同年份差别很大，看数量级就好。  寄存器（Register）：CPU 内部直接装载数据的格子，延迟不到 1 纳秒，容量按 KB 甚至“个”来数——快到没朋友，也贵到没法按 GB 报价。 L1 &#x2F; L2 &#x2F; L3 缓存：全由 SRAM 组成。L1 延迟约 1ns、几十 K...</div></div></div></a><a class="pagination-related" href="/44fc021b.html" title="Nand Training"><img class="cover" src="/img/page/NandFlash/002%20Nand%20Training.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-09-14</div><div class="info-item-2">Nand Training</div></div><div class="info-2"><div class="info-item-1">Nand Training Feature NAND 设备在超过 800MT&#x2F;s 的重载系统中应支持本章节所述的 Training 功能。 Nand Training Type ZQ Calibration DCC Training Read DQ Training Write DQ Training WDCA(Option) Internal VrefQ    ZQ CalibrationZQ Calibration 介绍ZQ Calibration 是一种电子调整过程，用于精确设定芯片 I&#x2F;O 接口的电阻值，确保高速数据传输中信号的清晰与稳定。其原理类似于调音师用标准音叉校准乐器 —— ZQ Calibration 以一个外部精密参考电阻为基准，校准芯片内部电路的阻抗，使芯片在各种环境变化下都能保持最佳性能。 作为一个动态、持续的过程，内存控制器会在初始化、退出低功耗状态或定期发起 ZQ Calibration 命令，让内存芯片根据实时温度和电压重新校准，确保从轻载到重载的全工况下均处于最佳状态。 核心功能：  动态阻抗匹配 补偿环境温度 提升系统稳定性 ...</div></div></div></a><a class="pagination-related" href="/6bb3e7fd.html" title="NAND 入门：浮栅、SLC&#x2F;MLC&#x2F;TLC&#x2F;QLC、3D 堆叠与 FTL"><img class="cover" src="/img/page/HBF/008%20NAND%E5%85%A5%E9%97%A8.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-11</div><div class="info-item-2">NAND 入门：浮栅、SLC&#x2F;MLC&#x2F;TLC&#x2F;QLC、3D 堆叠与 FTL</div></div><div class="info-2"><div class="info-item-1">前言：该进“仓库”看看了前面几篇，我们把 DRAM 和 HBM 摸了个透：它们是计算芯片身边的“工作台”，快是快，但贵、容量小、一断电就忘事。 而 HBF 的主角——NAND Flash——就是第一篇里那个“仓库”：容量大、便宜、断电不丢数据。想真正理解 HBF 为什么这么设计，得先弄明白这座仓库本身：货（数据）怎么存、怎么摆、为什么便宜、又慢在哪。 这篇是 NAND 入门：只讲主干，把读者领进门。涉及物理细节和深入话题（浮栅结构、Vth 分布、Read Level、接口 Training 等），这篇点到为止，后续再开专题细聊。 一、一个 bit 怎么存：浮栅里的电子NAND 存 1 个 bit 的最小单元叫 Cell（存储单元），本体是一颗浮栅晶体管（Floating-gate MOSFET，FGMOS）：在普通晶体管的栅极里，多加一层“悬浮”的浮栅（Floating Gate）。往里注入电子，电子就被困在里面——不供电也跑不掉，这就是“非易失”的来源。 电子的多少会改变晶体管的阈值电压（Vth）：浮栅里电子越多，Vth 越高，晶体管越难导通。读取时施加一个判断电压，看导通与否...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">固隅</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">40</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">47</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临固隅，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E6%AF%8F%E4%B8%AA%E5%AD%97%E9%83%BD%E8%AE%A4%E8%AF%86%EF%BC%8C%E8%BF%9E%E8%B5%B7%E6%9D%A5%E5%8D%B4%E6%B2%A1%E5%90%AC%E6%87%82"><span class="toc-number">1.</span> <span class="toc-text">前言：每个字都认识，连起来却没听懂</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E7%94%A8%E8%BF%99%E7%AF%87"><span class="toc-number">2.</span> <span class="toc-text">怎么用这篇</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A2%97%E7%B2%92%E4%B8%8E%E5%8D%95%E5%85%83%EF%BC%9ANAND-%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%88001%E2%80%93018%EF%BC%8C18-%E6%9D%A1%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">一、颗粒与单元：NAND 到底是什么（001–018，18 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E9%98%B5%E5%88%97%E3%80%81%E6%93%8D%E4%BD%9C%E4%B8%8E%E5%8F%AF%E9%9D%A0%E6%80%A7%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%80%8E%E4%B9%88%E8%BF%9B%E5%8E%BB%EF%BC%8C%E5%8F%88%E6%80%8E%E4%B9%88%E5%9D%8F%E6%8E%89%EF%BC%88019%E2%80%93037%EF%BC%8C19-%E6%9D%A1%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">二、阵列、操作与可靠性：数据怎么进去，又怎么坏掉（019–037，19 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%8D%8F%E8%AE%AE%EF%BC%9A%E9%A2%97%E7%B2%92%E6%80%8E%E4%B9%88%E8%B7%9F%E4%B8%BB%E6%8E%A7%E8%AF%B4%E8%AF%9D%EF%BC%88038%E2%80%93054%EF%BC%8C17-%E6%9D%A1%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">三、接口与协议：颗粒怎么跟主控说话（038–054，17 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81SSD-%E4%B8%8E%E5%9B%BA%E4%BB%B6%EF%BC%9A%E4%B8%80%E5%9D%97%E7%9B%98%E6%80%8E%E4%B9%88%E8%A2%AB%E7%AE%A1%E8%B5%B7%E6%9D%A5%EF%BC%88055%E2%80%93075%EF%BC%8C21-%E6%9D%A1%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">四、SSD 与固件：一块盘怎么被管起来（055–075，21 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%80%A7%E8%83%BD%E4%B8%8E%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%A7%84%E6%A0%BC%E4%B9%A6%E5%92%8C%E8%B7%91%E5%88%86%E9%87%8C%E7%9A%84%E8%AF%8D%EF%BC%88076%E2%80%93088%EF%BC%8C13-%E6%9D%A1%EF%BC%89"><span class="toc-number">7.</span> <span class="toc-text">五、性能与测试：规格书和跑分里的词（076–088，13 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%A1%8C%E4%B8%9A%E4%B8%8E%E6%B8%A0%E9%81%93%EF%BC%9A%E4%BE%9B%E5%BA%94%E9%93%BE%E5%92%8C%E6%97%A5%E5%B8%B8%E9%BB%91%E8%AF%9D%EF%BC%88089%E2%80%93100%EF%BC%8C12-%E6%9D%A1%EF%BC%89"><span class="toc-number">8.</span> <span class="toc-text">六、行业与渠道：供应链和日常黑话（089–100，12 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%EF%BC%9A%E6%9C%80%E5%AE%B9%E6%98%93%E6%B7%B7%E7%9A%84-10-%E7%BB%84%E8%AF%8D"><span class="toc-number">9.</span> <span class="toc-text">附：最容易混的 10 组词</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%8A%8A-100-%E6%9D%A1%E7%9C%9F%E6%AD%A3%E8%AE%B0%E4%BD%8F"><span class="toc-number">10.</span> <span class="toc-text">怎么把 100 条真正记住</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD%EF%BC%9A%E9%BB%91%E8%AF%9D%E6%98%AF%E5%8E%8B%E7%BC%A9%E5%8C%85%EF%BC%8C%E4%B8%8D%E6%98%AF%E9%97%A8%E6%A7%9B"><span class="toc-number">11.</span> <span class="toc-text">结语：黑话是压缩包，不是门槛</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"><img src="/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"/ loading='lazy'></a><div class="content"><a class="title" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</a><time datetime="2026-12-22T02:00:00.000Z" title="发表于 2026-12-22 10:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡"><img src="/img/page/NandDeep/305%20GC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="为什么盘会越写越慢：GC、写悬崖与磨损均衡"/ loading='lazy'></a><div class="content"><a class="title" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡">为什么盘会越写越慢：GC、写悬崖与磨损均衡</a><time datetime="2026-12-20T02:00:00.000Z" title="发表于 2026-12-20 10:00:00">2026-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"><img src="/img/page/NandDeep/304%20WA.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"/ loading='lazy'></a><div class="content"><a class="title" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</a><time datetime="2026-12-19T02:00:00.000Z" title="发表于 2026-12-19 10:00:00">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"><img src="/img/page/NandDeep/303%20CMT.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"/ loading='lazy'></a><div class="content"><a class="title" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</a><time datetime="2026-12-18T02:00:00.000Z" title="发表于 2026-12-18 10:00:00">2026-12-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img src="/img/page/NandDeep/302%20Mapping.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"/ loading='lazy'></a><div class="content"><a class="title" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</a><time datetime="2026-12-17T02:00:00.000Z" title="发表于 2026-12-17 10:00:00">2026-12-17</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 固隅</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

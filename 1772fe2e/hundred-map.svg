@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 504" width="880" height="504">
+  <rect width="880" height="504" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">100 条黑话，按六组排好</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">编号就是索引：从颗粒到行业，先认路，再记词</text>
+  <rect x="40" y="108" width="256" height="132" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="56" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#2563eb">001–018</text>
+  <text x="280" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">18 条</text>
+  <text x="56" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">颗粒与单元</text>
+  <text x="56" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">NAND · SLC/QLC · Vth</text>
+  <rect x="312" y="108" width="256" height="132" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="328" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#7c3aed">019–037</text>
+  <text x="552" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">19 条</text>
+  <text x="328" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">阵列与可靠性</text>
+  <text x="328" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">Page/Block · ECC · Retry</text>
+  <rect x="584" y="108" width="256" height="132" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="600" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">038–054</text>
+  <text x="824" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">17 条</text>
+  <text x="600" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">接口与协议</text>
+  <text x="600" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">ONFI · NVMe · PCIe</text>
+  <rect x="40" y="258" width="256" height="132" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="56" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">055–075</text>
+  <text x="280" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">21 条</text>
+  <text x="56" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">SSD 与固件</text>
+  <text x="56" y="358" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">FTL · GC · WA · PLP</text>
+  <rect x="312" y="258" width="256" height="132" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="328" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#dc2626">076–088</text>
+  <text x="552" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">13 条</text>
+  <text x="328" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">性能与测试</text>
+  <text x="328" y="358" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">IOPS · 稳态 · TBW</text>
+  <rect x="584" y="258" width="256" height="132" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="600" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#64748b">089–100</text>
+  <text x="824" y="289" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#94a3b8">12 条</text>
+  <text x="600" y="326" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" fill="#1e293b">行业与渠道</text>
+  <text x="600" y="358" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">原厂 · 白片 · 存储周期</text>
+  <rect x="40" y="412" width="800" height="60" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="438" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">读法</text>
+  <text x="104" y="438" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">先看 055–075：FTL、GC、写放大、磨损均衡，是固件面试里被问最多的 21 条。</text>
+  <text x="58" y="460" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#1e293b">查法</text>
+  <text x="104" y="460" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">遇到听不懂的词，按编号回正文找那一句；成对的词放在同一条里，别拆开背。</text>
+</svg>
