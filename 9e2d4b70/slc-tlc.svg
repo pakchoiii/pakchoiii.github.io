@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <rect width="880" height="400" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同样一块硅，划两档和划八档</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">窗口越窄，写一次要试的轮数越多</text>
+  <rect x="40" y="120" width="360" height="150" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#0d9488">SLC：2 档</text>
+  <path d="M 89.9,250.0 Q 134.7,158.0 179.5,250.0" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 196.5,250.0 Q 241.3,158.0 286.1,250.0" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="220" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">窗口宽，一次脉冲基本到位</text>
+  <text x="220" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#0d9488">写一页 ≈ 200 µs</text>
+  <rect x="460" y="120" width="360" height="150" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" fill="#ea580c">TLC：8 档</text>
+  <path d="M 490.0,250.0 Q 504.9,158.0 519.8,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 525.5,250.0 Q 540.4,158.0 555.4,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 561.1,250.0 Q 576.0,158.0 590.9,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 596.6,250.0 Q 611.6,158.0 626.5,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 632.2,250.0 Q 647.1,158.0 662.0,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 667.7,250.0 Q 682.7,158.0 697.6,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 703.3,250.0 Q 718.2,158.0 733.2,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 738.8,250.0 Q 753.8,158.0 768.7,250.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">窗口窄，要脉冲-验证反复七八轮</text>
+  <text x="640" y="320" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" font-weight="700" text-anchor="middle" fill="#ea580c">写一页 ≈ 600 µs</text>
+  <text x="40" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">两者的差别不在「电子跑得快慢」，在「要试几次才能停在对的档位上」。</text>
+</svg>
