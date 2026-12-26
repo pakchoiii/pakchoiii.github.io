@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="380" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">把读测试固定下来，只换测试前的条件</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">每组独立准备，读同一份预先写好的文件</text>
+  <text x="45" y="137" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#64748b">基线组</text>
+  <rect x="145" y="100" width="230" height="58" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+  <text x="260.0" y="135.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">温度与负载稳定</text>
+  <line x1="383" y1="129" x2="413" y2="129" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="423" y="100" width="180" height="58" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+  <text x="513.0" y="135.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">不追加写入</text>
+  <line x1="615" y1="129" x2="647" y2="129" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <rect x="656" y="100" width="185" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="748.5" y="135.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">4 KB 随机读</text>
+  <text x="45" y="217" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#ea580c">立即组</text>
+  <rect x="145" y="180" width="230" height="58" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="260.0" y="215.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">另写 100 GB 并刷盘</text>
+  <line x1="383" y1="209" x2="413" y2="209" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <rect x="423" y="180" width="180" height="58" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="513.0" y="215.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">立刻测</text>
+  <line x1="615" y1="209" x2="647" y2="209" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr3)"/>
+  <rect x="656" y="180" width="185" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="748.5" y="215.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">4 KB 随机读</text>
+  <text x="45" y="297" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#0d9488">等待组</text>
+  <rect x="145" y="260" width="230" height="58" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="260.0" y="295.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">另写 100 GB 并刷盘</text>
+  <line x1="383" y1="289" x2="413" y2="289" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr4)"/>
+  <rect x="423" y="260" width="180" height="58" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="513.0" y="295.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">唤醒状态等半小时</text>
+  <line x1="615" y1="289" x2="647" y2="289" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr5)"/>
+  <rect x="656" y="260" width="185" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="748.5" y="295.228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">4 KB 随机读</text>
+  <text x="440" y="366" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#334155">固定队列深度、地址范围、时长和随机种子，同时记录温度、平均延迟和 p99。</text>
+</svg>

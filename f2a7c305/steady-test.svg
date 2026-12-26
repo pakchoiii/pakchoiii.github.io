@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 405" width="880" height="405">
+  <rect width="880" height="405" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">均值和极差相同，趋势却不同</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">五轮均值均为 10 000 IOPS，极差均占均值的 16%  ·  假设数据</text>
+  <text x="222" y="119" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#ea580c">拟合线首尾差 16%  ·  未通过</text>
+  <line x1="52" y1="332" x2="392" y2="332" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M 74,167.8 L 148,201.4 L 222,235 L 296,268.6 L 370,302.2" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="167.8" x2="370" y2="302.2" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <circle cx="74" cy="167.8" r="5" fill="#ea580c"/>
+  <text x="74" y="153.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">10800</text>
+  <text x="74" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第1轮</text>
+  <circle cx="148" cy="201.4" r="5" fill="#ea580c"/>
+  <text x="148" y="187.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">10400</text>
+  <text x="148" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第2轮</text>
+  <circle cx="222" cy="235.0" r="5" fill="#ea580c"/>
+  <text x="222" y="221.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">10000</text>
+  <text x="222" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第3轮</text>
+  <circle cx="296" cy="268.6" r="5" fill="#ea580c"/>
+  <text x="296" y="254.60000000000002" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">9600</text>
+  <text x="296" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第4轮</text>
+  <circle cx="370" cy="302.2" r="5" fill="#ea580c"/>
+  <text x="370" y="288.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">9200</text>
+  <text x="370" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第5轮</text>
+  <text x="658" y="119" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#0d9488">拟合线首尾差 0%  ·  通过</text>
+  <line x1="488" y1="332" x2="828" y2="332" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M 510,268.6 L 584,167.8 L 658,235 L 732,302.2 L 806,201.4" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="510" y1="235.0" x2="806" y2="235.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <circle cx="510" cy="268.6" r="5" fill="#0d9488"/>
+  <text x="510" y="291.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">9600</text>
+  <text x="510" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第1轮</text>
+  <circle cx="584" cy="167.8" r="5" fill="#0d9488"/>
+  <text x="584" y="153.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">10800</text>
+  <text x="584" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第2轮</text>
+  <circle cx="658" cy="235.0" r="5" fill="#0d9488"/>
+  <text x="658" y="221.0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">10000</text>
+  <text x="658" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第3轮</text>
+  <circle cx="732" cy="302.2" r="5" fill="#0d9488"/>
+  <text x="732" y="325.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">9200</text>
+  <text x="732" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第4轮</text>
+  <circle cx="806" cy="201.4" r="5" fill="#0d9488"/>
+  <text x="806" y="187.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">10400</text>
+  <text x="806" y="353" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#64748b">第5轮</text>
+  <text x="440" y="391" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#334155">虚线为最小二乘拟合。左图每轮下降 400 IOPS，拟合线与数据线重合。</text>
+</svg>

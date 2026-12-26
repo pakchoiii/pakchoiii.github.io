@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>SSD 后台任务：刚写完 100 GB，为什么读起来更慢？ | 固隅</title><meta name="author" content="固隅"><meta name="copyright" content="固隅"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="空盘第一次拷入 100 GB 文件，哪来那么多垃圾要回收？从缓存回写、巡检和刷新讲到 SSD 后台调度，教你用对照实验拆解掉速原因。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？">
+<meta property="og:url" content="https://www.edison007.top/f2a7c305.html">
+<meta property="og:site_name" content="固隅">
+<meta property="og:description" content="空盘第一次拷入 100 GB 文件，哪来那么多垃圾要回收？从缓存回写、巡检和刷新讲到 SSD 后台调度，教你用对照实验拆解掉速原因。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/NandDeep/308%20Background.webp">
+<meta property="article:published_time" content="2026-12-26T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T15:33:54.775Z">
+<meta property="article:author" content="固隅">
+<meta property="article:tag" content="SSD">
+<meta property="article:tag" content="后台任务">
+<meta property="article:tag" content="调度">
+<meta property="article:tag" content="温度">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/NandDeep/308%20Background.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "SSD 后台任务：刚写完 100 GB，为什么读起来更慢？",
+  "url": "https://www.edison007.top/f2a7c305.html",
+  "image": "https://www.edison007.top/img/page/NandDeep/308%20Background.webp",
+  "datePublished": "2026-12-26T02:00:00.000Z",
+  "dateModified": "2026-12-26T15:33:54.775Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "固隅",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/f2a7c305.html"><link rel="preload" as="image" href="/img/page/NandDeep/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'SSD 后台任务：刚写完 100 GB，为什么读起来更慢？',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">43</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/NandDeep/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">固隅</span></a><a class="nav-page-title" href="/"><span class="site-name">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-26T02:00:00.000Z" title="发表于 2026-12-26 10:00:00">2026-12-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T15:33:54.775Z" title="更新于 2026-12-26 23:33:54">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BB%8E-Cell-%E5%88%B0-SSD/">从 Cell 到 SSD</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">7111</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>22分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 JEDEC、NVMe 等公开标准、SNIA 测试规范及公开论文整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：同一块盘，哪次跑分算数？"><a href="#前言：同一块盘，哪次跑分算数？" class="headerlink" title="前言：同一块盘，哪次跑分算数？"></a>前言：同一块盘，哪次跑分算数？</h1><p>往一块 SSD 里拷了 100 GB 文件。进度条刚走完，你顺手跑了一轮 4 KB 随机读，发现延迟比平时高。机器开着，去吃个饭，回来再跑，成绩又好了。</p>
+<p>同事看了一眼，说：「你等它把垃圾收完就好了。」</p>
+<p>这个解释听着很顺。可你追问一句，他可能也得想一想：</p>
+<p><strong>我往一块刚装好的空盘里拷新文件，哪来这么多垃圾？</strong></p>
+<p>把实验换一下。盘里原本就有一份 100 GB 的测试数据，这次往同一段逻辑地址覆盖写一遍。主机交给 SSD 的数据量没变，写完以后，盘里要收拾的东西却可能完全不同。</p>
+<p>再换一次。还是那块盘，还是那批数据，这次把笔记本合上盖，第二天再测。整整一夜过去，成绩偏偏没恢复。为什么吃顿饭有用，睡一觉反倒没用？</p>
+<p>上一篇把一次读拆开，最后碰到了一个麻烦：你要读的那颗 die，可能正忙着干别的。今天我们就跟着这 100 GB 数据往下走，看看文件拷完之后，主控手上还剩哪些活儿。最后再回到测试台，看看手里只有跑分和温度记录时，能把原因追到哪一步。</p>
+<h1 id="一、进度条走完，盘里还剩多少活儿"><a href="#一、进度条走完，盘里还剩多少活儿" class="headerlink" title="一、进度条走完，盘里还剩多少活儿"></a>一、进度条走完，盘里还剩多少活儿</h1><p>先把起点说清楚。文件管理器显示复制完成，操作系统可能还有脏页没写出去。为了只看盘里的事，下面假设主机已经把这批写请求发完，必要的刷盘操作也成功返回，暂时没有新的主机 I&#x2F;O。</p>
+<p>这时，有四类工作值得分开看。</p>
+<h2 id="（1）回收空间：新写和覆盖写，差在旧页"><a href="#（1）回收空间：新写和覆盖写，差在旧页" class="headerlink" title="（1）回收空间：新写和覆盖写，差在旧页"></a>（1）回收空间：新写和覆盖写，差在旧页</h2><p>假设主机第一次写入逻辑地址 A。固件给它找了一个空白物理页 P，把映射表里 A 的去向记成 P。到这里，没有旧页需要作废。</p>
+<p>第二次写 A，NAND 不能像内存那样直接把 P 改掉。固件把新数据写进 Q，更新映射。此后读 A 要去 Q，P 里的内容还在，却已经没人要了。</p>
+<p>问题在于，P 身边可能住着一批仍然有效的页。NAND 擦除按块做，没法把 P 单独擦干净拿回来用。垃圾回收（GC）得把邻居先搬走，才能擦掉整块。</p>
+<p>算一笔小账。为了好算，假设一个块只有 100 页，每页一样大，忽略元数据。现在有两个候选块：</p>
+<ul>
+<li>甲块已经有 80 页失效，搬走剩下的 20 页，擦掉旧块，扣掉搬家用掉的空间，净多出 80 页。</li>
+<li>乙块只有 20 页失效，得搬 80 页，最后净多出 20 页。</li>
+</ul>
+<p>同样是擦一个块，甲搬 20 页，乙搬 80 页。要是目标都定成净拿回 80 页呢？乙这样的块要处理四个，一共搬 320 页，<strong>搬运量差了 16 倍。</strong></p>
+<p>所以「盘里有多少垃圾」还得追问一句：垃圾集中在一起，还是零零散散地夹在有效页中间？同样的剩余容量，连续覆盖一大片地址和到处零星改写，给 GC 留下的局面可能很不一样。</p>
+<p>这也回答了开头的问题。第一次往空盘写新地址，单凭这次写入，推不出有一大批旧用户页等着回收。可盘依然可能忙，原因藏在写入的落点里。</p>
+<p><strong>再看空盘上的 SLC 回写。</strong></p>
+<p>前面讲 SLC 缓存时提过，同一批数据可以先按每个 cell 存 1 bit 的方式接住，再搬到 TLC 或 QLC 区，腾出缓存迎接下一批写入。这一步常叫回写或折叠（folding）。</p>
+<p><strong>空盘第一次接收那 100 GB，就可能留下这笔回写任务。</strong> GC 想拿回可写的空白块，回写想腾出高速缓存。固件可以把两件事放在一起做，但看到回写，不能就此断定盘里有很多失效页。</p>
+<h2 id="（2）巡检：很久没人读的那一页，谁知道它还好不好"><a href="#（2）巡检：很久没人读的那一页，谁知道它还好不好" class="headerlink" title="（2）巡检：很久没人读的那一页，谁知道它还好不好"></a>（2）巡检：很久没人读的那一页，谁知道它还好不好</h2><p>有个压缩包，你两年没打开过。主机一次都没来读，盘就少了一个了解这批数据现状的机会。</p>
+<p>支持后台巡检的固件可以主动挑一些页读出来，观察纠错用了多少力气。比如，同一批写入的数据，大部分页沿用原来的读电压就能解出来，某个块却越来越频繁地要换一组电压重读。这个块就值得再看一眼。</p>
+<p>巡检可以按计划分批扫，也可以优先看磨损较重、数据放得久的区域。读了一遍，确认余量还够，就可以停在这里。<strong>检查一页数据，并不意味着要重写这一页。</strong></p>
+<h2 id="（3）刷新：把还能读对的数据挪到新位置"><a href="#（3）刷新：把还能读对的数据挪到新位置" class="headerlink" title="（3）刷新：把还能读对的数据挪到新位置"></a>（3）刷新：把还能读对的数据挪到新位置</h2><p>假如巡检发现某些页已经很难读，重试之后还能纠回来，这时固件有一个选择：趁现在把正确的数据重新写到别处。</p>
+<p>主机看来，文件名、内容、修改时间都没变。颗粒那边却真的发生了编程。下次再来读这段逻辑地址，映射已经指向新位置。</p>
+<h2 id="（4）统计与日志：哪几笔账可以晚点记"><a href="#（4）统计与日志：哪几笔账可以晚点记" class="headerlink" title="（4）统计与日志：哪几笔账可以晚点记"></a>（4）统计与日志：哪几笔账可以晚点记</h2><p>主机写了多少数据、盘经历了多少次上电、温度有没有越过告警阈值，这些信息可以在健康日志里看到一部分。一个计数器加一，并不需要当场就往 NAND 写一整页。</p>
+<p>另一类记录就敏感得多。还是上面的 A，旧位置 P，新位置 Q。如果盘重启后只找得到 P，刚才写到 Q 的内容再完整，主机也读不着。</p>
+<p>所以有些固件会把映射变更记成日志，积累到一定程度再合并到一份新的检查点里。平时多做一点整理，重启时就能少回放一截日志。具体哪些记录必须先持久化，取决于盘对主机作出的写入承诺和掉电保护设计。</p>
+<figure><img src="/f2a7c305/idle-tasks.svg" class="" loading='lazy'><figcaption>看到主机写入量没变、颗粒写入量却增加，先别急着算 GC 搬了多少。缓存回写、刷新和元数据落盘都可能贡献这段增量。</figcaption></figure>
+
+<h1 id="二、放着不动的数据，为什么还要再写一遍"><a href="#二、放着不动的数据，为什么还要再写一遍" class="headerlink" title="二、放着不动的数据，为什么还要再写一遍"></a>二、放着不动的数据，为什么还要再写一遍</h1><p>说到刷新，很容易想起 DRAM。把这个印象带到 NAND 上，容易误会两件事：每隔固定时间就得把全盘刷一遍，以及通一下电就能把电荷补回去。</p>
+<p>先回到一颗 cell。</p>
+<h2 id="保持：读的时候，尺子还在原来的位置"><a href="#保持：读的时候，尺子还在原来的位置" class="headerlink" title="保持：读的时候，尺子还在原来的位置"></a>保持：读的时候，尺子还在原来的位置</h2><p>无论是浮栅还是电荷俘获结构，读 NAND 都绕不开阈值电压。写入时，颗粒把不同状态的 cell 放进各自的电压范围。读的时候，在相邻状态之间选一个参考电压，判断 cell 落在哪边。</p>
+<p>想象两群人站在操场上，中间画了一条线。刚站好时，两边都离线很远。时间久了，有人往线边挪，有人越过了线。你还拿原来那条线分队，就会分错几个人。</p>
+<p>真正麻烦的地方在于，各个状态的分布可能移动，也可能变宽，移动的幅度还不一样。把参考电压挪一挪，可以少判错一些。要是两边已经混到一起，怎么挪都免不了出错，剩下的就要交给 ECC。</p>
+<p>这也是为什么换一组读电压能救回数据，却不能让这批数据重新变年轻。<strong>读重试改的是判决位置，重新编程才给数据换了一次写入起点。</strong></p>
+<p>数据能放多久，跟擦写历史、存放温度、写入以来经过的时间都有关系。高温通常会加速保持退化，但拿「每升 10℃ 就减半」往所有颗粒、所有温区上套，算出来的日期用不了。</p>
+<h2 id="规格书里的三个月和一年，到底从哪天起算"><a href="#规格书里的三个月和一年，到底从哪天起算" class="headerlink" title="规格书里的三个月和一年，到底从哪天起算"></a>规格书里的三个月和一年，到底从哪天起算</h2><p>看 JEDEC JESD218 表 3 里的两组条件，注意把使用阶段和断电保存阶段分开：</p>
+<ul>
+<li><strong>客户端（Client）</strong>：使用条件为 40℃、每天通电 8 小时，断电保持条件为 30℃、1 年。</li>
+<li><strong>企业级（Enterprise）</strong>：使用条件为 55℃、每天通电 24 小时，断电保持条件为 40℃、3 个月。</li>
+</ul>
+<p>这张表讨论的是按规定负载写到额定耐久度后，盘在相应条件下还得满足的保持要求。拿一块刚拆封的企业盘，断电放到第 91 天会怎样？光看这张表，答不出来。</p>
+<p>再看两行温度。一个放在 30℃，另一个放在 40℃，连存放条件都不同。只抽出「一年」和「三个月」来给颗粒质量排座次，比较从一开始就偏了。</p>
+<p>还有人会问，家里那块存照片的移动 SSD，每隔几个月插上电脑通电十分钟，能不能重新开始计时？</p>
+<p>你能确认的只有盘上过电。它有没有巡检，选中了哪些块，哪些数据真的被重写过，单凭通电时长都看不出来。重要照片要留独立副本，定期读回、核对校验值，也要实际试过能否恢复。把盘插上去看一眼目录，只读到了很少一部分数据。</p>
+<h2 id="读干扰：明明读的是甲，为什么乙也要搬"><a href="#读干扰：明明读的是甲，为什么乙也要搬" class="headerlink" title="读干扰：明明读的是甲，为什么乙也要搬"></a>读干扰：明明读的是甲，为什么乙也要搬</h2><p>读一条 NAND 串里的目标页，需要让同一串上其他未选中的 cell 导通。为此，未选中字线上会加通过电压（Vpass）。反复施加这样的电压，可能让部分未选中 cell 的阈值发生偏移。</p>
+<p>假设一个块里放着两份数据。一份是每天反复访问的索引，另一份是很少有人打开的历史记录。历史记录自己没被点名读过几次，却可能反复经历选通邻居所需的电压。</p>
+<p>这就解释了一个固件设计上的细节：只给主机的每个文件记访问次数，找不到全部风险。主控更关心物理位置上发生了多少次阵列读。主机读命中缓存，可能根本没碰 NAND。一次主机读触发重试，又可能让阵列读好几次。后台巡检自己也要算进去。</p>
+<p>读次数可以用来触发检查或搬迁，常见说法是 read reclaim。门限还要结合颗粒特性、磨损和纠错余量来定。把若干万次读硬折算成一次擦除，会把两种不同的退化机制混到一起。</p>
+<figure><img src="/f2a7c305/refresh.svg" class="" loading='lazy'><figcaption>同一个冷页，既可能因为放得久而难读，也可能因为邻页频繁被读而受影响。排查时要同时看数据年龄和所在块的读历史。</figcaption></figure>
+
+<h2 id="搬走数据，旧块就得报废吗"><a href="#搬走数据，旧块就得报废吗" class="headerlink" title="搬走数据，旧块就得报废吗"></a>搬走数据，旧块就得报废吗</h2><p>先别给这个块判死刑。原来这一批数据读起来吃力，和这块 NAND 擦干净以后还能不能继续编程，是两个问题。</p>
+<p>以一次成功的刷新为例。固件读出旧页，必要时重试，纠错并校验。接下来写入新页，确认写入成功，再按自己的恢复协议更新映射。旧页失效后，等整个块里没有需要保留的有效数据了，才具备擦除条件。</p>
+<p>如果把数据搬走，擦除、编程和后续检查都正常，旧块仍可能回到空闲池。要是反复出现异常，或者擦除、编程失败，才需要按坏块管理策略进一步处理。看到一次纠错位数升高，直接把整个块永久隔离，备用空间很快就不够用了。</p>
+<p>这笔账在写放大里也能看见。假设一段时间里主机写了 100 GB，颗粒一共写了 130 GB，其中有 5 GB 来自刷新。按这个统计口径，写放大是 1.30，刷新贡献了其中的 0.05。巡检读了多少 GB，都不能直接加进分子。</p>
+<p>如果截取的那一段刚好是夜里，主机写入为零，颗粒仍然写了 5 GB 呢？分母为零，单独报这段的写放大就没有意义。记下后台写了多少，再把观察窗口拉长到包含前面的主机写入，会更有用。</p>
+<h1 id="三、主机的读请求来了，后台能马上让路吗"><a href="#三、主机的读请求来了，后台能马上让路吗" class="headerlink" title="三、主机的读请求来了，后台能马上让路吗"></a>三、主机的读请求来了，后台能马上让路吗</h1><p>假设你在写固件。现在有一条 4 KB 读请求，映射表查完了，数据在 die 3。偏偏 20 µs 之前，调度器刚给 die 3 上的同一个 LUN 发了一条后台编程命令。</p>
+<p>旁边 die 4 到 die 7 都闲着。能不能让它们帮忙？</p>
+<p>如果这份数据只在 die 3 上，别的 die 再闲也读不到它。写新数据时，固件可以在允许的范围里挑落点。读已有数据时，映射表已经把去处写好了。这就是为什么把一部分 die 圈给后台、另一部分留给前台，解决不了所有冲突。</p>
+<h2 id="一条读请求的等待时间"><a href="#一条读请求的等待时间" class="headerlink" title="一条读请求的等待时间"></a>一条读请求的等待时间</h2><p>做个简化。假设这次编程耗时 600 µs，读请求在编程开始后 20 µs 到达。先不考虑其他请求，假定目标资源必须串行使用，编程也不能暂停。那它在真正开始读之前，就得先等 580 µs。</p>
+<p>如果这条读本身只要 80 µs，从到达到完成就用了 660 µs。你去检查读电压，发现一次就读对了。查 ECC，解码也很快。拖慢它的那 580 µs，花在了<strong>等前一条命令做完</strong>上。</p>
+<p>有的 NAND 和控制器组合支持暂停编程或擦除，先服务符合条件的读，再恢复原操作。这里也有账要算。暂停要等到允许的位置，切换和恢复需要时间，还要满足器件对操作对象和次数的限制。假如编程只剩最后一点时间，等它自然结束可能更快。</p>
+<p>所以优先级能改变的是接下来先发谁。能不能把已经在做的事停下来，要看另一套条件。</p>
+<figure><img src="/f2a7c305/scheduler.svg" class="" loading='lazy'><figcaption>排查慢读时，把命令排队时间和 NAND 执行时间分开。只看读命令发出以后的 80 µs，会把最长的那段等待漏掉。</figcaption></figure>
+
+<h2 id="留多少时间给后台，先算空闲页够用多久"><a href="#留多少时间给后台，先算空闲页够用多久" class="headerlink" title="留多少时间给后台，先算空闲页够用多久"></a>留多少时间给后台，先算空闲页够用多久</h2><p>假设某个资源池里还剩 12 万个可写页。前台每秒消耗 3 万页，GC 扣掉搬迁开销后，每秒净补回 2 万页。</p>
+<p>每秒少 1 万页。照这个速度，12 秒以后就见底了。即便这 12 秒里 GC 一直在干活，写入照样会撞上悬崖。</p>
+<p>再往前想一步。假设池里还剩 4 万页时才开始加速回收，按当前净消耗速度，留给固件的反应时间只有 4 秒。要是刚好遇到前面说的乙块，搬半天只腾出一点位置，等看到写延迟飙升再加速，已经晚了。</p>
+<p>一个可以落地的做法是设置高低两个水位。空间掉到低水位，增加回收力度，必要时限制前台写入。等空间回到更高的水位，再放松限制。两个水位之间留一段距离，免得刚擦完一块就退出回收，接几笔写又重新进入。</p>
+<p>这里没有一个对所有盘都好用的后台比例。前台在消耗多少空间、候选块有多少有效页、哪些通道已经很忙，都会改变这笔账。哪怕整盘加起来还有不少空闲块，某个分配池先吃紧，落到它头上的请求也可能先变慢。</p>
+<h2 id="为什么队列刚空，主控还要等一等"><a href="#为什么队列刚空，主控还要等一等" class="headerlink" title="为什么队列刚空，主控还要等一等"></a>为什么队列刚空，主控还要等一等</h2><p>想象两种负载。一种是每隔 5 毫秒来一个小读，另一种是每分钟集中读一批文件，读完安静很久。你随便挑一个时刻看，两个队列都可能是空的。</p>
+<p>如果刚空下来就发一串长擦除，第一种负载很容易撞上后台。可要是一直等到几秒钟都没有请求才肯做事，第一种负载又可能让后台永远等不到机会。</p>
+<p>固件可以先趁短间隙做一点容易收尾的工作，观察近期请求间隔，再决定要不要增加并发。空间已经吃紧，或某批数据的纠错余量很小，就得提高这些任务的优先级，不能一直等用户去吃饭。</p>
+<p>空闲还有另一个去处：省电。笔记本上，尽快进入低功耗状态对续航有好处。每次队列一空就把所有通道叫起来搬数据，跑分也许恢复得快，电池却不一定乐意。</p>
+<h1 id="四、放一晚再测，究竟恢复了什么"><a href="#四、放一晚再测，究竟恢复了什么" class="headerlink" title="四、放一晚再测，究竟恢复了什么"></a>四、放一晚再测，究竟恢复了什么</h1><p>回到开头。你从外面回来，发现盘快了。第一件事，先看你测的是读还是写。</p>
+<p>再写一批数据，开头能维持高速的区间变长了，值得查 SLC 缓存有没有腾出来。再读原来那批数据，偶发的慢请求少了，值得查后台搬运和前台读的冲突有没有减少。两者可以同时发生，也可以只看到其中一个。</p>
+<p>还有一种情况，刚写完反而读得更快。新数据还在按 SLC 方式写入的区域，后面被搬到了 TLC 区，两次读取面对的页类型已经变了。只要再叠上系统页缓存，测出来的差距就更难解释。</p>
+<h2 id="怎么做一组能说明问题的对照"><a href="#怎么做一组能说明问题的对照" class="headerlink" title="怎么做一组能说明问题的对照"></a>怎么做一组能说明问题的对照</h2><p>我会先准备两份文件。一份只拿来读，提前写好，整个实验都不改它。另一份专门制造写入负载。把两份分开，能减少「刚写的数据换了落点」这件事对读测试的干扰。</p>
+<p>然后把测试分成三组。下面的时间和数据量只是为了让过程容易复现，可以按手里的盘调整。</p>
+<ul>
+<li><strong>基线组</strong>：机器保持唤醒，等温度和负载稳定，读那份固定文件。用 4 KB 随机读，队列深度设为 1，记录平均延迟、p99 和温度。</li>
+<li><strong>立即组</strong>：往另一份测试文件写 100 GB，完成刷盘后立刻跑同样的读测试。把第一分钟按时间拆开看，别只留整轮平均值。</li>
+<li><strong>等待组</strong>：重新准备相近的初始状态，重复同样的写入，保持机器唤醒、接电，等待半小时，再读那份固定文件。</li>
+</ul>
+<figure><img src="/f2a7c305/night-test.svg" class="" loading='lazy'><figcaption>固定读取一份没被覆盖的文件，可以少一个干扰项。若想知道刚写入的数据后来读得快不快，再单独做一轮读写同一文件的实验。</figcaption></figure>
+
+<p>这里有几个小地方会让实验白做。</p>
+<p>第一，读请求要真的到盘上。测试工具支持时可以用直接 I&#x2F;O 绕开系统页缓存，保持读地址范围、随机种子、并发数和测试时长一致。再对照设备层读计数。如果软件说读了几十 GB，设备层却几乎没动，先查缓存。</p>
+<p>第二，立即组和等待组最好独立跑。连着测半小时随机读，和让盘安静半小时，给固件的机会完全不同。每次都记下剩余空间、前一轮写了多少、起始温度。顺序也可以交换，多跑几轮，看看差异是不是跟着测试顺序走。</p>
+<p>第三，机器醒着，盘仍可能进入低功耗状态。合盖后还得看系统实际进入了什么睡眠状态，设备有没有持续供电。断电期间，主控没法继续搬数据。第二天醒来第一笔读，还可能把退出低功耗的时间一起算进去。</p>
+<p>如果等待组比立即组快，只能先说「在这组条件下，等待后读延迟降低了」。半小时里盘也凉了，单看这两组，分不清是后台变少了，还是散热起了作用。这个问题留到下一节。</p>
+<h2 id="为什么平均值没怎么动，p99-却变了"><a href="#为什么平均值没怎么动，p99-却变了" class="headerlink" title="为什么平均值没怎么动，p99 却变了"></a>为什么平均值没怎么动，p99 却变了</h2><p>拿刚才那条等了 580 µs 的读做个例子。假设总共发了 1 万次读，9800 次用时 80 µs，另外 200 次都用了 660 µs。</p>
+<p>平均延迟是 80 × 0.98 + 660 × 0.02 &#x3D; 91.6 µs，比原来的 80 µs 高了约 15%。把请求从快到慢排列，第 9900 个却已经落在慢的那一组，p99 是 660 µs。</p>
+<p>如果慢请求只剩 50 个呢？第 9900 个又落回 80 µs 那一组，p99 看着已经恢复了，第 9990 个仍然要等 660 µs。</p>
+<p>所以我会把请求总数、p99、p99.9 和延迟直方图一起留着。只抄一个百分位，很容易把「变得不那么频繁」看成「已经消失」。</p>
+<h2 id="静置后恢复，跟持续写稳态是两道题"><a href="#静置后恢复，跟持续写稳态是两道题" class="headerlink" title="静置后恢复，跟持续写稳态是两道题"></a>静置后恢复，跟持续写稳态是两道题</h2><p>有人会把盘放一晚，第二天一早测出的最高速度叫作稳态。换个问法就能看出问题：如果主机压根不给这块盘一晚上的空闲，连续不断地写，它每秒还能接住多少数据？</p>
+<p>这才是持续写测试想知道的事。此时 GC 可能非常忙，只要在指定负载下，消耗和回收大致平衡，性能仍然可能进入稳态。</p>
+<p>以 SNIA SSS PTS 2.0.1 的 IOPS 测试为例，先按测试要求做预处理，再用目标负载一轮轮跑。预处理里写了多少数据，和后面是否达到稳态，要分两步判断。不能写够两倍容量就直接宣布稳态，更不会因为写满了主机可见地址，就把厂商预留空间也写没了。</p>
+<p>看一组假设数据。某个跟踪项连续五轮的 IOPS 分别为 10800、10400、10000、9600、9200。平均值正好是 10000。</p>
+<ul>
+<li>看波动范围。最大值减最小值是 1600，占均值的 16%，小于 20%。</li>
+<li>再看趋势。五个点正好在一条直线上，每轮降 400，首尾隔了四个间距，拟合线两端相差 1600，占均值的 16%，超过 10% 的限制。</li>
+</ul>
+<p><strong>五轮都在均值附近，却一轮比一轮慢。</strong> 只检查第一项，就会把一个仍在下滑的过程当成稳态。</p>
+<figure><img src="/f2a7c305/steady-test.svg" class="" loading='lazy'><figcaption>右边把同样五个数字换了顺序，均值和极差一点没变，拟合线却走平了。对实际测试，还要逐一核对规范指定的跟踪项。</figcaption></figure>
+
+<p>把这五轮换成 9600、10800、10000、9200、10400，最小二乘拟合线的斜率恰好为零，首尾差也为零。这组数据就能通过这两项检查。做这个练习是为了看清时间顺序的价值，实际测试当然不能把采样顺序打乱。</p>
+<h1 id="五、同样是掉速，怎么查是不是温度墙"><a href="#五、同样是掉速，怎么查是不是温度墙" class="headerlink" title="五、同样是掉速，怎么查是不是温度墙"></a>五、同样是掉速，怎么查是不是温度墙</h1><p>持续写了一阵，速度突然掉下去。这个时刻有两件事可能碰到一起：高速缓存接近用完，主控也热起来了。你把测试停掉，等十分钟再跑，两件事又一起往回走。</p>
+<p>所以「歇一会儿又快了」这条证据，单独拿出来没法给温度定案。</p>
+<h2 id="先把三条记录放到同一根时间轴上"><a href="#先把三条记录放到同一根时间轴上" class="headerlink" title="先把三条记录放到同一根时间轴上"></a>先把三条记录放到同一根时间轴上</h2><p>第一条是每秒带宽，顺手累计到当前为止写了多少 GB。第二条是温度。第三条是设备能提供的热管理记录。三条都保留时间戳，最好能和负载启动的时刻对齐。</p>
+<p>NVMe 的 SMART &#x2F; Health Information 日志里，Composite Temperature 是设备给出的综合温度。它怎么计算由实现决定，不能一律当成最热那颗芯片的结温。设备还可能提供多个单独的温度读数，传感器编号和实际位置要查对应型号的资料。</p>
+<p>如果设备支持主机控制的热管理，还可以对比测试前后的热管理状态转换次数和累计时间。这些字段有适用条件，不能把计数没动解释为所有内部温控都没触发。温度告警累计时间和限速持续时间也别混用。</p>
+<p>温度升高时，控制器可以减少并发、放慢命令下发，或者调整工作频率。曲线可能出现台阶，也可能缓慢回落。具体在哪个温度开始动作，跟型号、功耗设置、传感器位置都有关系。</p>
+<h2 id="再跑一轮，只改散热"><a href="#再跑一轮，只改散热" class="headerlink" title="再跑一轮，只改散热"></a>再跑一轮，只改散热</h2><p>假设第一轮持续写，写到 100 GB 附近开始掉速。第二轮恢复相近的缓存和空间状态，起始温度尽量一致，把风量提高，其他设置都不动。</p>
+<p>如果第二轮温度明显低了，仍在差不多的累计写入量掉速，优先查缓存和回写。要是掉速点明显后移，同时热管理记录也跟着变化，温控参与的证据就更强。</p>
+<figure><img src="/f2a7c305/thermal.svg" class="" loading='lazy'><figcaption>如果加强散热后只剩第一次掉速，先把两个拐点分开查。一个可能跟写入量有关，另一个才跟温度有关。</figcaption></figure>
+
+<p>为什么横轴还要记累计写入量？假设第一轮平均每秒写 2 GB，第二轮每秒写 1 GB，同样写到 100 GB，前者用了 50 秒，后者用了 100 秒。只按秒数看，掉速点推迟了一倍。换成写入量，两个点却重叠了。</p>
+<p>即便重叠，也别急着把 100 GB 写成缓存容量。主机往里写的同时，固件可能一直在往外搬。假设开始时缓存还有 60 GB 空间，主机每秒写入 2 GB，后台每秒稳定搬出 0.8 GB，净占用每秒增加 1.2 GB。50 秒后缓存用完，主机正好写了 100 GB。</p>
+<p><strong>拐点前的累计写入量，是这段时间主机交进来的总量。</strong> 想从它反推缓存开始时有多大，还差一个后台搬出量。这又绕回了文章开头，盘里有多少活儿，看主机这一侧的进度条是看不全的。</p>
+<h1 id="六、结语：给跑分多留一行实验条件"><a href="#六、结语：给跑分多留一行实验条件" class="headerlink" title="六、结语：给跑分多留一行实验条件"></a>六、结语：给跑分多留一行实验条件</h1><p>下次有人发来两张跑分截图，问你为什么同一块盘昨天快、今天慢，先别急着让他升级固件。请他在每张图下面补一行：</p>
+<p><strong>测之前写了多少，等了多久，等的时候盘有没有电，测的是哪一段数据，掉速时温度多少。</strong></p>
+<p>如果还能多留一份东西，我会选带时间戳的原始记录。峰值告诉你这块盘一度能跑多快，曲线能让你回头找出从哪一秒开始，两次实验走上了不同的路。</p>
+<p>最后，回到逻辑地址 A。后台刚把它从 P 搬到 Q，新页已经写好，旧页还没擦，映射的更新只做到一半。就在这时，电没了。</p>
+<p>下次上电，主控凭什么知道该信哪一份？</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li>JEDEC JESD218《Solid-State Drive (SSD) Requirements and Endurance Test Method》，表 3。对照客户端和企业级的使用与断电保持条件。</li>
+<li><a target="_blank" rel="noopener" href="https://www.snia.org/sites/default/files/technical-work/pts/release/SNIA-SSS-PTS-2.0.1.pdf">SNIA SSS PTS 2.0.1</a>，IOPS 测试与稳态窗口判定。</li>
+<li>Cai 等，<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1805.02819">MLC NAND 的数据保持研究</a>。</li>
+<li>Cai 等，<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1805.03283">MLC NAND 的读干扰研究</a>。文中只借用机理，不套用实验颗粒的数值。</li>
+<li><a target="_blank" rel="noopener" href="https://www.usenix.org/conference/fast12/reducing-ssd-read-latency-nand-flash-program-and-erase-suspension">FAST ’12：Reducing SSD Read Latency via NAND Flash Program and Erase Suspension</a>，编程和擦除暂停对读延迟的影响。</li>
+<li><a target="_blank" rel="noopener" href="https://manpages.debian.org/experimental/libnvme-dev/nvme_smart_log-libnvme3.2.en.html">libnvme 的 nvme_smart_log 字段说明</a>，综合温度与热管理计数。</li>
+</ul>
+<hr>
+<p><strong>延伸阅读</strong></p>
+<ul>
+<li><a href="/3f8b6e21.html">为什么盘会越写越慢：GC、写悬崖与磨损均衡</a></li>
+<li><a href="/9e2d4b70.html">SLC 缓存：跑分很好看，写满就掉</a></li>
+<li><a href="/b5c8a143.html">一次读，为什么要读两次：读路径上的三道关</a></li>
+</ul>
+<p>我们下一篇见。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">固隅</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/f2a7c305.html">https://www.edison007.top/f2a7c305.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">固隅</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/SSD/">SSD</a><a class="post-meta__tags" href="/tags/%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1/">后台任务</a><a class="post-meta__tags" href="/tags/%E8%B0%83%E5%BA%A6/">调度</a><a class="post-meta__tags" href="/tags/%E6%B8%A9%E5%BA%A6/">温度</a></div><div class="post-share"><div class="social-share" data-image="/img/page/NandDeep/308%20Background.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关"><img class="cover" src="/img/page/NandDeep/307%20ReadPath.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">一次读，为什么要读两次：读路径上的三道关</div></div><div class="info-2"><div class="info-item-1">主机发一个 4 KB 读，盘里可能发生三件事：查映射、纠错、和后台巡检抢资源。任意一件不顺，延迟就翻倍甚至翻十倍。 这就是为什么读延迟是一条长尾分布，而不是一个固定值。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"><img class="cover" src="/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-22</div><div class="info-item-2">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</div></div><div class="info-2"><div class="info-item-1">面试、看规格书、听同事开会，卡住新人的常常不是原理，而是黑话。这篇把 NAND、SSD 和固件里的 100 条高频术语按六组排好：每条一句人话，配一张速查地图和一组易混词对照，适合收藏反查。</div></div></div></a><a class="pagination-related" href="/4e3f07d8.html" title="拆开一块 M.2 SSD：五样东西怎么串成一块盘"><img class="cover" src="/img/page/NandDeep/000%20%E4%B8%80%E5%9D%97M2.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">拆开一块 M.2 SSD：五样东西怎么串成一块盘</div></div><div class="info-2"><div class="info-item-1">学过 SSD 的人常有个怪现象：参数背了一堆，遇到「为什么这块盘写满就掉速」还是答不上来。原因不是知识不够，而是那些知识彼此没连上。这篇不给参数，只画一张地图。</div></div></div></a><a class="pagination-related" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img class="cover" src="/img/page/NandDeep/302%20Mapping.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</div></div><div class="info-2"><div class="info-item-1">NAND 不能原地改写，所以「改一个字节」在盘里等于「找一个新地方重写一遍」。这一层翻译由 FTL 负责，它的选择直接决定 了写放大、寿命和成本。三种映射怎么取舍，一个表项里到底存了什么，4 TB 的盘为什么需要 4 GB 的表——这篇算清楚。</div></div></div></a><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a><a class="pagination-related" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"><img class="cover" src="/img/page/NandDeep/304%20WA.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-19</div><div class="info-item-2">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</div></div><div class="info-2"><div class="info-item-1">主机写 1 GB，颗粒的编程量可能涨到 3 GB。这三倍不是 bug，是异地写和块擦除的必然结果。把三处来源拆开算， 你会发现写放大跟空间利用率几乎是一条反比曲线——这也是为什么留 20% 空闲、做冷热分离，比换更好的颗粒更管用。</div></div></div></a><a class="pagination-related" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉"><img class="cover" src="/img/page/NandDeep/306%20SLC.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-23</div><div class="info-item-2">SLC 缓存：跑分很好看，写满就掉</div></div><div class="info-2"><div class="info-item-1">把 TLC 的一部分当 SLC 用，写入速度能快上几倍——代价是数据迟早要「搬」到 TLC 区，搬的时候又写一遍。这篇算清 楚这笔账：缓存有多大、耗尽曲线长什么样、动态和静态有什么区别、为什么企业盘宁可不要这个加速。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">固隅</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">43</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临固隅，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E5%90%8C%E4%B8%80%E5%9D%97%E7%9B%98%EF%BC%8C%E5%93%AA%E6%AC%A1%E8%B7%91%E5%88%86%E7%AE%97%E6%95%B0%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">前言：同一块盘，哪次跑分算数？</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%BF%9B%E5%BA%A6%E6%9D%A1%E8%B5%B0%E5%AE%8C%EF%BC%8C%E7%9B%98%E9%87%8C%E8%BF%98%E5%89%A9%E5%A4%9A%E5%B0%91%E6%B4%BB%E5%84%BF"><span class="toc-number">2.</span> <span class="toc-text">一、进度条走完，盘里还剩多少活儿</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%EF%BC%881%EF%BC%89%E5%9B%9E%E6%94%B6%E7%A9%BA%E9%97%B4%EF%BC%9A%E6%96%B0%E5%86%99%E5%92%8C%E8%A6%86%E7%9B%96%E5%86%99%EF%BC%8C%E5%B7%AE%E5%9C%A8%E6%97%A7%E9%A1%B5"><span class="toc-number">2.1.</span> <span class="toc-text">（1）回收空间：新写和覆盖写，差在旧页</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%EF%BC%882%EF%BC%89%E5%B7%A1%E6%A3%80%EF%BC%9A%E5%BE%88%E4%B9%85%E6%B2%A1%E4%BA%BA%E8%AF%BB%E7%9A%84%E9%82%A3%E4%B8%80%E9%A1%B5%EF%BC%8C%E8%B0%81%E7%9F%A5%E9%81%93%E5%AE%83%E8%BF%98%E5%A5%BD%E4%B8%8D%E5%A5%BD"><span class="toc-number">2.2.</span> <span class="toc-text">（2）巡检：很久没人读的那一页，谁知道它还好不好</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%EF%BC%883%EF%BC%89%E5%88%B7%E6%96%B0%EF%BC%9A%E6%8A%8A%E8%BF%98%E8%83%BD%E8%AF%BB%E5%AF%B9%E7%9A%84%E6%95%B0%E6%8D%AE%E6%8C%AA%E5%88%B0%E6%96%B0%E4%BD%8D%E7%BD%AE"><span class="toc-number">2.3.</span> <span class="toc-text">（3）刷新：把还能读对的数据挪到新位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%EF%BC%884%EF%BC%89%E7%BB%9F%E8%AE%A1%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BC%9A%E5%93%AA%E5%87%A0%E7%AC%94%E8%B4%A6%E5%8F%AF%E4%BB%A5%E6%99%9A%E7%82%B9%E8%AE%B0"><span class="toc-number">2.4.</span> <span class="toc-text">（4）统计与日志：哪几笔账可以晚点记</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%94%BE%E7%9D%80%E4%B8%8D%E5%8A%A8%E7%9A%84%E6%95%B0%E6%8D%AE%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E5%86%8D%E5%86%99%E4%B8%80%E9%81%8D"><span class="toc-number">3.</span> <span class="toc-text">二、放着不动的数据，为什么还要再写一遍</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%9D%E6%8C%81%EF%BC%9A%E8%AF%BB%E7%9A%84%E6%97%B6%E5%80%99%EF%BC%8C%E5%B0%BA%E5%AD%90%E8%BF%98%E5%9C%A8%E5%8E%9F%E6%9D%A5%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">3.1.</span> <span class="toc-text">保持：读的时候，尺子还在原来的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%84%E6%A0%BC%E4%B9%A6%E9%87%8C%E7%9A%84%E4%B8%89%E4%B8%AA%E6%9C%88%E5%92%8C%E4%B8%80%E5%B9%B4%EF%BC%8C%E5%88%B0%E5%BA%95%E4%BB%8E%E5%93%AA%E5%A4%A9%E8%B5%B7%E7%AE%97"><span class="toc-number">3.2.</span> <span class="toc-text">规格书里的三个月和一年，到底从哪天起算</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E5%B9%B2%E6%89%B0%EF%BC%9A%E6%98%8E%E6%98%8E%E8%AF%BB%E7%9A%84%E6%98%AF%E7%94%B2%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B9%99%E4%B9%9F%E8%A6%81%E6%90%AC"><span class="toc-number">3.3.</span> <span class="toc-text">读干扰：明明读的是甲，为什么乙也要搬</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%AC%E8%B5%B0%E6%95%B0%E6%8D%AE%EF%BC%8C%E6%97%A7%E5%9D%97%E5%B0%B1%E5%BE%97%E6%8A%A5%E5%BA%9F%E5%90%97"><span class="toc-number">3.4.</span> <span class="toc-text">搬走数据，旧块就得报废吗</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%BB%E6%9C%BA%E7%9A%84%E8%AF%BB%E8%AF%B7%E6%B1%82%E6%9D%A5%E4%BA%86%EF%BC%8C%E5%90%8E%E5%8F%B0%E8%83%BD%E9%A9%AC%E4%B8%8A%E8%AE%A9%E8%B7%AF%E5%90%97"><span class="toc-number">4.</span> <span class="toc-text">三、主机的读请求来了，后台能马上让路吗</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%9D%A1%E8%AF%BB%E8%AF%B7%E6%B1%82%E7%9A%84%E7%AD%89%E5%BE%85%E6%97%B6%E9%97%B4"><span class="toc-number">4.1.</span> <span class="toc-text">一条读请求的等待时间</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%95%99%E5%A4%9A%E5%B0%91%E6%97%B6%E9%97%B4%E7%BB%99%E5%90%8E%E5%8F%B0%EF%BC%8C%E5%85%88%E7%AE%97%E7%A9%BA%E9%97%B2%E9%A1%B5%E5%A4%9F%E7%94%A8%E5%A4%9A%E4%B9%85"><span class="toc-number">4.2.</span> <span class="toc-text">留多少时间给后台，先算空闲页够用多久</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%98%9F%E5%88%97%E5%88%9A%E7%A9%BA%EF%BC%8C%E4%B8%BB%E6%8E%A7%E8%BF%98%E8%A6%81%E7%AD%89%E4%B8%80%E7%AD%89"><span class="toc-number">4.3.</span> <span class="toc-text">为什么队列刚空，主控还要等一等</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%94%BE%E4%B8%80%E6%99%9A%E5%86%8D%E6%B5%8B%EF%BC%8C%E7%A9%B6%E7%AB%9F%E6%81%A2%E5%A4%8D%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">5.</span> <span class="toc-text">四、放一晚再测，究竟恢复了什么</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E5%81%9A%E4%B8%80%E7%BB%84%E8%83%BD%E8%AF%B4%E6%98%8E%E9%97%AE%E9%A2%98%E7%9A%84%E5%AF%B9%E7%85%A7"><span class="toc-number">5.1.</span> <span class="toc-text">怎么做一组能说明问题的对照</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B9%B3%E5%9D%87%E5%80%BC%E6%B2%A1%E6%80%8E%E4%B9%88%E5%8A%A8%EF%BC%8Cp99-%E5%8D%B4%E5%8F%98%E4%BA%86"><span class="toc-number">5.2.</span> <span class="toc-text">为什么平均值没怎么动，p99 却变了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%99%E7%BD%AE%E5%90%8E%E6%81%A2%E5%A4%8D%EF%BC%8C%E8%B7%9F%E6%8C%81%E7%BB%AD%E5%86%99%E7%A8%B3%E6%80%81%E6%98%AF%E4%B8%A4%E9%81%93%E9%A2%98"><span class="toc-number">5.3.</span> <span class="toc-text">静置后恢复，跟持续写稳态是两道题</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%90%8C%E6%A0%B7%E6%98%AF%E6%8E%89%E9%80%9F%EF%BC%8C%E6%80%8E%E4%B9%88%E6%9F%A5%E6%98%AF%E4%B8%8D%E6%98%AF%E6%B8%A9%E5%BA%A6%E5%A2%99"><span class="toc-number">6.</span> <span class="toc-text">五、同样是掉速，怎么查是不是温度墙</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%8A%8A%E4%B8%89%E6%9D%A1%E8%AE%B0%E5%BD%95%E6%94%BE%E5%88%B0%E5%90%8C%E4%B8%80%E6%A0%B9%E6%97%B6%E9%97%B4%E8%BD%B4%E4%B8%8A"><span class="toc-number">6.1.</span> <span class="toc-text">先把三条记录放到同一根时间轴上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%8D%E8%B7%91%E4%B8%80%E8%BD%AE%EF%BC%8C%E5%8F%AA%E6%94%B9%E6%95%A3%E7%83%AD"><span class="toc-number">6.2.</span> <span class="toc-text">再跑一轮，只改散热</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%BB%93%E8%AF%AD%EF%BC%9A%E7%BB%99%E8%B7%91%E5%88%86%E5%A4%9A%E7%95%99%E4%B8%80%E8%A1%8C%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6"><span class="toc-number">7.</span> <span class="toc-text">六、结语：给跑分多留一行实验条件</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"><img src="/img/page/NandDeep/308%20Background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"/ loading='lazy'></a><div class="content"><a class="title" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</a><time datetime="2026-12-26T02:00:00.000Z" title="发表于 2026-12-26 10:00:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关"><img src="/img/page/NandDeep/307%20ReadPath.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一次读，为什么要读两次：读路径上的三道关"/ loading='lazy'></a><div class="content"><a class="title" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关">一次读，为什么要读两次：读路径上的三道关</a><time datetime="2026-12-24T02:00:00.000Z" title="发表于 2026-12-24 10:00:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉"><img src="/img/page/NandDeep/306%20SLC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SLC 缓存：跑分很好看，写满就掉"/ loading='lazy'></a><div class="content"><a class="title" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉">SLC 缓存：跑分很好看，写满就掉</a><time datetime="2026-12-23T02:00:00.000Z" title="发表于 2026-12-23 10:00:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"><img src="/img/page/StorageSlang/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"/ loading='lazy'></a><div class="content"><a class="title" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</a><time datetime="2026-12-22T02:00:00.000Z" title="发表于 2026-12-22 10:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡"><img src="/img/page/NandDeep/305%20GC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="为什么盘会越写越慢：GC、写悬崖与磨损均衡"/ loading='lazy'></a><div class="content"><a class="title" href="/3f8b6e21.html" title="为什么盘会越写越慢：GC、写悬崖与磨损均衡">为什么盘会越写越慢：GC、写悬崖与磨损均衡</a><time datetime="2026-12-20T02:00:00.000Z" title="发表于 2026-12-20 10:00:00">2026-12-20</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 固隅</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

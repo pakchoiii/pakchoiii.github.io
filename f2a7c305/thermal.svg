@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 378" width="880" height="378">
+  <rect width="880" height="378" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">加强散热后，哪个拐点还在？</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">同一负载、相近初始状态，按累计写入量对齐  ·  示意曲线</text>
+  <line x1="108" y1="290" x2="820" y2="290" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="108" y1="290" x2="108" y2="119" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="88" y="133" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#334155">带宽</text>
+  <text x="820" y="319" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#334155">累计写入量 →</text>
+  <path d="M108 148 H360 V210 H590 V268 H810" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 148 H360 V210 H810" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+  <line x1="360" y1="138" x2="360" y2="290" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="360" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#334155">两轮都掉速</text>
+  <line x1="590" y1="138" x2="590" y2="290" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <text x="590" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#334155">只有原风量继续掉速</text>
+  <text x="360" y="319" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#334155">100 GB</text>
+  <text x="805" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="end" fill="#2563eb">提高风量</text>
+  <text x="805" y="254" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="end" fill="#ea580c">原风量</text>
+  <text x="440" y="364" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#334155">第一处优先查缓存和回写，第二处结合温度与热管理记录继续查。</text>
+</svg>

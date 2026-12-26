@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="880" height="320" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">刷新时，逻辑地址 A 没变</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">简化示意：先让新副本可用，再让旧副本失效</text>
+  <rect x="40" y="118" width="224" height="94" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="152.0" y="159.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">读旧页 P</text>
+  <text x="152.0" y="182.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#1e40af">重试、纠错、校验</text>
+  <rect x="328" y="118" width="224" height="94" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="440.0" y="159.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">写新页 Q</text>
+  <text x="440.0" y="182.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#9a3412">确认写入成功</text>
+  <line x1="273" y1="165" x2="319" y2="165" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr0)"/>
+  <rect x="616" y="118" width="224" height="94" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="728.0" y="159.81" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#1e293b">更新映射</text>
+  <text x="728.0" y="182.01" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="middle" fill="#115e59">A 从指向 P 改为指向 Q</text>
+  <line x1="561" y1="165" x2="607" y2="165" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr1)"/>
+  <text x="440" y="255" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" text-anchor="middle" fill="#2563eb">旧页 P 失效  ≠  旧块立即擦除  ≠  旧块报废</text>
+  <text x="440" y="306" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#334155">旧块里如果还有其他有效页，就要等它们也有了去处。</text>
+</svg>
