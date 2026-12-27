@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白 | 固隅</title><meta name="author" content="固隅"><meta name="copyright" content="固隅"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="1 TB 为什么只显示 931？100 万 IOPS 等于多少 MB&#x2F;s？600 TBW 每天写 100 GB，能写几年？30 条存储公式分成六组，每条带算例，文末附速查表。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白">
+<meta property="og:url" content="https://www.edison007.top/514d986d.html">
+<meta property="og:site_name" content="固隅">
+<meta property="og:description" content="1 TB 为什么只显示 931？100 万 IOPS 等于多少 MB&#x2F;s？600 TBW 每天写 100 GB，能写几年？30 条存储公式分成六组，每条带算例，文末附速查表。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp">
+<meta property="article:published_time" content="2026-12-27T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T02:53:49.552Z">
+<meta property="article:author" content="固隅">
+<meta property="article:tag" content="SSD">
+<meta property="article:tag" content="NAND">
+<meta property="article:tag" content="存储">
+<meta property="article:tag" content="IOPS">
+<meta property="article:tag" content="TBW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白",
+  "url": "https://www.edison007.top/514d986d.html",
+  "image": "https://www.edison007.top/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp",
+  "datePublished": "2026-12-27T02:00:00.000Z",
+  "dateModified": "2026-12-27T02:53:49.552Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "固隅",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/514d986d.html"><link rel="preload" as="image" href="/img/page/StorageHandbook/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">44</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">56</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/StorageHandbook/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">固隅</span></a><a class="nav-page-title" href="/"><span class="site-name">存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T02:00:00.000Z" title="发表于 2026-12-27 10:00:00">2026-12-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T02:53:49.552Z" title="更新于 2026-12-27 10:53:49">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%98%E5%82%A8%E5%85%A5%E9%97%A8%E6%89%8B%E5%86%8C/">存储入门手册</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">5777</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>20分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 ONFI、PCIe 等公开标准，以及公开的 NVMe 字段说明、工具文档和厂商技术资料整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：算了三遍，还是差了-2904-MB-s"><a href="#前言：算了三遍，还是差了-2904-MB-s" class="headerlink" title="前言：算了三遍，还是差了 2904 MB&#x2F;s"></a>前言：算了三遍，还是差了 2904 MB&#x2F;s</h1><p>假设你在挑一块 SSD，详情页上有两行小字。</p>
+<ul>
+<li>顺序读，128 KiB，最高 <strong>7000 MB&#x2F;s</strong>。</li>
+<li>随机读，4 KiB，最高 <strong>100 万 IOPS</strong>。</li>
+</ul>
+<p>《存储黑话 100 条》里讲过，IOPS 是一秒钟做多少次读写。你掏出手机，按了几下计算器。</p>
+<p>一次读 4 KiB，也就是 4096 字节。一秒读 100 万次，刚好 <strong>4096 MB&#x2F;s</strong>。</p>
+<blockquote>
+<p>同一块盘，7000 减掉 4096，差了 2904 MB&#x2F;s。损耗有这么大？</p>
+</blockquote>
+<p>把手指往左挪一点，看看这两行数字前面写的是什么。</p>
+<p>第一行一次拿 128 KiB，挨着读。第二行一次拿 4 KiB，跳着读。光是每次拿的数据量，前者就是后者的 32 倍。你把第二行从「每秒多少次」换成了「每秒多少字节」，它依然是第二行。</p>
+<p><strong>单位换过来了，活儿没换。</strong> 这 2904 MB&#x2F;s 的差值，算不出接口上损耗了多少。</p>
+<p>存储这行有意思的地方就在这儿。乘除法小学就学过，难的是知道规格书上哪两个数能放在一起乘，哪两个数放在一起，按完计算器还得把结果删掉。</p>
+<h1 id="怎么用这篇"><a href="#怎么用这篇" class="headerlink" title="怎么用这篇"></a>怎么用这篇</h1><ul>
+<li><strong>刚买了盘</strong>，先看 001 和 003。一个管电脑怎么显示，一个管盘到底交给了你多少字节。</li>
+<li><strong>正在看跑分</strong>，翻到 015–020。把测试里的块大小、队列深度和延迟放到一起看。</li>
+<li><strong>想知道旧盘写了多少</strong>，直接看 025–030。找一张健康信息截图，跟着算就行。</li>
+</ul>
+<p>先约定一下，KB、MB、GB、TB 每往上一级乘 1000，KiB、MiB、GiB、TiB 每往上一级乘 1024。看到「向上取整」，有零头就再算一份。</p>
+<p>下面 30 条分六组。组内有些数字会接着用，换例子时会重新说条件。文中的盘、报价和跑分都是举例，别拿去对型号。</p>
+<figure><img src="/514d986d/formula-map.svg" class="" loading='lazy'><figcaption>查跑分时，最好把左边的测试项目和右边的成绩一起截下来。只留数字，往往就丢了算式里最要紧的那个条件。</figcaption></figure>
+
+<h1 id="一、容量与单位：说好的-1-TB-呢（001–005，5-条）"><a href="#一、容量与单位：说好的-1-TB-呢（001–005，5-条）" class="headerlink" title="一、容量与单位：说好的 1 TB 呢（001–005，5 条）"></a>一、容量与单位：说好的 1 TB 呢（001–005，5 条）</h1><p>新盘到手，先别急着分区。看一眼包装盒，再看一眼电脑里的容量，很多人的第一笔账就对不上了。</p>
+<p><strong>001｜1 TB 怎么变成了 931？</strong></p>
+<p>按 GiB 显示的数值 &#x3D; 总字节数 ÷ 1024³。</p>
+<p>包装盒上 1 TB 是 1,000,000,000,000 字节。拿它除以 1,073,741,824，约等于 <strong>931.32 GiB</strong>。有些界面按这个算法算，后面仍然写着 GB。</p>
+<p>你要是怀疑少给了容量，先展开属性，看括号里那串最长的字节数。换个单位就能解释的差额，别先算到 SSD 厂家头上。分区、格式化以后还能放多少文件，另算。</p>
+<p><strong>002｜一颗 1 Tb 的 NAND，能装 1 TB 吗？</strong></p>
+<p>字节数 &#x3D; 比特数 ÷ 8。</p>
+<p>小写 b 是 bit，大写 B 是 Byte。按十进制前缀，1 Tb 是 1000 Gb，除以 8 得 <strong>125 GB</strong>。如果颗粒手册明写的是 2 的 40 次方个 bit，除以 8 就得到 2 的 37 次方个字节，也就是 <strong>128 GiB</strong>。看颗粒容量，大小写和前缀怎么定义，两样都得看。</p>
+<p><strong>003｜盘到底报给电脑多少字节？</strong></p>
+<p>逻辑容量 &#x3D; 逻辑块总数 × 每个逻辑块的数据字节数。</p>
+<p>假设一块 NVMe 盘只划了一个命名空间，里面有 1,953,125,000 个逻辑块，每块 512 B。两数一乘，正好是 1,000,000,000,000 B，和包装盒对上了。</p>
+<p>有个容易错一格的地方。NVMe 的 NSZE 字段给的是块数，可以直接乘。要是工具给你的是最后一个逻辑块的编号，得先加 1。跟一排座位从 0 号编到 9 号，一共坐了 10 个人一样。</p>
+<p><strong>004｜一个 1 字节的小文件，怎么占了 4 KiB？</strong></p>
+<p>分配空间 &#x3D; 向上取整（文件大小 ÷ 分配单元大小）× 分配单元大小。</p>
+<p>假设文件系统按 4 KiB 一份分空间，普通文件的数据单独占用整份，先不算目录和元数据。写 1 B 占一份，写到 4096 B 还占一份。再敲一个英文字母，变成 4097 B，得领第二份，一共 <strong>8 KiB</strong>。</p>
+<p>有的文件系统能把很小的内容直接塞进文件记录里，或者支持压缩、稀疏文件。遇到这些情况，要看实际分配方式。</p>
+<p><strong>005｜两块盘差 300 块钱，哪块更划算？</strong></p>
+<p>每 TB 价格 &#x3D; 到手价 ÷ 标称容量（TB）。</p>
+<p>假设同系列 1 TB 卖 499 元，2 TB 卖 799 元。前者每 TB 499 元，后者每 TB <strong>399.5 元</strong>。多出的那 1 TB 花了 300 元，摊到整块盘上，每 TB 省了 99.5 元。一个算多掏多少钱，一个算平均单价，下单前可以都看一眼。</p>
+<h1 id="二、NAND-组织：拆开看，容量怎么算（006–009，4-条）"><a href="#二、NAND-组织：拆开看，容量怎么算（006–009，4-条）" class="headerlink" title="二、NAND 组织：拆开看，容量怎么算（006–009，4 条）"></a>二、NAND 组织：拆开看，容量怎么算（006–009，4 条）</h1><p>同事给你一页颗粒手册，让你算这颗 NAND 有多大。纸上有 Page、Block、Plane、LUN，还写着 TLC。看见一个数就往上乘，很容易算出一颗大得离谱的颗粒。</p>
+<p><strong>006｜TLC 一个单元存 3 个 bit，为什么图上有 8 座小山？</strong></p>
+<p>状态数 &#x3D; 2 的 n 次方，n 是一个存储单元里放的比特数。</p>
+<p>3 个 bit，从 000 排到 111，一共 <strong>8 种</strong>组合。TLC 得让读电路分清这 8 种状态。换成 4 个 bit 的 QLC，就是 16 种。图上每座小山，画的是落在同一种状态里的一群单元。</p>
+<p><strong>007｜擦掉一个 Block，动了多少数据空间？</strong></p>
+<p>每块主区容量 &#x3D; 每页主区字节数 × 每块页数。</p>
+<p>假设每页能放 16 KiB 数据，一个块有 768 页。16 KiB × 768 &#x3D; <strong>12 MiB</strong>。擦除以块为单位，哪怕你只想腾出其中一页，也得先想办法安顿好块里还要留的数据。</p>
+<p><strong>008｜从一个 Block 算到一颗 NAND，Plane 乘不乘？</strong></p>
+<p>一颗封装的主区总容量 &#x3D; 每块主区容量 × 每个 LUN 的块数 × 封装内的 LUN 总数。</p>
+<p>沿用上面的 12 MiB。假设一颗封装里有 4 个逻辑单元（LUN），每个 LUN 共 4096 个块。12 MiB × 4096 × 4 &#x3D; <strong>192 GiB</strong>。这里按全部列出的块算，没扣坏块和预留空间。</p>
+<p>再往下读，发现每个 LUN 有 4 个 Plane，每个 Plane 有 1024 个块。还乘 4 吗？拿笔在 4096 下面画条线。<strong>1024 × 4 就是刚才的 4096。</strong> 同样，页数已经按 TLC 的数据页给全了，也别再乘 3。</p>
+<p><strong>009｜一页还有 2 KiB 备用区，算容量时放哪儿？</strong></p>
+<p>备用区相对主区的比例 &#x3D; 备用区字节数 ÷ 主区字节数 × 100%。</p>
+<p>假设刚才的 16 KiB 主区旁边还有 2 KiB 备用区（OOB），2 ÷ 16 &#x3D; <strong>12.5%</strong>。这里可以放纠错校验和管理信息。要是同事算出 11.1%，先看看他是不是拿 2 除以了整页的 18。分母换了，他算的是备用区占整页的比例。</p>
+<h1 id="三、接口与带宽：一路过来，谁限了速（010–014，5-条）"><a href="#三、接口与带宽：一路过来，谁限了速（010–014，5-条）" class="headerlink" title="三、接口与带宽：一路过来，谁限了速（010–014，5 条）"></a>三、接口与带宽：一路过来，谁限了速（010–014，5 条）</h1><p>把一块 SSD 装进移动硬盘盒，插上电脑。盘没换，昨天装在主板上能跑好几千 MB&#x2F;s，今天拷文件只剩一千出头。先看看这一路经过了哪些接口。</p>
+<p><strong>010｜NAND 接口写着 1600 MT&#x2F;s，一秒能传多少字节？</strong></p>
+<p>理论带宽（MB&#x2F;s）&#x3D; 传输速率（MT&#x2F;s）× 每次传输的位数 ÷ 8。</p>
+<p>拿一条 8 位宽的 NAND 通道举例。每次传 8 个 bit，刚好 1 B。1600 × 8 ÷ 8 &#x3D; <strong>1600 MB&#x2F;s</strong>。两个数恰好一样，靠的是这 8 根数据线。MT&#x2F;s 已经把传输次数算进去了，看到双沿传输，别再乘 2。</p>
+<p><strong>011｜PCIe 5.0 ×4 的 15.75 GB&#x2F;s 是怎么算出来的？</strong></p>
+<p>单向带宽（GB&#x2F;s）&#x3D; 每条通道的速率（GT&#x2F;s）× 通道数 × 128 ÷ 130 ÷ 8。这条简式用在 PCIe 3.0 到 5.0 的相应速率上。</p>
+<p>PCIe 5.0 每条通道 32 GT&#x2F;s，四条一起走，32 × 4 × 128 ÷ 130 ÷ 8 ≈ <strong>15.75 GB&#x2F;s</strong>。中间那一步扣了线路编码开销，后面还要传包头等信息。要估一次顺序读能有多快，别把反方向的带宽也加进来。</p>
+<p><strong>012｜跑到 7000 MB&#x2F;s，算把接口用满了吗？</strong></p>
+<p>带宽利用率 &#x3D; 同方向的数据吞吐量 ÷ 选定的带宽上限 × 100%。</p>
+<p>换成 PCIe 4.0 ×4，每条 16 GT&#x2F;s，照上条算出单向约 7.877 GB&#x2F;s。假设开头那块盘就插在这个口上，顺序读到 7 GB&#x2F;s，7 ÷ 7.877 ≈ <strong>88.9%</strong>。剩下的那部分里，协议、主控、闪存和测试方式各占多少，单靠这个百分数分不出来。</p>
+<p><strong>013｜装进硬盘盒，速度先看谁？</strong></p>
+<p>持续拷贝的理论上限 &#x3D; 源盘读取、传输路径、目标盘写入这几项上限里的最小值。</p>
+<p>假设源盘能持续读 3 GB&#x2F;s，目标盘能持续写 2 GB&#x2F;s，中间要过一个标称 10 Gb&#x2F;s 的接口。光把 bit 换成 Byte，这个口就只剩 <strong>1.25 GB&#x2F;s</strong> 的上限，还没扣协议开销。此时把源盘换成 7 GB&#x2F;s 的，文件照样要过这个口。</p>
+<p><strong>014｜拷完 100 GB，够不够去泡杯茶？</strong></p>
+<p>传输时间 &#x3D; 数据量 ÷ 平均传输速度。</p>
+<p>按上条的 1.25 GB&#x2F;s 顶格算，100 ÷ 1.25 &#x3D; <strong>80 秒</strong>，这是理想下限。要是整趟平均只有 800 MB&#x2F;s，100,000 ÷ 800 &#x3D; <strong>125 秒</strong>。进度条刚弹出来那一刻显示的速度，能不能管到最后一秒？看第 020 条。</p>
+<h1 id="四、跑分与时延：100-万-IOPS-到底有多快（015–020，6-条）"><a href="#四、跑分与时延：100-万-IOPS-到底有多快（015–020，6-条）" class="headerlink" title="四、跑分与时延：100 万 IOPS 到底有多快（015–020，6 条）"></a>四、跑分与时延：100 万 IOPS 到底有多快（015–020，6 条）</h1><p>回到开头那两行字。先把 7000 MB&#x2F;s 那一行遮住，只看 4 KiB 随机读。假设测试工具给了你一份记录，里面有每笔请求的大小、发出时间和完成时间。下面这几个数，自己就能算。</p>
+<p><strong>015｜IOPS 数的是发出去的，还是做完的？</strong></p>
+<p>IOPS &#x3D; 统计期间完成的 I&#x2F;O 次数 ÷ 统计秒数。</p>
+<p>10 秒钟做完 1000 万次读取，平均就是 <strong>100 万 IOPS</strong>。计时结束时还有 32 笔在路上，留给下一段时间数。每笔读多大，单看 IOPS 还不知道。</p>
+<p><strong>016｜100 万 IOPS 等于多少 MB&#x2F;s？</strong></p>
+<p>吞吐量（MB&#x2F;s）&#x3D; IOPS × 平均每次 I&#x2F;O 的字节数 ÷ 1,000,000。</p>
+<p>每笔都是 4 KiB，就拿 1,000,000 × 4096 ÷ 1,000,000，得到 <strong>4096 MB&#x2F;s</strong>。要是工具显示 3906.25 MiB&#x2F;s，别急着重跑，把每秒的字节数除以 1024²，正好对上。</p>
+<p>顺手把开头遮住的那行放出来。128 KiB 顺序读要跑到 7000 MB&#x2F;s，每秒只要完成约 <strong>5.34 万次</strong>读取。怎么次数少了这么多，搬的东西反而更多？它一趟拿得多。</p>
+<p><strong>017｜一会儿读 4 KiB，一会儿读 128 KiB，拿哪个数去乘？</strong></p>
+<p>平均每笔大小 &#x3D; 各类请求的大小分别乘以各自的笔数占比，再相加。</p>
+<p>十笔里九笔读 4 KiB，一笔读 128 KiB，平均每笔是（9 × 4 + 128）÷ 10 &#x3D; <strong>16.4 KiB</strong>。按笔数看，小请求占九成。按字节看，那一笔大请求就搬走了 128 ÷ 164 ≈ 78% 的数据。下次听到「九成是小读」，可以追问一句，按什么数的？</p>
+<p><strong>018｜100 万 IOPS，是不是每次读只用 1 微秒？</strong></p>
+<p>平均响应时间（秒）&#x3D; 平均在途请求数 ÷ IOPS。这是排队论里的利特尔法则（Little’s Law），用在稳定运行的一段时间里，三项都从同一个位置统计。</p>
+<p>假设平均有 32 笔请求已经发出、还没回来。32 ÷ 1,000,000 秒 &#x3D; <strong>32 微秒</strong>。那 1 微秒呢？那是平均隔多久有一笔完成。</p>
+<p>想象食堂里开了好几个窗口。平均每秒有一个人端着饭离开，你从排队到端走自己的那份饭，完全可能花了半分钟。</p>
+<p>还有个坑。测试工具里填的队列深度（QD）是希望同时挂多少笔，实际平均挂了多少笔，要看运行记录。别把设置里的 32 直接抄进来。</p>
+<p><strong>019｜平均只等 32 微秒，怎么偶尔还是卡一下？</strong></p>
+<p>按最近秩法算 P99 的位置 &#x3D; 向上取整（样本数 × 0.99）。把耗时从小到大排，从第 1 笔开始数。</p>
+<p>另拿 1 万笔请求，排在第 <strong>9900</strong> 位的耗时就是这种算法下的 P99。假如这一笔用了 200 微秒，说明至少 99% 的请求在 200 微秒内完成。排在它后面的 100 笔，最慢那笔等了多久？还得往后翻。工具如果按直方图分桶，读出来的数会有精度差别。</p>
+<p><strong>020｜前半程 5 GB&#x2F;s，后半程 1 GB&#x2F;s，平均 3 GB&#x2F;s？</strong></p>
+<p>全程平均速度 &#x3D; 总数据量 ÷ 各段耗时之和。</p>
+<p>假设连续写 200 GB，前 100 GB 还在高速缓存里，花 100 ÷ 5 &#x3D; 20 秒。后 100 GB 掉到 1 GB&#x2F;s，花了 100 秒。全程 200 ÷（20 + 100）≈ <strong>1.67 GB&#x2F;s</strong>。</p>
+<p>想让 3 GB&#x2F;s 这个答案成立也简单。让它先按 5 GB&#x2F;s 写 60 秒，再按 1 GB&#x2F;s 写 60 秒。两段时间一样长，才可以把这两个速度直接加起来除以 2。</p>
+<h1 id="五、空间与写放大：我只写了-100-GB，盘里忙了多少（021–024，4-条）"><a href="#五、空间与写放大：我只写了-100-GB，盘里忙了多少（021–024，4-条）" class="headerlink" title="五、空间与写放大：我只写了 100 GB，盘里忙了多少（021–024，4 条）"></a>五、空间与写放大：我只写了 100 GB，盘里忙了多少（021–024，4 条）</h1><p>刚才一直站在电脑这边数。换到 SSD 主控那边，同一笔写入还得记地址、搬旧数据、腾空块。于是有了下面几笔账。</p>
+<p><strong>021｜多留了 100 GB 空间，OP 是百分之几？</strong></p>
+<p>按用户容量作分母，OP 比例 &#x3D;（物理容量 − 用户容量）÷ 用户容量 × 100%。</p>
+<p>举个只考虑预留空间的例子。主区总共 1100 GB，给主机用 1000 GB，剩下 100 GB，按这个口径算是 <strong>10%</strong>。如果表上写 9.09%，它可能用的是 1100 GB 作分母。</p>
+<p>记得第 001 条的 931 吗？1 TB 和 931.32 GiB 说的是同一份容量，拿 1000 减 931，算不出厂家留了多少 OP。</p>
+<p><strong>022｜一块 1 TB 的盘，光记地址就得花多少内存？</strong></p>
+<p>完整映射表大小 &#x3D; 向上取整（用户容量 ÷ 映射粒度）× 每条表项大小。</p>
+<p>主控要记住每一小段逻辑地址现在落在哪儿。假设每 4 KiB 记一条，每条 4 B。1,000,000,000,000 ÷ 4096 × 4 &#x3D; <strong>976,562,500 B</strong>，约 931 MiB。粒度改成 16 KiB，表就缩到约四分之一。</p>
+<p>算出来的是整张表摊开的大小。主控可以只把常用的那部分放进内存，拆盘时找不到这么大的 DRAM 也说得通。</p>
+<p><strong>023｜主机写 100 GB，闪存写 250 GB，写放大是多少？</strong></p>
+<p>写放大系数（WAF）&#x3D; 同一段时间内 NAND 写入量 ÷ 主机写入量。</p>
+<p>假设开始前和结束后各读一次计数器，两边做差，算出主机多写了 100 GB，NAND 多写了 250 GB。250 ÷ 100 &#x3D; <strong>2.5</strong>。至于多出来的 150 GB 里有多少是回收搬迁，有多少是缓存回写，得接着查。</p>
+<p>有些盘只给你看主机写入量。只有这一个数，哪怕精确到字节，也算不出写放大。测试结束后如果后台还在搬，什么时候读第二次计数器也会影响结果。</p>
+<p><strong>024｜回收一个 768 页的块，能多出 768 页吗？</strong></p>
+<p>净腾出的页数 &#x3D; 整块页数 − 还要搬走的有效页数。</p>
+<p>假设第 007 条那个块已经写满，里面还有 576 页有效数据。垃圾回收（GC）先占用别处的 576 个空页，才敢把旧块擦掉。旧块多出 768 个空页，整盘净增 <strong>192 页</strong>，按每页 16 KiB 算就是 3 MiB。</p>
+<p>为了多接下 3 MiB 新数据，光搬家就写了 9 MiB。第 023 条里多出来的写入，有一部分就是这么来的。</p>
+<h1 id="六、耐久度：每天写-100-GB，600-TBW-能写几年（025–030，6-条）"><a href="#六、耐久度：每天写-100-GB，600-TBW-能写几年（025–030，6-条）" class="headerlink" title="六、耐久度：每天写 100 GB，600 TBW 能写几年（025–030，6 条）"></a>六、耐久度：每天写 100 GB，600 TBW 能写几年（025–030，6 条）</h1><p>假设你看中一块二手 NVMe SSD。容量 1 TB，标称 600 TBW，原厂保修期按 5 年举例。这里的 600 TBW 指额定的主机写入总量，已经按主机这一侧算了，别拿第 023 条的写放大再除一遍。卖家截了一张图，上面写着「主机写入 120 TB」。</p>
+<p>买回来打算每天写 100 GB。用到第五年，写入量会不会超？先顺着这张图算一遍。</p>
+<p><strong>025｜健康信息里一长串 Data Units Written 怎么读？</strong></p>
+<p>主机写入字节数 ≈ NVMe 的 Data Units Written 原始计数 × 1000 × 512。</p>
+<p>假设原始计数转成十进制是 234,375,000。乘以 512,000 B，得到 120,000,000,000,000 B，约 <strong>120 TB</strong>。这个字段按千个 512 B 单位向上取整，盘格式化成 4 KiB 逻辑块也照这个单位报。</p>
+<p>如果软件已经替你显示成 120 TB，就停手。再乘一遍，就把写入量放大了 51.2 万倍。</p>
+<p><strong>026｜怎么知道自己每天到底写多少？</strong></p>
+<p>日均主机写入量 &#x3D;（期末累计写入量 − 期初累计写入量）÷ 实际经过的天数。</p>
+<p>给自己正在用的盘截两次图。周一早上 9 点是 38.0 TB，下周一早上 9 点是 38.7 TB。七天多了 0.7 TB，日均就是 <strong>100 GB</strong>。这周要是刚好重装了系统、搬了一次家，再多看几周。</p>
+<p>旧盘的通电小时数除以 24，得到的是累计开机天数。要估你平时的日历日用量，分母里得把周末关机的日子也算上。</p>
+<p><strong>027｜600 TBW 摊到五年，每天能写多少？</strong></p>
+<p>日均写入预算 &#x3D; 额定总写入量 ÷ 约定天数。</p>
+<p>从新盘开始算，一年按 365 天，600,000 GB ÷（5 × 365）≈ <strong>329 GB&#x2F;天</strong>。这是把总量均摊到每一天。今天导一次素材写了 500 GB，明天休息，两天平均才 250 GB。</p>
+<p><strong>028｜企业盘常写的 DWPD 怎么跟 TBW 对上？</strong></p>
+<p>DWPD &#x3D; 日均写入预算 ÷ 用户容量。分子、分母先换成同一种容量单位。</p>
+<p>还是这块 1 TB 的盘。用上条的结果多留两位小数，328.77 ÷ 1000 ≈ <strong>0.329 DWPD</strong>。也就是在这五年里，平均每天可以写入约三分之一盘的数据量。反过来看两块都标 1 DWPD 的盘，容量大一倍，每天对应的写入字节数也大一倍。</p>
+<p><strong>029｜已经写了 120 TB，健康度还剩 80% 吗？</strong></p>
+<p>额定写入量已用比例 &#x3D; 累计主机写入量 ÷ 额定总写入量 × 100%。</p>
+<p>120 ÷ 600 &#x3D; <strong>20%</strong>。你现在有把握说的是，额定写入量还剩八成。NVMe 健康日志里另有一个 Percentage Used 字段，由厂商根据使用情况和寿命模型估计，未必正好报 20。买二手盘时，别拿自己算出来的八成替卖家填健康度。</p>
+<p><strong>030｜到我手上，还要多久才写到 600 TBW？</strong></p>
+<p>到达额定值的天数 &#x3D;（额定总写入量 − 已写入量）÷ 预计日均主机写入量。</p>
+<p>剩下 600 − 120 &#x3D; 480 TB。每天按 0.1 TB 写，480 ÷ 0.1 &#x3D; <strong>4800 天</strong>，约 13.2 年。如果从全新开始写，同样的用法是 6000 天，约 16.4 年。</p>
+<p>算到这里，先回答开头的买家。接手后再用五年，一共多写 182.5 TB，加上原来的 120 TB，合计 <strong>302.5 TB</strong>，还没到 600 TBW。</p>
+<p>再看一眼购买凭证。原厂保修从哪天起算，二手转让以后还认不认，时间和写入量哪个先到就结束，都得看这块盘的保修条款。<strong>4800 天是照这个用法写到额定值的时间。</strong> 至于它哪天会坏，计算器不知道。</p>
+<h1 id="最值得截图的-10-条"><a href="#最值得截图的-10-条" class="headerlink" title="最值得截图的 10 条"></a>最值得截图的 10 条</h1><!-- table: 截图时把最右边一列也带上。算出来差了 8 倍，先查 bit 和 Byte；差得不多，看看分母用的是 1000 还是 1024 -->
+
+<table>
+<thead>
+<tr>
+<th>要算什么</th>
+<th>拿什么算</th>
+<th>最容易漏的条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>001 容量（GiB）</td>
+<td>字节数 ÷ 1024³</td>
+<td>1 TB 是 10¹² B</td>
+</tr>
+<tr>
+<td>003 逻辑容量</td>
+<td>块数 × 每块数据量</td>
+<td>末块编号要加 1</td>
+</tr>
+<tr>
+<td>010 NAND 带宽（MB&#x2F;s）</td>
+<td>MT&#x2F;s 数值 × 位宽 ÷ 8</td>
+<td>双沿已计入</td>
+</tr>
+<tr>
+<td>011 PCIe 单向带宽（GB&#x2F;s）</td>
+<td>每路 GT&#x2F;s × 路数 × 128&#x2F;130 ÷ 8</td>
+<td>仅适用 Gen3–5</td>
+</tr>
+<tr>
+<td>016 吞吐量（B&#x2F;s）</td>
+<td>IOPS × 平均每笔字节数</td>
+<td>同一组请求</td>
+</tr>
+<tr>
+<td>018 平均响应时间（秒）</td>
+<td>平均在途请求数 ÷ IOPS</td>
+<td>稳态，别抄设定值</td>
+</tr>
+<tr>
+<td>020 全程平均速度</td>
+<td>总数据量 ÷ 总耗时</td>
+<td>分段先算时间</td>
+</tr>
+<tr>
+<td>023 写放大</td>
+<td>NAND 写入量 ÷ 主机写入量</td>
+<td>同期增量</td>
+</tr>
+<tr>
+<td>025 主机写入量（B）</td>
+<td>≈ Data Units Written × 512,000</td>
+<td>取 NVMe 原始计数</td>
+</tr>
+<tr>
+<td>030 到额定值的天数</td>
+<td>剩余额定写入量 ÷ 日均写入量</td>
+<td>不能预测故障日期</td>
+</tr>
+</tbody></table>
+<h1 id="合上这张表，试试三道题"><a href="#合上这张表，试试三道题" class="headerlink" title="合上这张表，试试三道题"></a>合上这张表，试试三道题</h1><ol>
+<li>同样是 4 KiB 随机读，工具显示 2048 MB&#x2F;s。每秒做完多少笔？</li>
+<li>这段时间平均有 16 笔在途。每笔平均等多久？</li>
+<li>另一块全新的 2 TB 盘也标 600 TBW，按五年算，DWPD 比刚才那块 1 TB 的大还是小？</li>
+</ol>
+<p>第一题，2,048,000,000 ÷ 4096 &#x3D; <strong>50 万 IOPS</strong>。第二题，16 ÷ 500,000 秒 &#x3D; <strong>32 微秒</strong>。第三题，每天分到的还是约 329 GB，盘大了一倍，DWPD 反倒减半，约 <strong>0.164</strong>。</p>
+<p>有没有发现，第二题的答案和第 018 条一模一样？两次测试，一次 100 万 IOPS，一次 50 万 IOPS，平均每笔等的时间居然一样长。</p>
+<h1 id="结语：下次，截图往左多截一点"><a href="#结语：下次，截图往左多截一点" class="headerlink" title="结语：下次，截图往左多截一点"></a>结语：下次，截图往左多截一点</h1><p>假如同事只发来两张跑分截图，一张 100 万，一张 50 万，问你哪块盘读一次更快。</p>
+<p>以前可能顺手就选了第一块。现在你大概会回他一句：</p>
+<blockquote>
+<p>把左边也截进来，我看看一次读多大，同时挂了多少笔。</p>
+</blockquote>
+<p>这 30 条公式，能让你多问出这一句，就值了。</p>
+<p>你还遇到过哪些「两个数都认识，放在一起就算不明白」的存储问题？欢迎留言。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://pml.nist.gov/cuu/Units/binary.html">NIST《Prefixes for binary multiples》</a>——bit、Byte 和二进制容量单位</li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/api/nvme/ns-nvme-nvme_identify_namespace_data">Microsoft Learn《NVMe 命名空间标识数据》</a>及 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-gb/troubleshoot/windows-server/backup-and-storage/disk-space-problems-on-ntfs-volumes">NTFS 空间分配说明</a>——逻辑块与分配单元</li>
+<li><a target="_blank" rel="noopener" href="https://onfi.org/files/onfi_5_1_final_1%2C-d-%2C0%20%281%29.pdf">ONFI 5.1《Open NAND Flash Interface Specification》</a>——第 3 章存储组织、参数页与数据接口</li>
+<li><a target="_blank" rel="noopener" href="https://media.kingston.com/pdfs/MKF-283.3-Flash-Memory-Guide_US.pdf">Kingston《Flash Memory Guide》</a>——单元存储位数和状态数</li>
+<li><a target="_blank" rel="noopener" href="https://pcisig.com/sites/default/files/2026-01/PCI-SIG%20Cabling%20Webinar_FINAL.pdf#page=4">PCI-SIG《The Journey to CopprLink and Beyond》</a>——各代 PCIe 的传输速率及线路编码</li>
+<li><a target="_blank" rel="noopener" href="https://fio.readthedocs.io/en/master/fio_doc.html">fio 文档</a>、<a target="_blank" rel="noopener" href="https://fisherp.scripts.mit.edu/wordpress/wp-content/uploads/2015/11/ContentServer.pdf">John D. C. Little《A Proof for the Queuing Formula》</a>——I&#x2F;O 深度、完成统计与平均在途数</li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function?view=microsoft-fabric">Microsoft Learn《percentiles 函数》</a>——最近秩法的定义</li>
+<li><a target="_blank" rel="noopener" href="https://www.kingston.com/en/blog/pc-performance/overprovisioning">Kingston《SSD Over-provisioning》</a>、<a target="_blank" rel="noopener" href="https://www.solidigm.com/products/technology/raid-rebuild-with-xiraid-and-qlc-ssds.html">Solidigm 写放大计算示例</a>——OP 分母与 WAF 统计方法</li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/api/nvme/ns-nvme-nvme_health_info_log">Microsoft Learn《NVMe 健康信息日志》</a>——Data Units Written 与 Percentage Used</li>
+<li><a target="_blank" rel="noopener" href="https://www.micron.com/content/dam/micron/global/public/products/technical-marketing-brief/ssd-flex-capacity-feature-tech-brief.pdf">Micron《Flex Capacity Feature》技术简报</a>——TBW 和 DWPD 的换算示例</li>
+</ul>
+<hr>
+<p><strong>延伸阅读</strong></p>
+<ul>
+<li><a href="/1772fe2e.html">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</a>——遇到陌生缩写，回来查这篇</li>
+<li><a href="/8ce91d4f.html">NAND 一个格子存 3 个 bit：TLC 的 8 个峰是怎么来的</a>——把第 006 条的八座小山画出来</li>
+<li><a href="/c7d3e918.html">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</a>——接着第 022 条，看看主控怎么省内存</li>
+<li><a href="/a1f4c2d5.html">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</a>——接着第 023 条，追一追多出来的写入</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">固隅</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/514d986d.html">https://www.edison007.top/514d986d.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">固隅</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/SSD/">SSD</a><a class="post-meta__tags" href="/tags/NAND/">NAND</a><a class="post-meta__tags" href="/tags/%E5%AD%98%E5%82%A8/">存储</a><a class="post-meta__tags" href="/tags/IOPS/">IOPS</a><a class="post-meta__tags" href="/tags/TBW/">TBW</a></div><div class="post-share"><div class="social-share" data-image="/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"><img class="cover" src="/img/page/NandDeep/308%20Background.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</div></div><div class="info-2"><div class="info-item-1">同一块 SSD，刚拷完文件测一次，吃完饭再测一次，延迟怎么变了？跟着 100 GB 数据看主控还在忙什么，再用对照实验拆开缓存、后台搬运和温度的影响。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"><img class="cover" src="/img/page/StorageHandbook/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-22</div><div class="info-item-2">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</div></div><div class="info-2"><div class="info-item-1">面试、看规格书、听同事开会，卡住新人的常常不是原理，而是黑话。这篇把 NAND、SSD 和固件里的 100 条高频术语按六组排好：每条一句人话，配一张速查地图和一组易混词对照，适合收藏反查。</div></div></div></a><a class="pagination-related" href="/4e3f07d8.html" title="拆开一块 M.2 SSD：五样东西怎么串成一块盘"><img class="cover" src="/img/page/NandDeep/000%20%E4%B8%80%E5%9D%97M2.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">拆开一块 M.2 SSD：五样东西怎么串成一块盘</div></div><div class="info-2"><div class="info-item-1">学过 SSD 的人常有个怪现象：参数背了一堆，遇到「为什么这块盘写满就掉速」还是答不上来。原因不是知识不够，而是那些知识彼此没连上。这篇不给参数，只画一张地图。</div></div></div></a><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a><a class="pagination-related" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img class="cover" src="/img/page/NandDeep/302%20Mapping.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</div></div><div class="info-2"><div class="info-item-1">NAND 不能原地改写，所以「改一个字节」在盘里等于「找一个新地方重写一遍」。这一层翻译由 FTL 负责，它的选择直接决定 了写放大、寿命和成本。三种映射怎么取舍，一个表项里到底存了什么，4 TB 的盘为什么需要 4 GB 的表——这篇算清楚。</div></div></div></a><a class="pagination-related" href="/c7d3e918.html" title="一张 4 GB 的表，怎么塞进 128 MB 的 DRAM"><img class="cover" src="/img/page/NandDeep/303%20CMT.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-18</div><div class="info-item-2">一张 4 GB 的表，怎么塞进 128 MB 的 DRAM</div></div><div class="info-2"><div class="info-item-1">4 TB 的盘要 4 GB 的表，可消费盘的 DRAM 只有 128 MB。这道三十倍的缺口，逼出了表项压缩、三层缓存、按需加载和 HMB。代价藏在一次 miss 里：本来读一次，变成读两次。这篇把缺口、补法和代价都算清楚。</div></div></div></a><a class="pagination-related" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"><img class="cover" src="/img/page/NandDeep/304%20WA.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-19</div><div class="info-item-2">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</div></div><div class="info-2"><div class="info-item-1">主机写 1 GB，颗粒的编程量可能涨到 3 GB。这三倍不是 bug，是异地写和块擦除的必然结果。把三处来源拆开算， 你会发现写放大跟空间利用率几乎是一条反比曲线——这也是为什么留 20% 空闲、做冷热分离，比换更好的颗粒更管用。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">固隅</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">44</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">56</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临固隅，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E7%AE%97%E4%BA%86%E4%B8%89%E9%81%8D%EF%BC%8C%E8%BF%98%E6%98%AF%E5%B7%AE%E4%BA%86-2904-MB-s"><span class="toc-number">1.</span> <span class="toc-text">前言：算了三遍，还是差了 2904 MB&#x2F;s</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E7%94%A8%E8%BF%99%E7%AF%87"><span class="toc-number">2.</span> <span class="toc-text">怎么用这篇</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%AE%B9%E9%87%8F%E4%B8%8E%E5%8D%95%E4%BD%8D%EF%BC%9A%E8%AF%B4%E5%A5%BD%E7%9A%84-1-TB-%E5%91%A2%EF%BC%88001%E2%80%93005%EF%BC%8C5-%E6%9D%A1%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">一、容量与单位：说好的 1 TB 呢（001–005，5 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81NAND-%E7%BB%84%E7%BB%87%EF%BC%9A%E6%8B%86%E5%BC%80%E7%9C%8B%EF%BC%8C%E5%AE%B9%E9%87%8F%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%88006%E2%80%93009%EF%BC%8C4-%E6%9D%A1%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">二、NAND 组织：拆开看，容量怎么算（006–009，4 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%B8%A6%E5%AE%BD%EF%BC%9A%E4%B8%80%E8%B7%AF%E8%BF%87%E6%9D%A5%EF%BC%8C%E8%B0%81%E9%99%90%E4%BA%86%E9%80%9F%EF%BC%88010%E2%80%93014%EF%BC%8C5-%E6%9D%A1%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">三、接口与带宽：一路过来，谁限了速（010–014，5 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E8%B7%91%E5%88%86%E4%B8%8E%E6%97%B6%E5%BB%B6%EF%BC%9A100-%E4%B8%87-IOPS-%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E5%BF%AB%EF%BC%88015%E2%80%93020%EF%BC%8C6-%E6%9D%A1%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">四、跑分与时延：100 万 IOPS 到底有多快（015–020，6 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%A9%BA%E9%97%B4%E4%B8%8E%E5%86%99%E6%94%BE%E5%A4%A7%EF%BC%9A%E6%88%91%E5%8F%AA%E5%86%99%E4%BA%86-100-GB%EF%BC%8C%E7%9B%98%E9%87%8C%E5%BF%99%E4%BA%86%E5%A4%9A%E5%B0%91%EF%BC%88021%E2%80%93024%EF%BC%8C4-%E6%9D%A1%EF%BC%89"><span class="toc-number">7.</span> <span class="toc-text">五、空间与写放大：我只写了 100 GB，盘里忙了多少（021–024，4 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%80%90%E4%B9%85%E5%BA%A6%EF%BC%9A%E6%AF%8F%E5%A4%A9%E5%86%99-100-GB%EF%BC%8C600-TBW-%E8%83%BD%E5%86%99%E5%87%A0%E5%B9%B4%EF%BC%88025%E2%80%93030%EF%BC%8C6-%E6%9D%A1%EF%BC%89"><span class="toc-number">8.</span> <span class="toc-text">六、耐久度：每天写 100 GB，600 TBW 能写几年（025–030，6 条）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%80%E5%80%BC%E5%BE%97%E6%88%AA%E5%9B%BE%E7%9A%84-10-%E6%9D%A1"><span class="toc-number">9.</span> <span class="toc-text">最值得截图的 10 条</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%90%88%E4%B8%8A%E8%BF%99%E5%BC%A0%E8%A1%A8%EF%BC%8C%E8%AF%95%E8%AF%95%E4%B8%89%E9%81%93%E9%A2%98"><span class="toc-number">10.</span> <span class="toc-text">合上这张表，试试三道题</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD%EF%BC%9A%E4%B8%8B%E6%AC%A1%EF%BC%8C%E6%88%AA%E5%9B%BE%E5%BE%80%E5%B7%A6%E5%A4%9A%E6%88%AA%E4%B8%80%E7%82%B9"><span class="toc-number">11.</span> <span class="toc-text">结语：下次，截图往左多截一点</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/514d986d.html" title="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白"><img src="/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白"/ loading='lazy'></a><div class="content"><a class="title" href="/514d986d.html" title="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白">存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白</a><time datetime="2026-12-27T02:00:00.000Z" title="发表于 2026-12-27 10:00:00">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"><img src="/img/page/NandDeep/308%20Background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"/ loading='lazy'></a><div class="content"><a class="title" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</a><time datetime="2026-12-26T02:00:00.000Z" title="发表于 2026-12-26 10:00:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关"><img src="/img/page/NandDeep/307%20ReadPath.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一次读，为什么要读两次：读路径上的三道关"/ loading='lazy'></a><div class="content"><a class="title" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关">一次读，为什么要读两次：读路径上的三道关</a><time datetime="2026-12-24T02:00:00.000Z" title="发表于 2026-12-24 10:00:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉"><img src="/img/page/NandDeep/306%20SLC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SLC 缓存：跑分很好看，写满就掉"/ loading='lazy'></a><div class="content"><a class="title" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉">SLC 缓存：跑分很好看，写满就掉</a><time datetime="2026-12-23T02:00:00.000Z" title="发表于 2026-12-23 10:00:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"><img src="/img/page/StorageHandbook/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"/ loading='lazy'></a><div class="content"><a class="title" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</a><time datetime="2026-12-22T02:00:00.000Z" title="发表于 2026-12-22 10:00:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 固隅</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

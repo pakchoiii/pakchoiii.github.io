@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 490" width="880" height="490">
+  <rect width="880" height="490" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">存储公式 30 条</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">先找到手头的问题，再按编号查算例</text>
+  <rect x="40" y="104" width="256" height="132" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="56" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#2563eb">001–005</text>
+  <text x="280" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">5 条</text>
+  <text x="56" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e293b">容量与单位</text>
+  <text x="56" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">1 TB 怎么变成了 931？</text>
+  <rect x="312" y="104" width="256" height="132" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="328" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#7c3aed">006–009</text>
+  <text x="552" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">4 条</text>
+  <text x="328" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e293b">NAND 组织</text>
+  <text x="328" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">Plane 要不要再乘一次？</text>
+  <rect x="584" y="104" width="256" height="132" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="600" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#0d9488">010–014</text>
+  <text x="824" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">5 条</text>
+  <text x="600" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e293b">接口与带宽</text>
+  <text x="600" y="208" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">PCIe 5.0 ×4 能跑多快？</text>
+  <rect x="40" y="252" width="256" height="132" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="56" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#ea580c">015–020</text>
+  <text x="280" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">6 条</text>
+  <text x="56" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e293b">跑分与时延</text>
+  <text x="56" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">100 万 IOPS 要等多久？</text>
+  <rect x="312" y="252" width="256" height="132" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="328" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#dc2626">021–024</text>
+  <text x="552" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">4 条</text>
+  <text x="328" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e293b">空间与写放大</text>
+  <text x="328" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">写 100 GB，盘里写多少？</text>
+  <rect x="584" y="252" width="256" height="132" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="600" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#64748b">025–030</text>
+  <text x="824" y="283" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" text-anchor="end" fill="#64748b">6 条</text>
+  <text x="600" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e293b">耐久度</text>
+  <text x="600" y="356" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16.2" fill="#334155">600 TBW 够写几年？</text>
+  <rect x="40" y="402" width="800" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="434" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#ea580c">016</text>
+  <text x="120" y="434" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#334155">吞吐量（B/s） = IOPS × 平均每笔字节数</text>
+  <text x="58" y="464" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#ea580c">018</text>
+  <text x="120" y="464" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#334155">平均响应时间（秒） = 平均在途请求数 ÷ IOPS（稳态）</text>
+</svg>
