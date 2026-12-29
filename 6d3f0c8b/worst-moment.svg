@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+  <rect width="880" height="410" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">同样是中途断电，重启要检查什么？</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">左边正在写入新页，右边已经安全迁走旧块上的有效数据。</text>
+  <rect x="40" y="104" width="390" height="86" rx="10" fill="#ffedd5"/>
+  <text x="235.0" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#9a3412">编程中断</text>
+  <text x="235.0" y="169" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#9a3412">新页还可信吗？</text>
+  <line x1="76" y1="221" x2="76" y2="315" stroke="#ffedd5" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="76" cy="221" r="6" fill="#ea580c"/>
+  <text x="102" y="228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#334155">核对写入结果和提交状态</text>
+  <circle cx="76" cy="268" r="6" fill="#ea580c"/>
+  <text x="102" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#334155">检查原来的副本是否可靠</text>
+  <circle cx="76" cy="315" r="6" fill="#ea580c"/>
+  <text x="102" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#334155">按恢复记录选取有效版本</text>
+  <rect x="450" y="104" width="390" height="86" rx="10" fill="#dbeafe"/>
+  <text x="645.0" y="139" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1e40af">擦除中断</text>
+  <text x="645.0" y="169" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#1e40af">旧块能再写吗？</text>
+  <line x1="486" y1="221" x2="486" y2="315" stroke="#dbeafe" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="486" cy="221" r="6" fill="#2563eb"/>
+  <text x="512" y="228" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#334155">暂不放进空闲块列表</text>
+  <circle cx="486" cy="268" r="6" fill="#2563eb"/>
+  <text x="512" y="275" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#334155">按器件要求重新擦除、检查</text>
+  <circle cx="486" cy="315" r="6" fill="#2563eb"/>
+  <text x="512" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#334155">验证通过后再考虑复用</text>
+  <rect x="40" y="350" width="800" height="52" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="350" width="5" height="52" rx="2" fill="#2563eb"/>
+  <text x="61" y="383" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#1e293b">即便日志保存了位置，如果所有副本同时损坏，地址也还原不了内容。</text>
+</svg>

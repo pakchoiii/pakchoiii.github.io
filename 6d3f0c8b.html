@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>SSD 掉电保护：突然拔电，哪些数据还能保住？ | 固隅</title><meta name="author" content="固隅"><meta name="copyright" content="固隅"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="同一块 SSD 上，旧数据已经搬完，新数据也报了写入成功。突然断电，哪一笔可以重来，哪一笔必须救？沿着一次垃圾回收，看懂映射日志、检查点、PLP 电容和 fsync 各自保住了什么。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SSD 掉电保护：突然拔电，哪些数据还能保住？">
+<meta property="og:url" content="https://www.edison007.top/6d3f0c8b.html">
+<meta property="og:site_name" content="固隅">
+<meta property="og:description" content="同一块 SSD 上，旧数据已经搬完，新数据也报了写入成功。突然断电，哪一笔可以重来，哪一笔必须救？沿着一次垃圾回收，看懂映射日志、检查点、PLP 电容和 fsync 各自保住了什么。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.edison007.top/img/page/NandDeep/309%20PLP.webp">
+<meta property="article:published_time" content="2026-12-29T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-29T13:58:16.470Z">
+<meta property="article:author" content="固隅">
+<meta property="article:tag" content="SSD">
+<meta property="article:tag" content="掉电保护">
+<meta property="article:tag" content="PLP">
+<meta property="article:tag" content="元数据">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.edison007.top/img/page/NandDeep/309%20PLP.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "SSD 掉电保护：突然拔电，哪些数据还能保住？",
+  "url": "https://www.edison007.top/6d3f0c8b.html",
+  "image": "https://www.edison007.top/img/page/NandDeep/309%20PLP.webp",
+  "datePublished": "2026-12-29T02:00:00.000Z",
+  "dateModified": "2026-12-29T13:58:16.470Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "固隅",
+      "url": "https://www.edison007.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.edison007.top/6d3f0c8b.html"><link rel="preload" as="image" href="/img/page/NandDeep/banner/default.webp"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-wDtyj28tKi"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'SSD 掉电保护：突然拔电，哪些数据还能保住？',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 文章标题前风车图标旋转动画 */
+  #post h1::before,
+  #post h2::before,
+  #post h3::before,
+  #post h4::before,
+  #post h5::before,
+  #post h6::before {
+    display: inline-block;
+    animation: fan-spin 0.8s linear infinite; /* 0.8秒一圈，匀速无限旋转 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+  }
+  @keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* 鼠标悬停时风车变为蓝色 */
+  #post h1:hover::before,
+  #post h2:hover::before,
+  #post h3:hover::before,
+  #post h4:hover::before,
+  #post h5:hover::before,
+  #post h6:hover::before {
+    color: #49B1F5 !important;
+  }
+  /* 减小文章图片与下方文字的间距 */
+  #post figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  #post figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #post figcaption {
+    margin-top: 0;
+    color: #888;
+    font-size: 0.9em;
+  }
+  /* 表格字号比正文大一档，与放大后的配图视觉一致 */
+  #post table {
+    font-size: 15px;
+  }
+  #post table th,
+  #post table td {
+    padding: 9px 13px;
+  }
+  /* 文首声明块（公开资料依据 + 观点归属） */
+  #post .post-disclaimer {
+    margin: 0 0 32px;
+    padding: 13px 17px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-left: 3px solid #b6c2d1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #64748b;
+    text-align: left;
+  }
+  #post .post-disclaimer b {
+    color: #475569;
+    margin-right: 1em;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">45</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">59</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/page/NandDeep/banner/default.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">固隅</span></a><a class="nav-page-title" href="/"><span class="site-name">SSD 掉电保护：突然拔电，哪些数据还能保住？</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/random/"><i class="fa-fw fas fa-dice"></i><span> 随便看看</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">SSD 掉电保护：突然拔电，哪些数据还能保住？</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-29T02:00:00.000Z" title="发表于 2026-12-29 10:00:00">2026-12-29</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-29T13:58:16.470Z" title="更新于 2026-12-29 21:58:16">2026-12-29</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BB%8E-Cell-%E5%88%B0-SSD/">从 Cell 到 SSD</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">7494</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>23分钟</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="post-disclaimer"><b>声明</b>这是一份学习笔记，不是厂商文档。文中所涉规范与参数，参考 NVMe 公开资料、Linux 内核文档、厂商公开白皮书及论文整理；观点仅代表个人，与任职单位无关，也不涉及任何厂商未公开的参数或商业秘密。为讲清机制，部分案例与数字做了简化或假设，插图中的时序与比例均为示意画法，不能当作选型依据，也不是商业建议。发现错漏欢迎指出。</div>
+
+<h1 id="前言：同一份数据，盘里怎么有两份？"><a href="#前言：同一份数据，盘里怎么有两份？" class="headerlink" title="前言：同一份数据，盘里怎么有两份？"></a>前言：同一份数据，盘里怎么有两份？</h1><p>文件拷完了，进度条消失了。你正准备关机，屋里一黑。</p>
+<p>来电之后，文件名还在，大小也对。双击打开，软件却说文件损坏。</p>
+<p>先别急着换盘。光凭这几个现象，我们连最后一段数据有没有离开电脑的内存都不知道。还有一个更让人犯嘀咕的问题。停电前，你刚拷的文件可能没写完，那些昨天就存好了、今天压根没碰过的文件，会跟着出事吗？</p>
+<p>接着上一篇留在半路的那笔搬迁往下看。</p>
+<p>昨天存好的文件里，有一段数据在逻辑地址 A。主机一直管它叫 A。SSD 里面，主控翻一下映射表，找到物理页 P，读出来交给主机。</p>
+<p>今天，垃圾回收要腾出 P 所在的块。主控把这段数据抄到另一个块的 Q 页，确认写好了，又把内存里的映射从 A → P 改成 A → Q。旧块还没擦。</p>
+<p>电就在这时断了。</p>
+<p>P 和 Q 都能读，内容一模一样。重启以后选哪一份，好像都行。<strong>要是两份里随便挑一份就行，为什么固件还要费那么大劲记日志？</strong></p>
+<h1 id="一、两份数据都能读，旧页什么时候才能擦？"><a href="#一、两份数据都能读，旧页什么时候才能擦？" class="headerlink" title="一、两份数据都能读，旧页什么时候才能擦？"></a>一、两份数据都能读，旧页什么时候才能擦？</h1><p>先把例子限定得简单一点。搬迁期间，主机没再改过 A。我们给这块假想的盘定一条规矩，重启时认最后一份完整、已经提交的映射记录。这里说的「提交」，意思是即使现在撤掉电源，下次上电也能凭留下的记录确认这次改动生效了。</p>
+<p>把停电的时刻往前、往后各挪一点，看看有什么区别。</p>
+<p><strong>第一回，Q 还在写。</strong> P 完好，能找到的记录也是 A → P。重启读 P。Q 即便看上去有些内容，也先别拿来用。</p>
+<p><strong>第二回，Q 写好了，内存里的表也改了。</strong> 这就是上一篇停下来的地方。假如 A → Q 还没提交，掉电后内存里的改动消失，重启仍然读 P。昨天的文件没丢，白费的是今天这次搬迁。</p>
+<p><strong>第三回，A → Q 已经提交。</strong> 现在重启就该读 Q。P 里面那串比特可能还在，拿仪器读出来也完全正确，但主控已经可以把 P 算作无效页了。</p>
+<figure><img src="/6d3f0c8b/inflight.svg" class="" loading='lazy'><figcaption>在这套以提交记录为准的设计里，第二回和第三回的 P、Q 内容完全相同。决定恢复结果的那一点差别，写在映射记录里。</figcaption></figure>
+
+<p>现在看一个很容易漏掉的动作。第二回，假如负责回收空间的那部分固件只看了内存里的表，发现已经没有地址指向 P，恰好这个块里其他页也都搬完了，于是把旧块擦了。</p>
+<p>再断电。重启翻出最后一份可靠的映射，白纸黑字写着 A → P。去 P 一看，空的。</p>
+<p>Q 呢？它还在。可要是盘上没有别的有效线索证明 Q 属于 A、该拿哪一版来用，有数据也找不回来。原本是为了多腾一点空间，这下把昨天已经存好的文件弄丢了。</p>
+<p>所以判断一个块能不能擦，有两张表值得看。一张是主控现在拿来服务读写的表，另一张是<strong>此刻断电，下次还能恢复出来的那张表</strong>。后一张表未必真的在盘里完整存了一份，后面会讲怎么把它拼出来。</p>
+<p>只要恢复时还有可能用到 P，就得给它留条退路。等到 Q 的内容可靠、重启能找到 Q，旧块上其余有效数据也都有了去处，才轮到擦除。论文 SCFTL 里就有一个具体做法，把已经搬完的块先放进一个队列，等持久化的映射更新后，再转进允许擦除的队列。</p>
+<h2 id="再加一笔刚写进来的数据"><a href="#再加一笔刚写进来的数据" class="headerlink" title="再加一笔刚写进来的数据"></a>再加一笔刚写进来的数据</h2><p>就在后台搬 A 的时候，主机又发来一笔写，逻辑地址 B，内容是刚才那个文件中间的一段。文件末尾还有几个字节留在主机内存里，没送到盘上。</p>
+<p>假设这块盘承诺，凡是它已经向主机报成功的写，突然掉电也能保住。它对 B 已经报了成功，可新内容眼下只在盘内受掉电保护的写缓存里。B 原来指向的页还在 NAND 上，读出来是旧内容。</p>
+<p>现在主电源没了，电容里还剩一点电。是抓紧把 A 的搬迁收尾，还是赶快写 B？</p>
+<p>A 有 P 可以退回去。B 退回去，用户看到的就是旧内容。<strong>同样是退回旧页，前一次只损失一点后台进度，后一次却丢了用户刚写的数据。</strong></p>
+<p>这就是掉电保护（Power Loss Protection，PLP）首先要分清的两笔账。A 的搬迁可以稍后重做。B 的新内容，以及下次能找到这份新内容的线索，都得保住。至于只收到了半截、还没报成功的请求，主机也不能凭一声断电就认定它必然没写进去。</p>
+<h1 id="二、只改了-4-个字节，为什么不顺手写回去？"><a href="#二、只改了-4-个字节，为什么不顺手写回去？" class="headerlink" title="二、只改了 4 个字节，为什么不顺手写回去？"></a>二、只改了 4 个字节，为什么不顺手写回去？</h1><p>既然最新的映射这么重要，干脆每改一条都连同数据一起写好，省得下次猜。</p>
+<p>先放下后台搬迁，换一笔普通的主机写来算。假设主机一次写 4 KiB，恰好更新一条映射。表按逻辑地址排好，位置就代表逻辑页号，每个位置用 4 B 存物理页号。存表的 NAND 页按 16 KiB 算。</p>
+<p>一张表页能装 16 × 1024 ÷ 4 &#x3D; 4096 条。改 A，只要把它那一格里的 P 换成 Q。可要是采用整页写回的做法，哪怕只改一格，也得另找个位置写出整张 16 KiB 的表页。旧表页不在内存的话，还要先读回来。</p>
+<p>这里有两个很容易混在一起的倍数。</p>
+<ul>
+<li>跟改动的那 <strong>4 B</strong> 比，写出去的表页大了 <strong>4096 倍</strong>。</li>
+<li>跟主机写的 <strong>4 KiB</strong> 比，多写的这张表页是它的 <strong>4 倍</strong>。</li>
+</ul>
+<p>算写放大用第二个分母。假设用户数据跟别的写入凑满页，平均每笔分摊 4 KiB，再加一张独占的 16 KiB 表页，合计就是（4 + 16）÷ 4 &#x3D; 5 倍。读旧表页花时间，不计入写入量。这里先不算日志和垃圾回收。</p>
+<p>换个写法。还是这张表页，等它里面有 64 条不同的映射改了，再合起来写一次。64 笔主机写一共 256 KiB，表页仍然只写 16 KiB。它额外贡献的写放大降到 16 ÷ 256 &#x3D; 0.0625，总计约 1.06 倍。</p>
+<p>当然，64 笔随机写也可能正好散在 64 张不同的表页上。光看「缓存里攒了多少笔」，还算不出省了多少。得看<strong>有几笔能共用一次表页写回</strong>。</p>
+<h2 id="数据写到哪儿了，表又写到哪儿了？"><a href="#数据写到哪儿了，表又写到哪儿了？" class="headerlink" title="数据写到哪儿了，表又写到哪儿了？"></a>数据写到哪儿了，表又写到哪儿了？</h2><p>回头看 B。你在电脑上看到保存成功，数据可能刚交给操作系统。等主机真的把写请求发出去，SSD 才有机会保护它。再往后，B 的内容可能已经写进 NAND，指向它的那张表页还在内存里等着凑批。</p>
+<figure><img src="/6d3f0c8b/cache-layer.svg" class="" loading='lazy'><figcaption>假如最后一段还在主机内存里，给 SSD 再加电容也救不到它。反过来，看到表页还没写回，也别急着判定 B 丢了，盘上可能已经留有别的恢复线索。</figcaption></figure>
+
+<p>有个直观的办法区分这两种进度。假设现在把内存里的表整张拿走，我给你一份稍早的表，再给你一张纸，上面写着「B 已经换到新位置 R」。只要这条记录可靠，R 里的数据也完整，你一样找得到 B。</p>
+<p>这张纸，就是下一节要讲的日志。</p>
+<h1 id="三、快照停在-1200，日志写到了-1203，该信到哪儿？"><a href="#三、快照停在-1200，日志写到了-1203，该信到哪儿？" class="headerlink" title="三、快照停在 1200，日志写到了 1203，该信到哪儿？"></a>三、快照停在 1200，日志写到了 1203，该信到哪儿？</h1><p>给这块盘拍一张映射表的快照。在这里，快照记下的是一批映射在某个时刻的状态，不用把用户的照片、视频也跟着再抄一遍。固件给这份能用来重新起步的状态起了个名字，叫检查点（checkpoint）。</p>
+<p>检查点上写着「已包含序列号 1200 及以前的改动」。翻开它，A 指向 P，B 指向旧页。</p>
+<p>往后每次有变动，就把逻辑地址、新位置、序列号等信息追加到日志里。一批记录凑在一起写，末尾留个能校验的提交标记。例子里为了好跟踪，每批只放一条映射。实际设计可以把很多条放进一批。</p>
+<p>现在让电容帮忙把 B 救下来，看看停机后能读到什么。</p>
+<ul>
+<li><strong>1201</strong>，B 的新内容写入 R，确认数据写好，B → R 的记录也已提交。</li>
+<li><strong>1202</strong>，A 的搬迁收尾，确认 Q 有效，A → Q 的记录已提交。</li>
+<li><strong>1203</strong>，另一笔更新写到一半，找不到有效的提交标记。</li>
+</ul>
+<p>上电先读检查点。从 1201 开始回放，第一条把 B 改到 R，第二条把 A 改到 Q。到 1203，停。</p>
+<figure><img src="/6d3f0c8b/journal.svg" class="" loading='lazy'><figcaption>假如电量只够完成 1201，B 仍能读到新内容，A 也能沿旧记录回到 P。前提是固件一直保留着 P。图中以连续提交的日志为例。</figcaption></figure>
+
+<p>有人会问，1203 那几行字要是还能读，甚至校验也对，为什么不用？</p>
+<p>想象一下，固件先写下「准备把这笔数据放到某页」，随后才去编程那一页。意图记得很完整，数据却没写完。日志里的 CRC 能帮你发现这条记录有没有损坏，回答不了它指向的数据究竟有没有写成功。</p>
+<p>所以在我们的例子里，只有数据满足了写入要求，才允许那批记录提交。恢复还要检查记录属于哪一轮、长度和校验是否正确、提交标记是否完整。若中间断了一截，后面的改动又依赖前面的结果，就不能简单跳过去继续用。</p>
+<h2 id="日志绕回头时，最老的那条能删吗？"><a href="#日志绕回头时，最老的那条能删吗？" class="headerlink" title="日志绕回头时，最老的那条能删吗？"></a>日志绕回头时，最老的那条能删吗？</h2><p>假设这时候日志区写满了。最老的一条恰好是 1201。把它覆盖掉行不行？</p>
+<p>拿出还停在 1200 的检查点试一下就知道。删了 1201，重启后 B 又指向旧页。忙了半天救下来的 R，没人知道去哪里找。</p>
+<p>所以得先做新检查点。比如把截至 1202 的状态写到另一处，写完、校验、确认重启能选到它，再回收已经不需要的旧日志。中途掉电，只要旧检查点和它依赖的日志仍在，就还有一套完整的恢复路径。</p>
+<p>这里有个小细节。刚才没提交的 1203，假如已经在 NAND 上写出了一份数据，重启却没有任何有效映射指向它，怎么办？可以暂时把它留在原地。等确认所有可用的恢复路径都不再需要它，垃圾回收搬这个块时跳过它，最后随整个块一起擦掉。</p>
+<p>以上只是一种做法。比如开源的 SPDK FTL 还展示了另一条路，保存「物理位置上装的是哪个逻辑地址」这样的反向记录，结合序列号重建正向映射。读具体设计时，抓住一个问题就行，<strong>拿掉所有易失的东西，剩下的信息够不够把该保留的版本找回来？</strong></p>
+<h1 id="四、给主控-30-毫秒，它来得及做多少事？"><a href="#四、给主控-30-毫秒，它来得及做多少事？" class="headerlink" title="四、给主控 30 毫秒，它来得及做多少事？"></a>四、给主控 30 毫秒，它来得及做多少事？</h1><p>看一些带完整掉电保护的 SSD 拆机图，板子上能看到一排电容。平时供电正常，它们充着电。输入电压掉到设定阈值，电源电路检测到异常，储存的能量接着给主控、内存和需要工作的 NAND 供电。</p>
+<p>这时主控得停下接收新写入，把已经承担的写入量固定下来。能暂停的后台搬迁先停，已经发给 NAND 的命令要看当时的状态。像 B 这样的写，要给数据和恢复记录都留够时间。</p>
+<p>这几十毫秒有多长？把它花一遍就有感觉了。</p>
+<h2 id="先算要写多少，再算需要多少电"><a href="#先算要写多少，再算需要多少电" class="headerlink" title="先算要写多少，再算需要多少电"></a>先算要写多少，再算需要多少电</h2><p>以下数字都是为了算账设的假设。为了和带宽单位配套，这里用十进制 MB，1 MB 等于 100 万字节。</p>
+<p>假设把所有必须保住、还没安顿好的用户数据和恢复记录加在一起，最多 8 MB。掉电模式下，能用来把这批内容写下去的有效带宽按 800 MB&#x2F;s 算。</p>
+<p>8 MB ÷ 800 MB&#x2F;s &#x3D; 0.01 s，也就是 <strong>10 ms</strong>。</p>
+<p>再给检测、切换、等待忙碌的通道、确认写入结果和最后的提交动作合留 10 ms。算下来要 20 ms。另外预留 10 ms，应对某些页比预计写得慢。这块假想的盘就按 30 ms 设计。</p>
+<p>这期间假设负载平均需要 6 W，供到负载的能量就是 6 W × 0.03 s &#x3D; <strong>0.18 J</strong>。</p>
+<p>电容里的电能跟电压的平方有关。如果电容组从 12 V 开始放电，降到 7 V 时电源电路就不能再维持工作，真正能用的只有这段电压差对应的能量。这里的 12 V 和 7 V 都指电容端，别拿它们当 M.2 插槽的供电电压。</p>
+<p>按 E &#x3D; ½C(V₁² − V₂²) 反推，理想情况下：</p>
+<p>C &#x3D; 2 × 0.18 ÷ (12² − 7²) ≈ 0.00379 F，也就是 <strong>3.79 mF</strong>。</p>
+<p>假设从电容到负载的转换效率是 85%，还得再除以 0.85，约 <strong>4.46 mF</strong>。这是按能量算出来的起点。低温下能放出多大电流，电流上来时内阻会让电压再掉多少，用久了容量衰减多少，都要另外核算。</p>
+<figure><img src="/6d3f0c8b/plp-energy.svg" class="" loading='lazy'><figcaption>这里把几段时间摊开，方便复算。实际动作可能重叠。电容端降到 7 V 就得停，即使里面还有能量，这套电路也已经用不上了。</figcaption></figure>
+
+<h2 id="同一组电容，换个负载就不够了"><a href="#同一组电容，换个负载就不够了" class="headerlink" title="同一组电容，换个负载就不够了"></a>同一组电容，换个负载就不够了</h2><p>先别改电容。把刚才那 8 MB 改成 24 MB，其他条件都不动。光写数据就要 30 ms。等通道、确认、提交用的时间，全给挤没了。</p>
+<p>反过来，8 MB 不变，可断电时一部分 NAND 正忙着编程，可用带宽只剩 400 MB&#x2F;s。写这批东西就得 20 ms，加上另外 10 ms 开销，刚好占满预算，原来的余量也没了。</p>
+<p>这就解释了一个看似奇怪的现象。一块带着很大 DRAM 的盘，未必需要在几十毫秒内把整颗 DRAM 全写出去。内存里有从 NAND 读上来的干净表页，有可以重做的搬迁，还有能从已有记录重建的统计。断电时再抄它们一遍，反倒可能挤掉 B 的时间。</p>
+<p>真正要限制的是，<strong>在最不利的时刻，盘已经保证要保住、又只能靠这段供电才能保住的内容，最多有多少。</strong></p>
+<p>举个例子。缓存里再收一笔写就要超预算了，主控可以先把手头一部分写到安全位置，再给新来的写报成功。也可以提前备好空白页，避免断电后还得现找地方、现擦块。这样一来，掉电保护早在电源正常的时候，就影响了你看到的写入延迟。</p>
+<h1 id="五、如果断电恰好撞上-NAND-正忙"><a href="#五、如果断电恰好撞上-NAND-正忙" class="headerlink" title="五、如果断电恰好撞上 NAND 正忙"></a>五、如果断电恰好撞上 NAND 正忙</h1><p>前面一直说「Q 写好了」。可主控把数据送进 NAND，数据传完的那一刻，Q 就算好了吗？</p>
+<p>还差一步。数据可以先到 NAND 里面的页缓冲区，随后才对存储单元施加一轮轮编程脉冲，边写边验证，让阈值电压进入目标区间。断电要是碰在这中间，传输已经结束，编程却没结束。</p>
+<h2 id="读得出来就算写好了吗？"><a href="#读得出来就算写好了吗？" class="headerlink" title="读得出来就算写好了吗？"></a>读得出来就算写好了吗？</h2><p>未必。设想一页里的某些单元刚刚跨过判读门槛。现在读一遍，结果碰巧正确。等电荷状态变了些，再读就可能错。还有些页一上来就报不可纠正的错误。</p>
+<p>ECC 能在能力范围内纠正读出的比特错误。页上附带的逻辑地址、序列号等元数据可以帮忙认出这是谁的页。提交记录又回答另一个问题，固件有没有决定启用这一版。几件事各管一段，不能拿其中一项替另外两项作证。</p>
+<p>所以在前面那笔搬迁里，如果重启发现 Q 的写入结果存疑，而提交前保留的 P 仍然可靠，就按原先的恢复规则使用 P。至于 Q 所在的块还能不能继续写，要结合颗粒的要求和检查结果来处理。</p>
+<h2 id="更麻烦的是，先写好的数据也可能受影响"><a href="#更麻烦的是，先写好的数据也可能受影响" class="headerlink" title="更麻烦的是，先写好的数据也可能受影响"></a>更麻烦的是，先写好的数据也可能受影响</h2><p>还记得 TLC 的三个逻辑页吗？沿用前面的叫法，LP、UP、XP。它们各贡献一个 bit，合起来决定同一个单元要落进八个阈值区间中的哪一个。</p>
+<p>三个页的数据可以分次送进芯片。把数据分几次送进去，和芯片分几个阶段把阈值推到目标位置，是两件事。不同颗粒的编程算法有差别，不能光看页名就画出一套通用的先后顺序。</p>
+<p>在分阶段编程的设计里，后续操作可能继续调整同一批单元的阈值。要是这个过程被打断，风险就可能波及先前写入的内容。Tseng 等人在早期多比特闪存上观察到过先前成功写入的数据受损。这个结果提示了一种风险，不能据此推断每一代 TLC 在同一步都会出错。</p>
+<p>这也给开头的 P 加了个条件。我们一直说 P 可以兜底，就得确保写 Q 的那次操作失败时，P 或另一份受保护的副本仍然靠得住。若两份内容会被同一次中断一起破坏，哪怕日志精确记下了两个地址，也没法靠地址把原文变回来。</p>
+<h2 id="擦块擦到一半呢？"><a href="#擦块擦到一半呢？" class="headerlink" title="擦块擦到一半呢？"></a>擦块擦到一半呢？</h2><p>这时的麻烦换了个方向。按前面的顺序，旧块里需要保留的内容已经有可靠去处。现在要确认的是，这个块还能不能交给下一批写入。</p>
+<p>断电前发出过擦除命令，和已经确认擦除成功，中间也隔着一段时间。恢复时可以先把状态不明的块从空闲列表里隔离出来，再按器件要求重新擦除、检查。验证合格才考虑复用，失败则按坏块策略处理。</p>
+<figure><img src="/6d3f0c8b/worst-moment.svg" class="" loading='lazy'><figcaption>编程中断时，先找能放心读的那一份。擦除中断时，先拦住下一笔写入。异常断电次数和新增坏块数之间没有固定换算关系。</figcaption></figure>
+
+<h1 id="六、买盘看-PLP，保存文件看什么？"><a href="#六、买盘看-PLP，保存文件看什么？" class="headerlink" title="六、买盘看 PLP，保存文件看什么？"></a>六、买盘看 PLP，保存文件看什么？</h1><p>有人会想，既然这么麻烦，买块企业盘是不是就省心了？</p>
+<p>先翻一下产品资料。即便两块盘都写着「掉电保护」，小字里保护的对象也可能不同。</p>
+<p>美光在介绍意外掉电的白皮书里，专门放过一张客户端 M500 的照片，上面就有保持电容。它举这个例子讲的是怎样保护已经写进介质的数据。文中谈到企业级方案时，又单独讨论了正在传输和缓冲的数据。</p>
+<p>所以，光看板子上有没有电容，答不出 B 能不能保住。看规格时，我会带着前面两笔数据去找答案。</p>
+<ul>
+<li><strong>已经存好的 A。</strong> 后台正在搬迁，断电后能否读回原内容？资料里常见的说法是 data at rest。</li>
+<li><strong>刚刚报成功的 B。</strong> 若它还在设备的易失缓存里，产品有没有明确把这部分也纳入保护？看 data in flight 的描述时，要一起看写完成条件和适用配置。</li>
+<li><strong>还在电脑内存里的文件尾巴。</strong> 这部分得去看应用和操作系统。哪怕买到前两项都覆盖的盘，它也接不到主机没发过来的字节。</li>
+</ul>
+<figure><img src="/6d3f0c8b/classes.svg" class="" loading='lazy'><figcaption>同一句「支持 PLP」，落到 A 和 B 上可以有不同答案。资料只写了已存数据保护时，在途写入这一项先记作未说明。</figcaption></figure>
+
+<h2 id="点完保存，为什么还要等一次同步？"><a href="#点完保存，为什么还要等一次同步？" class="headerlink" title="点完保存，为什么还要等一次同步？"></a>点完保存，为什么还要等一次同步？</h2><p>拿 Linux 上一个已经存在的普通文件举例。程序用普通缓冲写把最后一段交给内核，调用 <code>write()</code>，返回值等于想写的字节数。到这里，程序知道内核接下了这些字节。</p>
+<p>数据可能还在主机页缓存里，也可能已经被后台写回，甚至早已进了 NAND。光看这次返回，分不出是哪一种。编辑器按下保存时究竟走到哪一步，也得看它的实现。</p>
+<p>再往下走。主机发出普通写命令，SSD 报完成。如果设备启用了易失写缓存，又没有额外的持久化保证，这时停电仍有可能回到旧版。前面给 B 设的那条「报成功就保住」是为了讨论完整的在途保护，不能直接套到所有盘上。</p>
+<p>要是程序接着调用 <code>fsync()</code> 并且等到了成功，在文件系统、驱动和设备都正确履行承诺的前提下，这个文件此前的修改和所需的文件元数据就有了持久化保证。即使下一刻整机掉电，也应该能把它们读回来。</p>
+<p>这里最容易漏看的是「成功」两个字。程序发起同步，还在等返回，电就没了。数据有可能已经安全写下，只是结果没来得及送回。也有可能还差最后一步。重启后需要核对，不能直接判成写入成功或失败。</p>
+<figure><img src="/6d3f0c8b/fsync-chain.svg" class="" loading='lazy'><figcaption>成功返回给了程序一个可以确认的时刻。数据实际变得安全的时间可能更早。图中假设没有后续覆盖写，也没有其他程序同时修改文件。</figcaption></figure>
+
+<h2 id="fsync-到了盘上，一定是一条-Flush-吗？"><a href="#fsync-到了盘上，一定是一条-Flush-吗？" class="headerlink" title="fsync 到了盘上，一定是一条 Flush 吗？"></a>fsync 到了盘上，一定是一条 Flush 吗？</h2><p>文件系统有几种办法把要求传下去。比如让设备把前面完成的写持久化，或者给某一笔写单独加上要求，让它满足持久化条件后再报完成。</p>
+<p>前一种可以用 Flush。以 NVMe 为例，假设前面有两笔写，第一笔已经完成，第二笔还在队列里。这时针对它们所在的命名空间提交 Flush。等 Flush 成功，第一笔相关的数据和元数据在保证范围内。第二笔有可能也写下去了，但单凭这次 Flush，不能替它打包票。</p>
+<p>后一种叫 FUA（Force Unit Access）。给某条写带上 FUA，可以要求这条写的数据满足持久化要求再报成功。它也不会顺便替前面所有无关的写作保证。</p>
+<p>所以从应用调用一次 fsync，到下面到底能抓到几条命令，要看文件系统、缓存配置和设备能力。即便整张映射表还在内存里，只要用户数据已经安全、靠持久化的日志就能找回来，前面那张大表仍然可以慢慢写。</p>
+<p>还有一种很常见的保存方式。编辑器先写一个临时文件，同步它，再改名替换原文件。此时内容写好了，目录里「哪个名字指向哪个文件」也跟着变了。在 Linux 上，如果还要保证这次改名在崩溃后留得住，同一目录内替换时还得考虑同步所在目录。单独同步文件，不自动保证目录项也已经落盘。</p>
+<h2 id="真要验一块盘，拿什么跟重启后的内容比？"><a href="#真要验一块盘，拿什么跟重启后的内容比？" class="headerlink" title="真要验一块盘，拿什么跟重启后的内容比？"></a>真要验一块盘，拿什么跟重启后的内容比？</h2><p>回到开头那份打不开的文件。假设它昨天有一版，今天改了一行，大小恰好没变。重启找到昨天那份，文件名对、长度对、从头读到尾也没报错。要是不知道今天那行写的是什么，你甚至看不出它回退了。</p>
+<p>这就是掉电验证最费心的地方。要把「断电前应该保住什么」留在被测盘之外。</p>
+<p>假设在隔离测试环境里，用没有重要数据的样盘做验证。给每段内容写上目标地址、版本号，再给整段算个校验值。另一台独立记录设备保存预期内容和成功返回的边界。先让 A、B 的第 7 版都完成同步。随后只改 B，写第 8 版，A 一直不动。</p>
+<p>换三个时刻看结果。为免把事务原子性混进来，先只比较那些从头到尾完整的版本。</p>
+<ul>
+<li><strong>第 8 版只在主机内存里。</strong> 盘上读回第 7 版很正常。</li>
+<li><strong>第 8 版的设备普通写已经成功，尚未同步。</strong> 对明确保护这笔已完成写的盘，应该读回第 8 版。若只承诺同步后持久化，读回第 7 版就不能据此判失败。</li>
+<li><strong>第 8 版同步成功，之后再没有写。</strong> 这时再读出校验完全正确的第 7 版，仍然是失败。它完整地保存了一个过期版本。</li>
+</ul>
+<p>那要是前半段是第 7 版、后半段是第 8 版呢？把这种混合结果单独记下来。它涉及一笔更新能否作为整体生效，也就是原子性。一次文件写可能拆成多条设备命令，不能默认整个文件在更新中途掉电时只会留下完整的新旧两版。是否违反承诺，还要看写入范围、对齐、设备原子写能力和上层更新方式。</p>
+<p>别忘了读 A。整个过程中主机从没改过它，假如它从第 7 版变成乱码，或者读回了 B 的内容，这条线索往往比最后一笔写丢没丢更值得追查。做掉电测试时，特意留一片早就写好、后面只读不改的数据，就能抓到这类问题。</p>
+<p>这些例子讲的是判据。实际验证要控制供电时序，区分整机断电和只给被测设备断电，记录命令完成顺序。别拿正在使用的电脑带电拔 M.2 试。FAST ’13 的一项研究就用专门的故障注入装置，区分了数据损坏、部分写入和元数据损坏等不同后果。</p>
+<p>至于 SMART，可以把它当成补充线索。NVMe 的 Unsafe Shutdowns 增长，提示曾发生未按正常通知流程结束的掉电，单看它定位不了原因。Available Spare 是剩余备用容量的归一化比例，介质与数据完整性错误计数关注未恢复的错误。哪怕这些数字没有明显变化，也代替不了刚才对第 7 版和第 8 版的逐一核对。</p>
+<h1 id="七、再回到停电的那一秒"><a href="#七、再回到停电的那一秒" class="headerlink" title="七、再回到停电的那一秒"></a>七、再回到停电的那一秒</h1><p>现在把三样东西并排放在桌上。</p>
+<p>昨天的 A，盘里有两份。今天的 B，盘已经承诺保住它，最新内容还在受保护的缓存里。文件的最后几个字节，应用刚交给操作系统，主机还没发给盘。</p>
+<p>要是你来写掉电处理程序，电容里的这点电会往哪儿花？</p>
+<p>A 只要还找得到可靠的 P，就可以先放下。B 得抓紧把新内容和找得到它的记录一起保住。最后几个字节，盘连见都没见过，只能回到应用那头，看看它什么时候才肯告诉用户「保存成功」。</p>
+<p>开头那份文件，光看大小没法知道最后几个字节走到了哪儿。下次再听到「写完了」，多问一句就有用了。</p>
+<p><strong>是谁告诉你写完了？它答应你，断电之后还能读回哪一版？</strong></p>
+<p>还有个问题留到重新通电的时候。此刻内存是空的，映射表还没建起来，主控又是怎么找到那份检查点和第一条该读的日志的？</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li>Chang 等，<a target="_blank" rel="noopener" href="https://www.usenix.org/conference/osdi20/presentation/chang">OSDI ’20 论文 SCFTL</a>，第 3.4 节讨论搬迁和擦除分开的做法。</li>
+<li><a target="_blank" rel="noopener" href="https://spdk.io/doc/ftl.html">SPDK Flash Translation Layer</a>，异常停机后利用反向映射与序列号恢复的实现示例。</li>
+<li>Micron，<a target="_blank" rel="noopener" href="https://www.micron.com/content/dam/micron/global/public/products/white-paper/ssd-power-loss-protection-white-paper-lo.pdf">How Micron SSDs Handle Unexpected Power Loss</a>，客户端 M500 保持电容及不同保护范围。</li>
+<li>Tseng、Grupp、Swanson，<a target="_blank" rel="noopener" href="https://doi.org/10.1145/2024724.2024733">Understanding the Impact of Power Loss on Flash Memory</a>，编程与擦除中断的影响。</li>
+<li><a target="_blank" rel="noopener" href="https://www.mdpi.com/2079-9292/10/12/1394">Assessing the Role of Program Suspend Operation in 3D NAND Flash Based Solid State Drives</a>，TLC 页数据装载和阵列编程过程。</li>
+<li>Linux 手册 <a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/man2/write.2.html">write(2)</a> 和 <a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/man2/fsync.2.html">fsync(2)</a>，普通写、文件同步与目录项。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.kernel.org/block/writeback_cache_control.html">Linux 内核写缓存控制</a>，Flush 与 FUA 的适用范围。</li>
+<li><a target="_blank" rel="noopener" href="https://manpages.debian.org/trixie/nvme-cli/nvme-flush.1.en.html">NVMe Flush 命令说明</a> 和 <a target="_blank" rel="noopener" href="https://manpages.debian.org/experimental/libnvme-dev/nvme_smart_log-libnvme3.2.en.html">libnvme 健康日志字段</a>。</li>
+<li>Zheng 等，<a target="_blank" rel="noopener" href="https://www.usenix.org/conference/fast13/technical-sessions/presentation/zheng">FAST ’13 掉电故障研究</a>，测试装置与错误分类。</li>
+</ul>
+<hr>
+<p><strong>延伸阅读</strong></p>
+<ul>
+<li><a href="/5b1e7a02.html">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</a></li>
+<li><a href="/a1f4c2d5.html">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</a></li>
+<li><a href="/f2a7c305.html">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</a></li>
+</ul>
+<p>我们下一篇见。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.edison007.top">固隅</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.edison007.top/6d3f0c8b.html">https://www.edison007.top/6d3f0c8b.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.edison007.top" target="_blank">固隅</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/SSD/">SSD</a><a class="post-meta__tags" href="/tags/%E6%8E%89%E7%94%B5%E4%BF%9D%E6%8A%A4/">掉电保护</a><a class="post-meta__tags" href="/tags/PLP/">PLP</a><a class="post-meta__tags" href="/tags/%E5%85%83%E6%95%B0%E6%8D%AE/">元数据</a></div><div class="post-share"><div class="social-share" data-image="/img/page/NandDeep/309%20PLP.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/514d986d.html" title="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白"><img class="cover" src="/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白</div></div><div class="info-2"><div class="info-item-1">1 TB 的盘怎么只剩 931？100 万 IOPS 和 7000 MB/s 哪个快？每天写 100 GB，多久写到 600 TBW？从一张 SSD 规格表出发，30 条公式逐条代入数字，文末附速查表。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/1772fe2e.html" title="存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂"><img class="cover" src="/img/page/StorageHandbook/01%20%E5%AD%98%E5%82%A8%E9%BB%91%E8%AF%9D100%E6%9D%A1.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-22</div><div class="info-item-2">存储黑话 100 条：NAND、SSD、固件术语，初学者一次听懂</div></div><div class="info-2"><div class="info-item-1">面试、看规格书、听同事开会，卡住新人的常常不是原理，而是黑话。这篇把 NAND、SSD 和固件里的 100 条高频术语按六组排好：每条一句人话，配一张速查地图和一组易混词对照，适合收藏反查。</div></div></div></a><a class="pagination-related" href="/514d986d.html" title="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白"><img class="cover" src="/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-27</div><div class="info-item-2">存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白</div></div><div class="info-2"><div class="info-item-1">1 TB 的盘怎么只剩 931？100 万 IOPS 和 7000 MB/s 哪个快？每天写 100 GB，多久写到 600 TBW？从一张 SSD 规格表出发，30 条公式逐条代入数字，文末附速查表。</div></div></div></a><a class="pagination-related" href="/4e3f07d8.html" title="拆开一块 M.2 SSD：五样东西怎么串成一块盘"><img class="cover" src="/img/page/NandDeep/000%20%E4%B8%80%E5%9D%97M2.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">拆开一块 M.2 SSD：五样东西怎么串成一块盘</div></div><div class="info-2"><div class="info-item-1">学过 SSD 的人常有个怪现象：参数背了一堆，遇到「为什么这块盘写满就掉速」还是答不上来。原因不是知识不够，而是那些知识彼此没连上。这篇不给参数，只画一张地图。</div></div></div></a><a class="pagination-related" href="/d46066c4.html" title="16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段"><img class="cover" src="/img/page/NandDeep/301%20Pipeline.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">16 KB 写进来，盘里三个人接力：FE、FTL、BE 各管哪一段</div></div><div class="info-2"><div class="info-item-1">一次写从主机队列进来，先过 FE 取命令、分 tag，再交 FTL 分配物理页、改映射，最后到 BE 拆成 NAND 操作、排进 die 队列等 tProg。把时间标尺拉开你会发现：固件不生产时间，它只做一件事——把介质的等待摊薄。</div></div></div></a><a class="pagination-related" href="/5b1e7a02.html" title="改 4 个字节，为什么要写一整页：FTL 到底在翻译什么"><img class="cover" src="/img/page/NandDeep/302%20Mapping.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">改 4 个字节，为什么要写一整页：FTL 到底在翻译什么</div></div><div class="info-2"><div class="info-item-1">NAND 不能原地改写，所以「改一个字节」在盘里等于「找一个新地方重写一遍」。这一层翻译由 FTL 负责，它的选择直接决定 了写放大、寿命和成本。三种映射怎么取舍，一个表项里到底存了什么，4 TB 的盘为什么需要 4 GB 的表——这篇算清楚。</div></div></div></a><a class="pagination-related" href="/a1f4c2d5.html" title="写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的"><img class="cover" src="/img/page/NandDeep/304%20WA.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-19</div><div class="info-item-2">写 1 GB，颗粒里写了 3 GB：写放大是怎么长出来的</div></div><div class="info-2"><div class="info-item-1">主机写 1 GB，颗粒的编程量可能涨到 3 GB。这三倍不是 bug，是异地写和块擦除的必然结果。把三处来源拆开算， 你会发现写放大跟空间利用率几乎是一条反比曲线——这也是为什么留 20% 空闲、做冷热分离，比换更好的颗粒更管用。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">固隅</div><div class="author-info-description">成就如沙堡 生命如海浪</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">45</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">59</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pakchoiii"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/pakchoiii" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:919607416@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎光临固隅，这里是我日常收集和整理的总结，希望能对你有所帮助:)</div></div><div class="card-widget card-wechat-public"><div class="item-headline"><i class="fab fa-weixin"></i><span>关注公众号</span></div><div class="wechat-public-content"><img src="/img/wechat-gzh.jpg" alt="公众号二维码" style="width: 100%; border-radius: 8px; display: block;"/ loading='lazy'><div class="wechat-public-desc">存储深水区 · 博客内容同步更新</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80%EF%BC%9A%E5%90%8C%E4%B8%80%E4%BB%BD%E6%95%B0%E6%8D%AE%EF%BC%8C%E7%9B%98%E9%87%8C%E6%80%8E%E4%B9%88%E6%9C%89%E4%B8%A4%E4%BB%BD%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">前言：同一份数据，盘里怎么有两份？</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%A4%E4%BB%BD%E6%95%B0%E6%8D%AE%E9%83%BD%E8%83%BD%E8%AF%BB%EF%BC%8C%E6%97%A7%E9%A1%B5%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E6%89%8D%E8%83%BD%E6%93%A6%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">一、两份数据都能读，旧页什么时候才能擦？</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%8D%E5%8A%A0%E4%B8%80%E7%AC%94%E5%88%9A%E5%86%99%E8%BF%9B%E6%9D%A5%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="toc-number">2.1.</span> <span class="toc-text">再加一笔刚写进来的数据</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%8F%AA%E6%94%B9%E4%BA%86-4-%E4%B8%AA%E5%AD%97%E8%8A%82%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E9%A1%BA%E6%89%8B%E5%86%99%E5%9B%9E%E5%8E%BB%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">二、只改了 4 个字节，为什么不顺手写回去？</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%86%99%E5%88%B0%E5%93%AA%E5%84%BF%E4%BA%86%EF%BC%8C%E8%A1%A8%E5%8F%88%E5%86%99%E5%88%B0%E5%93%AA%E5%84%BF%E4%BA%86%EF%BC%9F"><span class="toc-number">3.1.</span> <span class="toc-text">数据写到哪儿了，表又写到哪儿了？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%BF%AB%E7%85%A7%E5%81%9C%E5%9C%A8-1200%EF%BC%8C%E6%97%A5%E5%BF%97%E5%86%99%E5%88%B0%E4%BA%86-1203%EF%BC%8C%E8%AF%A5%E4%BF%A1%E5%88%B0%E5%93%AA%E5%84%BF%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">三、快照停在 1200，日志写到了 1203，该信到哪儿？</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%A5%E5%BF%97%E7%BB%95%E5%9B%9E%E5%A4%B4%E6%97%B6%EF%BC%8C%E6%9C%80%E8%80%81%E7%9A%84%E9%82%A3%E6%9D%A1%E8%83%BD%E5%88%A0%E5%90%97%EF%BC%9F"><span class="toc-number">4.1.</span> <span class="toc-text">日志绕回头时，最老的那条能删吗？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%BB%99%E4%B8%BB%E6%8E%A7-30-%E6%AF%AB%E7%A7%92%EF%BC%8C%E5%AE%83%E6%9D%A5%E5%BE%97%E5%8F%8A%E5%81%9A%E5%A4%9A%E5%B0%91%E4%BA%8B%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">四、给主控 30 毫秒，它来得及做多少事？</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%AE%97%E8%A6%81%E5%86%99%E5%A4%9A%E5%B0%91%EF%BC%8C%E5%86%8D%E7%AE%97%E9%9C%80%E8%A6%81%E5%A4%9A%E5%B0%91%E7%94%B5"><span class="toc-number">5.1.</span> <span class="toc-text">先算要写多少，再算需要多少电</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E7%BB%84%E7%94%B5%E5%AE%B9%EF%BC%8C%E6%8D%A2%E4%B8%AA%E8%B4%9F%E8%BD%BD%E5%B0%B1%E4%B8%8D%E5%A4%9F%E4%BA%86"><span class="toc-number">5.2.</span> <span class="toc-text">同一组电容，换个负载就不够了</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%A6%82%E6%9E%9C%E6%96%AD%E7%94%B5%E6%81%B0%E5%A5%BD%E6%92%9E%E4%B8%8A-NAND-%E6%AD%A3%E5%BF%99"><span class="toc-number">6.</span> <span class="toc-text">五、如果断电恰好撞上 NAND 正忙</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E5%BE%97%E5%87%BA%E6%9D%A5%E5%B0%B1%E7%AE%97%E5%86%99%E5%A5%BD%E4%BA%86%E5%90%97%EF%BC%9F"><span class="toc-number">6.1.</span> <span class="toc-text">读得出来就算写好了吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E9%BA%BB%E7%83%A6%E7%9A%84%E6%98%AF%EF%BC%8C%E5%85%88%E5%86%99%E5%A5%BD%E7%9A%84%E6%95%B0%E6%8D%AE%E4%B9%9F%E5%8F%AF%E8%83%BD%E5%8F%97%E5%BD%B1%E5%93%8D"><span class="toc-number">6.2.</span> <span class="toc-text">更麻烦的是，先写好的数据也可能受影响</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%93%A6%E5%9D%97%E6%93%A6%E5%88%B0%E4%B8%80%E5%8D%8A%E5%91%A2%EF%BC%9F"><span class="toc-number">6.3.</span> <span class="toc-text">擦块擦到一半呢？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E4%B9%B0%E7%9B%98%E7%9C%8B-PLP%EF%BC%8C%E4%BF%9D%E5%AD%98%E6%96%87%E4%BB%B6%E7%9C%8B%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-number">7.</span> <span class="toc-text">六、买盘看 PLP，保存文件看什么？</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%B9%E5%AE%8C%E4%BF%9D%E5%AD%98%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E7%AD%89%E4%B8%80%E6%AC%A1%E5%90%8C%E6%AD%A5%EF%BC%9F"><span class="toc-number">7.1.</span> <span class="toc-text">点完保存，为什么还要等一次同步？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#fsync-%E5%88%B0%E4%BA%86%E7%9B%98%E4%B8%8A%EF%BC%8C%E4%B8%80%E5%AE%9A%E6%98%AF%E4%B8%80%E6%9D%A1-Flush-%E5%90%97%EF%BC%9F"><span class="toc-number">7.2.</span> <span class="toc-text">fsync 到了盘上，一定是一条 Flush 吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E8%A6%81%E9%AA%8C%E4%B8%80%E5%9D%97%E7%9B%98%EF%BC%8C%E6%8B%BF%E4%BB%80%E4%B9%88%E8%B7%9F%E9%87%8D%E5%90%AF%E5%90%8E%E7%9A%84%E5%86%85%E5%AE%B9%E6%AF%94%EF%BC%9F"><span class="toc-number">7.3.</span> <span class="toc-text">真要验一块盘，拿什么跟重启后的内容比？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%86%8D%E5%9B%9E%E5%88%B0%E5%81%9C%E7%94%B5%E7%9A%84%E9%82%A3%E4%B8%80%E7%A7%92"><span class="toc-number">8.</span> <span class="toc-text">七、再回到停电的那一秒</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/6d3f0c8b.html" title="SSD 掉电保护：突然拔电，哪些数据还能保住？"><img src="/img/page/NandDeep/309%20PLP.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SSD 掉电保护：突然拔电，哪些数据还能保住？"/ loading='lazy'></a><div class="content"><a class="title" href="/6d3f0c8b.html" title="SSD 掉电保护：突然拔电，哪些数据还能保住？">SSD 掉电保护：突然拔电，哪些数据还能保住？</a><time datetime="2026-12-29T02:00:00.000Z" title="发表于 2026-12-29 10:00:00">2026-12-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/514d986d.html" title="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白"><img src="/img/page/StorageHandbook/02%20%E5%AD%98%E5%82%A8%E5%85%AC%E5%BC%8F30%E6%9D%A1.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白"/ loading='lazy'></a><div class="content"><a class="title" href="/514d986d.html" title="存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白">存储公式 30 条：容量、带宽、IOPS、寿命，初学者一次算明白</a><time datetime="2026-12-27T02:00:00.000Z" title="发表于 2026-12-27 10:00:00">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"><img src="/img/page/NandDeep/308%20Background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？"/ loading='lazy'></a><div class="content"><a class="title" href="/f2a7c305.html" title="SSD 后台任务：刚写完 100 GB，为什么读起来更慢？">SSD 后台任务：刚写完 100 GB，为什么读起来更慢？</a><time datetime="2026-12-26T02:00:00.000Z" title="发表于 2026-12-26 10:00:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关"><img src="/img/page/NandDeep/307%20ReadPath.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一次读，为什么要读两次：读路径上的三道关"/ loading='lazy'></a><div class="content"><a class="title" href="/b5c8a143.html" title="一次读，为什么要读两次：读路径上的三道关">一次读，为什么要读两次：读路径上的三道关</a><time datetime="2026-12-24T02:00:00.000Z" title="发表于 2026-12-24 10:00:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉"><img src="/img/page/NandDeep/306%20SLC.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="SLC 缓存：跑分很好看，写满就掉"/ loading='lazy'></a><div class="content"><a class="title" href="/9e2d4b70.html" title="SLC 缓存：跑分很好看，写满就掉">SLC 缓存：跑分很好看，写满就掉</a><time datetime="2026-12-23T02:00:00.000Z" title="发表于 2026-12-23 10:00:00">2026-12-23</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 固隅</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.edison007.top/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script defer src="/js/random-nav.js"></script><script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/random/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

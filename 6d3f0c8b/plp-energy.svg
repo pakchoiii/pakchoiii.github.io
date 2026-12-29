@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436">
+  <rect width="880" height="436" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">30 ms 供电预算，哪一笔会超支？</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">示意计算，按有效写带宽 800 MB/s 估算。上排每格代表 10 ms。</text>
+  <rect x="40" y="106" width="260" height="86" rx="10" fill="#dbeafe"/>
+  <text x="170.0" y="141" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1e40af">写入   10 ms</text>
+  <text x="170.0" y="171" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#1e40af">8 MB ÷ 800 MB/s</text>
+  <rect x="310" y="106" width="260" height="86" rx="10" fill="#ede9fe"/>
+  <text x="440.0" y="141" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5b21b6">其他开销   10 ms</text>
+  <text x="440.0" y="171" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#5b21b6">切换、等待和确认等</text>
+  <rect x="580" y="106" width="260" height="86" rx="10" fill="#ccfbf1"/>
+  <text x="710.0" y="141" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#115e59">预留   10 ms</text>
+  <text x="710.0" y="171" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" text-anchor="middle" fill="#115e59">应对耗时波动</text>
+  <rect x="40" y="205" width="800" height="46" rx="8" fill="#ffedd5"/>
+  <text x="440" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#9a3412">若要写 24 MB，光写入就要 30 ms</text>
+  <text x="42" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#64748b">负载能量</text>
+  <text x="202" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#1e293b">6 W × 0.03 s = 0.18 J</text>
+  <text x="42" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#64748b">电容端电压</text>
+  <text x="202" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#1e293b">12 V → 7 V</text>
+  <line x1="430" y1="273" x2="430" y2="350" stroke="#dbe3ed" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="465" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#64748b">理想电容</text>
+  <text x="678" y="290" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#2563eb">3.79 mF</text>
+  <text x="465" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#64748b">按 85% 效率</text>
+  <text x="678" y="342" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#2563eb">4.46 mF</text>
+  <rect x="40" y="376" width="800" height="52" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="376" width="5" height="52" rx="2" fill="#2563eb"/>
+  <text x="61" y="409" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#1e293b">先限制必须抢救的写入量，再按最不利的耗时和功耗核算电容。</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 414" width="880" height="414">
+  <rect width="880" height="414" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">规格书里写着 PLP，先看它保到哪儿</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">用 A、B 和主机还没发出的内容，分别核对产品承诺。</text>
+  <text x="56" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="600" fill="#64748b">断电时的数据</text>
+  <text x="336" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="600" fill="#64748b">要查的保护范围</text>
+  <text x="568" y="126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="600" fill="#64748b">要确认的问题</text>
+  <rect x="40" y="144" width="800" height="60" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="144" width="5" height="60" rx="2" fill="#0d9488"/>
+  <text x="56" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#334155">A  ·  早已存好的数据</text>
+  <text x="336" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#115e59">Data at rest</text>
+  <text x="568" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#334155">搬迁中断后还能读回吗？</text>
+  <rect x="40" y="214" width="800" height="60" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="214" width="5" height="60" rx="2" fill="#2563eb"/>
+  <text x="56" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#334155">B  ·  盘已报成功的写</text>
+  <text x="336" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#1e40af">Data in flight</text>
+  <text x="568" y="252" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#334155">承诺涵盖缓冲中的写吗？</text>
+  <rect x="40" y="284" width="800" height="60" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="284" width="5" height="60" rx="2" fill="#64748b"/>
+  <text x="56" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#334155">主机尚未发出的字节</text>
+  <text x="336" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="700" fill="#334155">盘内保护范围外</text>
+  <text x="568" y="322" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#334155">应用等到同步成功了吗？</text>
+  <rect x="40" y="354" width="800" height="52" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="354" width="5" height="52" rx="2" fill="#2563eb"/>
+  <text x="61" y="387" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#1e293b">产品只承诺保护 A 时，B 的保证仍需另查。电容的数量给不了这个答案。</text>
+</svg>

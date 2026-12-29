@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 422" width="880" height="422">
+  <rect width="880" height="422" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">搬到 Q 以后，重启还会去读 P 吗？</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">后台只搬位置，主机没有改过 A 的内容。蓝色框是重启后选中的页。</text>
+  <text x="165" y="121" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#64748b">断电时刻</text>
+  <text x="358" y="121" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#64748b">旧页 P</text>
+  <text x="540" y="121" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#64748b">新页 Q</text>
+  <text x="745" y="121" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" font-weight="700" text-anchor="middle" fill="#64748b">已提交的映射</text>
+  <text x="54" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#334155">Q 还没写完</text>
+  <rect x="278" y="136" width="160" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="358" y="171" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1e40af">完整</text>
+  <rect x="460" y="136" width="160" height="54" rx="8" fill="#ffedd5"/>
+  <text x="540" y="171" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#9a3412">编程中</text>
+  <text x="745" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#2563eb">A → P</text>
+  <text x="54" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#334155">Q 写好，内存表已改</text>
+  <rect x="278" y="208" width="160" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="358" y="243" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1e40af">完整</text>
+  <rect x="460" y="208" width="160" height="54" rx="8" fill="#f5f8fc"/>
+  <text x="540" y="243" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#334155">完整</text>
+  <text x="745" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#2563eb">A → P</text>
+  <text x="54" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" font-weight="600" fill="#334155">新映射已提交</text>
+  <rect x="278" y="280" width="160" height="54" rx="8" fill="#f5f8fc"/>
+  <text x="358" y="315" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#334155">已过期</text>
+  <rect x="460" y="280" width="160" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="540" y="315" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1e40af">完整</text>
+  <text x="745" y="316" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#2563eb">A → Q</text>
+  <rect x="40" y="362" width="800" height="52" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="362" width="5" height="52" rx="2" fill="#2563eb"/>
+  <text x="61" y="395" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#1e293b">第二行最容易误判。重启仍要读 P，这时还不能擦掉它所在的块。</text>
+</svg>

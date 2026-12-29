@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 426" width="880" height="426">
+  <rect width="880" height="426" rx="16" fill="#ffffff"/>
+  <text x="40" y="44" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#1e293b">一次保存，三个不同的「成功」</text>
+  <text x="40" y="76" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#64748b">Linux 普通缓冲写，已有文件。假设设备开启易失写缓存，且无额外保护。</text>
+  <line x1="65" y1="140" x2="65" y2="314" stroke="#dbe3ed" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="65" cy="140" r="11" fill="#64748b" stroke="#ffffff" stroke-width="3"/>
+  <text x="98" y="147" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#334155">write() 足额返回</text>
+  <rect x="321" y="104" width="519" height="72" rx="8" fill="#f5f8fc"/>
+  <text x="342" y="135" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#334155">内核接下了这批字节</text>
+  <text x="342" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" fill="#64748b">不能据此确认数据已送达 SSD</text>
+  <circle cx="65" cy="227" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="3"/>
+  <text x="98" y="234" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#9a3412">普通设备写完成</text>
+  <rect x="321" y="191" width="519" height="72" rx="8" fill="#f5f8fc"/>
+  <text x="342" y="222" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#334155">设备接下了这笔写入</text>
+  <text x="342" y="249" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" fill="#64748b">数据仍可能只在盘内易失缓存中</text>
+  <circle cx="65" cy="314" r="11" fill="#0d9488" stroke="#ffffff" stroke-width="3"/>
+  <text x="98" y="321" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#115e59">fsync() 成功返回</text>
+  <rect x="321" y="278" width="519" height="72" rx="8" fill="#f5f8fc"/>
+  <text x="342" y="309" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#334155">可以确认此前的文件修改已持久化</text>
+  <text x="342" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17.3" fill="#64748b">前提是整个存储栈都正确履行承诺</text>
+  <rect x="40" y="366" width="800" height="52" rx="8" fill="#f5f8fc"/>
+  <rect x="40" y="366" width="5" height="52" rx="2" fill="#2563eb"/>
+  <text x="61" y="399" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.8" fill="#1e293b">同步还在等返回时断电，写入结果有待核对。新建或改名还要考虑目录项。</text>
+</svg>
